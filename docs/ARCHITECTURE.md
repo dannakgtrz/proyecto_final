@@ -8,13 +8,16 @@ C:\proyecto_final
 │   ├── components/
 │   │   ├── ProjectCard.ts
 │   │   ├── WebGPUDiagnostics.ts
-│   │   └── VectorAddDemo.ts
+│   │   ├── VectorAddDemo.ts
+│   │   └── LinearRegressionDemo.ts
 │   ├── shaders/
-│   │   └── vectorAdd.wgsl
+│   │   ├── vectorAdd.wgsl
+│   │   └── linearRegression.wgsl
 │   ├── styles/
 │   │   ├── main.css
 │   │   ├── diagnostics.css
-│   │   └── vectorAdd.css
+│   │   ├── vectorAdd.css
+│   │   └── linearRegression.css
 │   ├── utils/
 │   │   ├── environment.ts
 │   │   ├── text.ts
@@ -22,12 +25,14 @@ C:\proyecto_final
 │   │   ├── webgpuDevice.ts
 │   │   ├── webgpuInfo.ts
 │   │   ├── webgpuDiagnostics.ts
-│   │   └── vectorAdd.ts
+│   │   ├── vectorAdd.ts
+│   │   └── linearRegression.ts
 │   ├── types/
 │   │   ├── project.ts
 │   │   ├── webgpu.ts
 │   │   ├── webgpu-globals.d.ts
-│   │   └── vectorAdd.ts
+│   │   ├── vectorAdd.ts
+│   │   └── linearRegression.ts
 │   └── main.ts
 ├── public/
 ├── docs/
@@ -44,11 +49,11 @@ C:\proyecto_final
 | Directorio | Responsabilidad | Contenido actual |
 |---|---|---|
 | `src/` | Todo el código fuente de la aplicación. | — |
-| `src/components/` | Funciones que generan partes de la interfaz. | `ProjectCard.ts` (página inicial), `WebGPUDiagnostics.ts` (diagnóstico) y `VectorAddDemo.ts` (suma vectorial). |
-| `src/shaders/` | Código de shaders en WGSL ejecutados en la GPU. | `vectorAdd.wgsl` (shader de cómputo para suma vectorial). |
-| `src/styles/` | Hojas de estilo CSS. | `main.css` (globales), `diagnostics.css` (diagnóstico) y `vectorAdd.css` (operación paralela). |
-| `src/utils/` | Lógica y funciones auxiliares, sin HTML. | Módulos de WebGPU, `vectorAdd.ts` (pipeline y CPU ref), `environment.ts` y `text.ts`. |
-| `src/types/` | Definiciones de tipos de TypeScript. | `project.ts`, `webgpu.ts`, `webgpu-globals.d.ts` y `vectorAdd.ts`. |
+| `src/components/` | Funciones que generan partes de la interfaz. | `ProjectCard.ts`, `WebGPUDiagnostics.ts`, `VectorAddDemo.ts` y `LinearRegressionDemo.ts` (regresión lineal). |
+| `src/shaders/` | Código de shaders en WGSL ejecutados en la GPU. | `vectorAdd.wgsl` (suma vectorial) y `linearRegression.wgsl` (regresión lineal simple). |
+| `src/styles/` | Hojas de estilo CSS. | `main.css`, `diagnostics.css`, `vectorAdd.css` y `linearRegression.css`. |
+| `src/utils/` | Lógica y funciones auxiliares, sin HTML. | Módulos de WebGPU, `vectorAdd.ts`, `linearRegression.ts` (pipeline OLS y referencia CPU), `environment.ts` y `text.ts`. |
+| `src/types/` | Definiciones de tipos de TypeScript. | `project.ts`, `webgpu.ts`, `webgpu-globals.d.ts`, `vectorAdd.ts` y `linearRegression.ts`. |
 | `public/` | Archivos estáticos que se sirven tal cual, sin procesar. | `favicon.svg`. |
 | `docs/` | Documentación del proyecto. | Entorno, arquitectura y hoja de ruta. |
 
@@ -73,7 +78,8 @@ index.html ──carga──▶ src/main.ts ──usa──▶ utils/environment
                           ├──usa──▶ types/project.ts           (forma de los datos)
                           ├──importa──▶ styles/main.css
                           ├──monta──▶ components/WebGPUDiagnostics.ts  (etapa 2)
-                          └──monta──▶ components/VectorAddDemo.ts      (etapa 3)
+                          ├──monta──▶ components/VectorAddDemo.ts      (etapa 3)
+                          └──monta──▶ components/LinearRegressionDemo.ts (etapa 4)
 ```
 
 ## Integración de WebGPU (etapa 2)
@@ -180,3 +186,44 @@ En WebGPU la memoria de la GPU no es directamente legible por la CPU si se encue
 - **Invocación (Invocation / Thread):** La ejecución individual del shader para un único elemento. Cada invocación obtiene su índice unívoco mediante `@builtin(global_invocation_id) global_id: vec3<u32>`.
 - **Grupo de trabajo (Workgroup):** Conjunto cooperativo de hilos que se ejecutan juntos en la misma unidad de cómputo (Compute Unit). Se definió `@workgroup_size(64, 1, 1)`.
 - **Despacho (Dispatch):** Se calcula $\lceil N / 64 \rceil$. Para $N=5$ se despacha 1 grupo (64 hilos creados). El control de límites `if (index >= arrayLength(&vectorA.values)) return;` descarta inmediatamente las 59 invocaciones sobrantes. Para $N=1000$ se despachan 16 grupos (1024 hilos creados).
+
+
+## Regresión lineal simple en WebGPU (etapa 4)
+
+La etapa 4 traslada a la GPU el cálculo analítico de mínimos cuadrados ordinarios (OLS) para el modelo $y = mx + b$:
+
+$$\bar{x} = \frac{1}{n}\sum_{i=0}^{n-1} x_i, \quad \bar{y} = \frac{1}{n}\sum_{i=0}^{n-1} y_i, \quad m = \frac{\sum_{i=0}^{n-1}(x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=0}^{n-1}(x_i - \bar{x})^2}, \quad b = \bar{y} - m\bar{x}$$
+
+Se utiliza la forma centrada ($x_i - \bar{x}$) para evitar cancelación catastrófica en aritmética `f32`.
+
+### Pipeline de cómputo en 4 pasos (`src/shaders/linearRegression.wgsl`)
+
+Todos los pasos se ejecutan en la GPU dentro de un único `GPUCommandEncoder`, compartiendo un mismo `BindGroupLayout` y `BindGroup` de 6 bindings (`params`, `vectorX`, `vectorY`, `partialA`, `partialB`, `stats`):
+
+```text
+Paso 1: reduceXY (W workgroups × 64 hilos)
+        Reducción paralela en árbol (var<workgroup>) de X e Y → partialA, partialB
+   │
+Paso 2: computeMeans (1 workgroup × 64 hilos)
+        Consolida sumas parciales y escribe meanX, meanY en stats
+   │
+Paso 3: reduceCovarianceAndVariance (W workgroups × 64 hilos)
+        Calcula (xᵢ - meanX)(yᵢ - meanY) y (xᵢ - meanX)² + reducción paralela → partialA, partialB
+   │
+Paso 4: computeSlopeAndIntercept (1 workgroup × 64 hilos)
+        Consolida Sxy y Sxx, calcula m = Sxy / Sxx y b = meanY - m·meanX → stats (24 bytes)
+   │
+Lectura: copyBufferToBuffer(stats → stagingBuffer) → mapAsync(READ) → Float32Array(6)
+```
+
+### Buffers utilizados (`src/utils/linearRegression.ts`)
+
+| Buffer | Uso (`GPUBufferUsage`) | Tamaño | Función |
+|---|---|---|---|
+| `paramsBuffer` | `UNIFORM \| COPY_DST` | 16 bytes | Pasa `count` ($n$) y `numWorkgroups` ($W$) al shader. |
+| `bufferX`, `bufferY` | `STORAGE \| COPY_DST` | $4n$ bytes c/u | Vectores de observaciones $X$ e $Y$ (solo lectura en GPU). |
+| `partialBufferA`, `partialBufferB` | `STORAGE` | $4W$ bytes c/u | Sumas parciales por workgroup, reutilizados entre fases. |
+| `statsBuffer` | `STORAGE \| COPY_SRC` | 24 bytes | Almacena `[meanX, meanY, sumSxy, sumSxx, slope, intercept]`. |
+| `stagingBuffer` | `MAP_READ \| COPY_DST` | 24 bytes | Lectura asíncrona de los 6 resultados hacia la CPU. |
+
+Todos los buffers se destruyen en un bloque `finally` al concluir cada ejecución. Los resultados de GPU (`f32`) se validan automáticamente frente a `cpuLinearRegression()` (`f64`) con tolerancia absoluta `1e-4`.

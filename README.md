@@ -8,13 +8,14 @@ Implementar un algoritmo de regresión lineal vectorizada utilizando WebGPU y WG
 
 ## Estado actual
 
-**Etapa 3 completada: primer shader de cómputo con WebGPU y WGSL.**
+**Etapa 4 completada: implementación matemática de la regresión lineal simple en WebGPU.**
 La aplicación incluye:
 1. Una página inicial descriptiva.
 2. Una sección de diagnóstico de WebGPU con inspección de adaptador, dispositivo, features y límites.
-3. Una sección interactiva de primera operación paralela en WebGPU: suma de dos vectores ($C = A + B$) mediante un shader de cómputo WGSL, contrastada frente a una implementación de referencia en TypeScript (con pruebas de 5 y 1,000 elementos).
+3. Una sección interactiva de suma vectorial paralela en WGSL ($C = A + B$).
+4. Una sección de regresión lineal simple ($y = mx + b$) ejecutada íntegramente en WebGPU/WGSL (cálculo de $\bar{x}$, $\bar{y}$, $m$ y $b$ mediante 4 pasos de cómputo con reducción paralela) y validada numéricamente frente a JavaScript en CPU (10 y 1,000 observaciones).
 
-Todavía no incluye regresión lineal, descenso de gradiente, TensorFlow ni benchmarking formal. Las etapas siguientes están en [docs/ROADMAP.md](docs/ROADMAP.md).
+Todavía no incluye descenso de gradiente, TensorFlow ni benchmarking formal. Las etapas siguientes están en [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Tecnologías
 
@@ -24,10 +25,10 @@ Usadas actualmente:
 - TypeScript: JavaScript con tipos para detectar errores antes de ejecutar.
 - Vite: servidor de desarrollo y empaquetador.
 - HTML y CSS: estructura y estilo de la interfaz.
+- WebGPU y WGSL: cómputo paralelo en GPU mediante shaders de cómputo.
 
 Previstas para etapas posteriores:
 
-- WebGPU y WGSL (cómputo en GPU).
 - TensorFlow.js (comparación).
 - Python (implementación de referencia).
 - Typst con plantilla Springer LNCS (artículo científico).

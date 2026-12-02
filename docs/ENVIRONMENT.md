@@ -130,3 +130,28 @@ Pruebas ejecutadas el 23/11/2026 con Chrome 157 sobre la GPU integrada Intel Iri
 - **Grupos de trabajo:** 16 workgroups $\times$ 64 hilos = 1,024 invocaciones totales (1,000 activas, 24 descartadas por boundary check).
 - **Validación:** 100% de coincidencia numérica.
 - **Consola del navegador:** 0 errores de validación de WebGPU, 0 advertencias de compilación de pipeline.
+
+## Resultados de las pruebas de la etapa 4 (Regresión lineal simple en WebGPU)
+
+Pruebas ejecutadas el 01/12/2026 con Chrome 157 sobre la GPU integrada Intel(R) Iris(R) Xe Graphics. Tolerancia de validación CPU (`f64`) vs GPU (`f32`): `1e-4`.
+
+### 1. Conjunto base (10 observaciones, 1 workgroup × 64 hilos, 4 compute passes)
+- **Ecuación GPU:** `y = 2.5170x + 1.3067`
+- **Media de X ($\bar{x}$):** GPU `5.500000` | CPU `5.500000` | $|$GPU − CPU$| =$ `0.00e+0`
+- **Media de Y ($\bar{y}$):** GPU `15.150001` | CPU `15.150000` | $|$GPU − CPU$| =$ `7.39e-7`
+- **Pendiente ($m$):** GPU `2.516969` | CPU `2.516970` | $|$GPU − CPU$| =$ `2.43e-7`
+- **Intersección ($b$):** GPU `1.306669` | CPU `1.306667` | $|$GPU − CPU$| =$ `2.07e-6`
+- **Sumas centradas en GPU:** $S_{xy} = 207.6500$, $S_{xx} = 82.5000$.
+- **Validación:** Equivalente (error máximo `2.07e-6` $\le$ `1e-4`).
+
+### 2. Conjunto ampliado (1,000 observaciones, 16 workgroups × 64 hilos, 4 compute passes)
+- **Ecuación GPU:** `y = 2.5000x + 1.5011`
+- **Media de X ($\bar{x}$):** GPU `50.050003` | CPU `50.050000` | $|$GPU − CPU$| =$ `3.05e-6`
+- **Media de Y ($\bar{y}$):** GPU `126.625679` | CPU `126.625674` | $|$GPU − CPU$| =$ `4.97e-6`
+- **Pendiente ($m$):** GPU `2.499991` | CPU `2.499991` | $|$GPU − CPU$| =$ `3.61e-8`
+- **Intersección ($b$):** GPU `1.501113` | CPU `1.501114` | $|$GPU − CPU$| =$ `8.17e-7`
+- **Validación:** Equivalente (error máximo `4.97e-6` $\le$ `1e-4`). Tiempo local tras compilación: `12.00 ms`.
+
+### 3. Estabilidad y manejo de errores
+- **Re-ejecución repetida:** correcta, sin errores de validación WebGPU ni advertencias en consola.
+- **Sin GPU (`--disable-gpu`):** la sección mostró el aviso de que `requestAdapter()` devolvió `null`, sin generar resultados simulados.

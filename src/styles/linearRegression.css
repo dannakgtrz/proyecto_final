@@ -1,0 +1,128 @@
+/* Estilos de la sección: Regresión Lineal Simple en WebGPU (Etapa 4).
+   Reutiliza las variables de color y diseño académico definidos en main.css. */
+
+.linear-regression-demo {
+  margin-top: 2.75rem;
+}
+
+.lr-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.lr-header h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  color: var(--color-acento);
+}
+
+.lr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.lr-status-banner {
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid;
+  margin-bottom: 1.25rem;
+}
+
+.lr-status-banner p {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+}
+
+.lr-status-banner--ok {
+  background: var(--color-ok-fondo);
+  border-color: #b5dcc2;
+  color: var(--color-ok-texto);
+}
+
+.lr-status-banner--failed {
+  background: #fdeaea;
+  border-color: #f0bcbc;
+  color: #8a1f1f;
+}
+
+/* Recuadro destacado para la ecuación final y = mx + b */
+.lr-equation-box {
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-left: 5px solid var(--color-acento);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.lr-equation-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-secundario);
+  margin-bottom: 0.4rem;
+}
+
+.lr-equation-value {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-acento);
+  margin-bottom: 0.75rem;
+}
+
+.lr-equation-params {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  font-size: 0.92rem;
+  color: var(--color-texto);
+}
+
+.lr-summary-card {
+  margin-bottom: 1.5rem;
+  padding: 0.5rem 1.5rem;
+}
+
+.lr-card {
+  margin-bottom: 1.25rem;
+  padding: 1.15rem 1.5rem;
+}
+
+.lr-dataset-desc {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+  color: var(--color-secundario);
+}
+
+.lr-table-wrap {
+  max-height: 26rem;
+}
+
+.lr-ellipsis-row td {
+  text-align: center;
+  color: var(--color-secundario);
+  font-style: italic;
+  background: var(--color-fondo);
+}
+
+.lr-footnote {
+  margin: 0.85rem 0 0;
+  font-size: 0.83rem;
+  color: var(--color-secundario);
+}
+
+.lr-loading {
+  padding: 2rem;
+  text-align: center;
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+}

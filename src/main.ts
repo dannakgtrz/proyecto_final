@@ -1,10 +1,12 @@
 import "./styles/main.css";
 import "./styles/diagnostics.css";
 import "./styles/vectorAdd.css";
+import "./styles/linearRegression.css";
 import packageJson from "../package.json";
 import { renderProjectCard } from "./components/ProjectCard";
 import { mountWebGPUDiagnostics } from "./components/WebGPUDiagnostics";
 import { mountVectorAddDemo } from "./components/VectorAddDemo";
+import { mountLinearRegressionDemo } from "./components/LinearRegressionDemo";
 import { getEnvironmentStatus } from "./utils/environment";
 import type { ProjectInfo } from "./types/project";
 
@@ -34,5 +36,11 @@ if (app) {
   vectorAddSection.className = "vector-add-demo";
   app.appendChild(vectorAddSection);
   mountVectorAddDemo(vectorAddSection);
+
+  // Sección de regresión lineal simple en WebGPU (etapa 4).
+  const linearRegressionSection = document.createElement("section");
+  linearRegressionSection.className = "linear-regression-demo";
+  app.appendChild(linearRegressionSection);
+  mountLinearRegressionDemo(linearRegressionSection);
 }
 

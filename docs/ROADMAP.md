@@ -1,13 +1,13 @@
 # Hoja de ruta
 
-Plan de etapas del proyecto. Las etapas 1, 2 y 3 están realizadas; las demás son planes y no están implementadas.
+Plan de etapas del proyecto. Las etapas 1 a 4 están realizadas; las demás son planes y no están implementadas.
 
 | # | Etapa | Estado |
 |---|---|---|
 | 1 | Preparación del entorno y estructura base | Completada |
 | 2 | Introducción a WebGPU y detección del dispositivo GPU | Completada |
 | 3 | Primer shader de cómputo con WebGPU y WGSL (suma vectorial) | Completada |
-| 4 | Implementación de shaders WGSL | Pendiente |
+| 4 | Implementación matemática de la regresión lineal con WebGPU | Completada |
 | 5 | Regresión lineal y descenso de gradiente | Pendiente |
 | 6 | Implementación vectorizada | Pendiente |
 | 7 | Integración de TensorFlow.js | Pendiente |
@@ -22,7 +22,7 @@ Plan de etapas del proyecto. Las etapas 1, 2 y 3 están realizadas; las demás s
 1. **Preparación del entorno y estructura base.** Herramientas verificadas, proyecto Vite + TypeScript, carpetas, página inicial y documentación.
 2. **Introducción a WebGPU y detección del dispositivo GPU.** Comprobar que el navegador soporta WebGPU y obtener información del adaptador y dispositivo. *Realizada: diagnóstico en pantalla y pruebas documentadas en `ENVIRONMENT.md`.*
 3. **Primer shader de cómputo con WebGPU y WGSL.** Creación de buffers (STORAGE y STAGING), compilación de shader WGSL, pipeline de cómputo, despacho de workgroups y transferencia asíncrona de resultados CPU-GPU-CPU validados numéricamente. *Realizada.*
-4. **Implementación de shaders WGSL.** Escribir los primeros programas de cómputo en WGSL y ejecutarlos.
+4. **Implementación matemática de la regresión lineal con WebGPU.** Cálculo completo en WGSL (4 pasos con reducción paralela en memoria compartida) de $\bar{x}$, $\bar{y}$, pendiente ($m$) e intersección ($b$) para $y = mx + b$, con validación numérica frente a referencia CPU. *Realizada.*
 5. **Regresión lineal y descenso de gradiente.** Definir el modelo, la función de pérdida y el algoritmo de entrenamiento.
 6. **Implementación vectorizada.** Llevar el entrenamiento a la GPU con operaciones sobre vectores y matrices.
 7. **Integración de TensorFlow.js.** Implementar el mismo problema en TensorFlow.js como punto de comparación.
