@@ -1,0 +1,248 @@
+/* Estilos de la sección: Evaluación experimental de regresión lineal en WebGPU (Etapa 5).
+   Mantiene la paleta académica y sobria definida en main.css. */
+
+.experimental-evaluation {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--color-borde);
+}
+
+.exp-header {
+  margin-bottom: 1.25rem;
+}
+
+.exp-header h2 {
+  margin: 0 0 0.35rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  color: var(--color-acento);
+}
+
+.exp-panel {
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.exp-panel h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.05rem;
+  color: var(--color-acento);
+}
+
+.exp-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.exp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.exp-field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-secundario);
+}
+
+.exp-field select,
+.exp-field input {
+  width: 100%;
+  padding: 0.48rem 0.65rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--color-texto);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.exp-field select:focus,
+.exp-field input:focus {
+  outline: 2px solid #9ec5fe;
+  border-color: var(--color-acento);
+}
+
+.exp-memory-bar {
+  padding: 0.7rem 0.95rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-borde);
+  background: var(--color-fondo);
+  font-size: 0.86rem;
+  color: var(--color-texto);
+  margin-bottom: 1rem;
+}
+
+.exp-memory-bar--warn {
+  background: #fff8e6;
+  border-color: #e6cc80;
+  color: #6b4e00;
+}
+
+.exp-memory-bar--error {
+  background: #fdeaea;
+  border-color: #f0bcbc;
+  color: #8a1f1f;
+}
+
+.exp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.exp-status {
+  margin-bottom: 1.25rem;
+}
+
+.exp-banner {
+  padding: 0.95rem 1.2rem;
+  border-radius: 8px;
+  border: 1px solid;
+  margin-bottom: 1rem;
+}
+
+.exp-banner p {
+  margin: 0.3rem 0 0;
+  font-size: 0.92rem;
+}
+
+.exp-banner--info {
+  background: #eef4fb;
+  border-color: #bdd3ec;
+  color: var(--color-acento);
+}
+
+.exp-banner--ok {
+  background: var(--color-ok-fondo);
+  border-color: #b5dcc2;
+  color: var(--color-ok-texto);
+}
+
+.exp-banner--warn {
+  background: #fff8e6;
+  border-color: #e6cc80;
+  color: #6b4e00;
+}
+
+.exp-banner--failed {
+  background: #fdeaea;
+  border-color: #f0bcbc;
+  color: #8a1f1f;
+}
+
+.exp-section-title {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.12rem;
+  color: var(--color-acento);
+}
+
+.exp-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.exp-chart-box {
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.25rem;
+}
+
+.exp-chart-caption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-secundario);
+  margin-bottom: 0.5rem;
+}
+
+.exp-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.exp-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--color-secundario);
+}
+
+.exp-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+
+.exp-line {
+  display: inline-block;
+  width: 16px;
+  border-top: 2px dashed;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+
+.exp-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.83rem;
+  color: var(--color-secundario);
+}
+
+.exp-details {
+  margin-top: 0.75rem;
+}
+
+.exp-details summary {
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-acento);
+  margin-bottom: 0.5rem;
+}
+
+.exp-row-warmup {
+  background: #f5f7fa;
+  color: var(--color-secundario);
+}
+
+.exp-row-outlier {
+  background: #fff4f4;
+}
+
+.badge--warn {
+  background: #fff3cd;
+  color: #7c5600;
+}
+
+.exp-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.exp-history-header h3 {
+  margin: 0;
+}

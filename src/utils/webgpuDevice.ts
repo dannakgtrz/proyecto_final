@@ -21,6 +21,65 @@ function fail(
   return { ok: false, stage, message, adapter };
 }
 
+// Límites mínimos por defecto de la especificación WebGPU y techo objetivo
+// para soportar datasets grandes (p. ej. N=1,000,000 y D=100 en f32 ≈ 381.5 MiB).
+const DEFAULT_MAX_BUFFER_SIZE = 268_435_456; // 256 MiB
+const DEFAULT_MAX_STORAGE_BINDING_SIZE = 134_217_728; // 128 MiB
+const TARGET_BUFFER_CEILING_BYTES = 536_870_912; // 512 MiB
+
+function buildRequestedLimits(adapter: GPUAdapter): Record<string, number> {
+  const limits: Record<string, number> = {};
+
+  const targetBufferSize = Math.min(adapter.limits.maxBufferSize, TARGET_BUFFER_CEILING_BYTES);
+  if (targetBufferSize > DEFAULT_MAX_BUFFER_SIZE) {
+    limits.maxBufferSize = targetBufferSize;
+  }
+
+  const effectiveMaxBuffer = limits.maxBufferSize ?? adapter.limits.maxBufferSize;
+  const targetStorageBinding = Math.min(
+    adapter.limits.maxStorageBufferBindingSize,
+    TARGET_BUFFER_CEILING_BYTES,
+    effectiveMaxBuffer,
+  );
+  if (targetStorageBinding > DEFAULT_MAX_STORAGE_BINDING_SIZE) {
+    limits.maxStorageBufferBindingSize = targetStorageBinding;
+  }
+
+  return limits;
+}
+
+async function requestDeviceWithFallback(adapter: GPUAdapter): Promise<GPUDevice> {
+  const requiredFeatures: GPUFeatureName[] = adapter.features.has("timestamp-query")
+    ? ["timestamp-query"]
+    : [];
+  const requiredLimits = buildRequestedLimits(adapter);
+  const hasCustomLimits = Object.keys(requiredLimits).length > 0;
+
+  // Intento 1: solicitar timestamp-query (si el adaptador la soporta) y límites ampliados.
+  if (requiredFeatures.length > 0 || hasCustomLimits) {
+    try {
+      return await adapter.requestDevice({
+        requiredFeatures,
+        requiredLimits: hasCustomLimits ? requiredLimits : undefined,
+      });
+    } catch {
+      // Fallback si el navegador o controlador rechaza timestamp-query o los límites ampliados.
+    }
+  }
+
+  // Intento 2: solo límites ampliados sin timestamp-query.
+  if (hasCustomLimits) {
+    try {
+      return await adapter.requestDevice({ requiredLimits });
+    } catch {
+      // Fallback final a los valores por defecto de WebGPU.
+    }
+  }
+
+  // Intento 3: configuración por defecto de la especificación.
+  return await adapter.requestDevice();
+}
+
 export async function initializeWebGPU(): Promise<InitResult> {
   // 0. Si ya hay un dispositivo válido, lo reutilizamos.
   if (cachedContext) {
@@ -48,11 +107,12 @@ export async function initializeWebGPU(): Promise<InitResult> {
     );
   }
 
-  // 3. Solicitar el dispositivo. Sin argumentos: sin características opcionales
-  //    y con los límites por defecto.
+  // 3. Solicitar el dispositivo activando timestamp-query (si existe) y mayores
+  //    límites de buffer soportados por el adaptador, con respaldo seguro.
+  const adapterSupportsTimestampQuery = adapter.features.has("timestamp-query");
   let device: GPUDevice;
   try {
-    device = await adapter.requestDevice();
+    device = await requestDeviceWithFallback(adapter);
   } catch (error) {
     return fail("device", `requestDevice() lanzó un error. ${describeError(error)}`, adapter);
   }
@@ -66,7 +126,14 @@ export async function initializeWebGPU(): Promise<InitResult> {
     }
   });
 
-  cachedContext = { gpu, adapter, device };
+  const timestampQueryEnabled = device.features.has("timestamp-query");
+  cachedContext = {
+    gpu,
+    adapter,
+    device,
+    timestampQueryEnabled,
+    adapterSupportsTimestampQuery,
+  };
   return { ok: true, context: cachedContext, reused: false };
 }
 

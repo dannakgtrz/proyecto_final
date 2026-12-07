@@ -20,6 +20,10 @@ export interface WebGPUContext {
   gpu: GPU;
   adapter: GPUAdapter;
   device: GPUDevice;
+  /** Indica si el dispositivo activó la característica opcional timestamp-query. */
+  timestampQueryEnabled: boolean;
+  /** Indica si el adaptador reportó soporte para timestamp-query (aunque no se activara). */
+  adapterSupportsTimestampQuery: boolean;
 }
 
 // Resultado de initializeWebGPU(): éxito, o fallo indicando en qué paso ocurrió.

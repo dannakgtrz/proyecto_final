@@ -2,11 +2,13 @@ import "./styles/main.css";
 import "./styles/diagnostics.css";
 import "./styles/vectorAdd.css";
 import "./styles/linearRegression.css";
+import "./styles/experimentalEvaluation.css";
 import packageJson from "../package.json";
 import { renderProjectCard } from "./components/ProjectCard";
 import { mountWebGPUDiagnostics } from "./components/WebGPUDiagnostics";
 import { mountVectorAddDemo } from "./components/VectorAddDemo";
 import { mountLinearRegressionDemo } from "./components/LinearRegressionDemo";
+import { mountExperimentalEvaluation } from "./components/ExperimentalEvaluation";
 import { getEnvironmentStatus } from "./utils/environment";
 import type { ProjectInfo } from "./types/project";
 
@@ -17,7 +19,7 @@ const info: ProjectInfo = {
   projectType: "Proyecto académico de maestría",
   environmentStatus: getEnvironmentStatus(),
   version: packageJson.version, // se lee de package.json
-  status: "Proyecto base configurado",
+  status: "Etapa 5: Validación experimental en WebGPU",
 };
 
 // Insertamos el HTML dentro del <div id="app"> de index.html.
@@ -42,5 +44,11 @@ if (app) {
   linearRegressionSection.className = "linear-regression-demo";
   app.appendChild(linearRegressionSection);
   mountLinearRegressionDemo(linearRegressionSection);
+
+  // Sección de evaluación experimental de regresión lineal en WebGPU (etapa 5).
+  const experimentalSection = document.createElement("section");
+  experimentalSection.className = "experimental-evaluation";
+  app.appendChild(experimentalSection);
+  mountExperimentalEvaluation(experimentalSection);
 }
 

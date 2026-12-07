@@ -155,3 +155,86 @@ Pruebas ejecutadas el 01/12/2026 con Chrome 157 sobre la GPU integrada Intel(R) 
 ### 3. Estabilidad y manejo de errores
 - **Re-ejecución repetida:** correcta, sin errores de validación WebGPU ni advertencias en consola.
 - **Sin GPU (`--disable-gpu`):** la sección mostró el aviso de que `requestAdapter()` devolvió `null`, sin generar resultados simulados.
+
+---
+
+## Entorno real y resultados experimentales de la etapa 5
+
+Pruebas ejecutadas el **07/12/2026** sobre el equipo de desarrollo real, sin datos simulados ni valores inventados.
+
+### Configuración de hardware y software medida (07/12/2026)
+
+| Componente | Valor real detectado |
+|---|---|
+| Sistema operativo | Windows 11 Home (64 bits, 10.0.26200) |
+| Procesador (CPU) | 13th Gen Intel(R) Core(TM) i5-1334U (10 núcleos físicos, 12 procesadores lógicos) |
+| Memoria RAM del sistema | 16 GB (`16,806,244,352` bytes) |
+| GPU (WMI) | Intel(R) Iris(R) Xe Graphics · Driver `32.0.101.7076` · AdapterRAM reportado `2,147,479,552` bytes (≈ 2 GiB) |
+| Adaptador WebGPU (`adapter.info`) | `vendor: "intel"`, `architecture: "gen-12lp"` (`device` y `description` vacíos por privacidad del navegador) |
+| Navegador de pruebas | Google Chrome / HeadlessChrome `158.0.0.0` (Windows x64, backend Dawn/D3D12) |
+| Runtime / Build | Node.js `v24.13.0`, Vite `8.3.8`, TypeScript `7.0.2` |
+| Features activas en `GPUDevice` | `core-features-and-limits`, `timestamp-query` (2 activas de 21 reportadas por el adaptador) |
+| Límites activos en `GPUDevice` | `maxBufferSize = 536,870,912` B (512 MiB; adaptador: 2 GiB), `maxStorageBufferBindingSize = 536,870,912` B (512 MiB), `maxComputeWorkgroupsPerDimension = 65,535`, `maxComputeInvocationsPerWorkgroup = 256`, `maxStorageBuffersPerShaderStage = 8` |
+
+### Decisiones metodológicas para medir el rendimiento
+
+1. **Separación estricta de fases (A–E):**
+   - **Fase A (Inicialización):** preparación del dispositivo WebGPU, compilación asíncrona de shaders/pipelines (`createComputePipelineAsync`, únicamente cuando no están en caché o en la corrida *warm-up*) y creación de buffers/`BindGroup`. Se emplea `createComputePipelineAsync()` porque `createComputePipeline()` síncrono en Dawn/D3D12 puede diferir parte de la compilación al primer envío en cola y contaminar la Fase B.
+   - **Fase B (Transferencia CPU→GPU):** `device.queue.writeBuffer()` de parámetros, matriz `X`, vector `Y`, pesos iniciales y estado, finalizado con `await device.queue.onSubmittedWorkDone()` para evitar que la carga de memoria se solape con la Fase C.
+   - **Fase C (Ejecución en GPU):** codificación y envío en bloques anti-TDR de las $E$ épocas (3 compute passes/época) y la evaluación final (5 compute passes), sincronizado mediante `await device.queue.onSubmittedWorkDone()`.
+   - **Fase C' (Timestamps de GPU):** medición paralela en hardware mediante `GPUQuerySet` (`type: "timestamp"`), ya que el adaptador Intel Iris Xe en Chrome 158 expone `timestamp-query`. Permite cuantificar la diferencia entre tiempo efectivo de kernels en GPU y tiempo de pared host-sincronizado (que incluye ~8–10 ms de sobrecarga fija de cola, IPC del proceso GPU y controlador).
+   - **Fase D (Recuperación GPU→CPU):** `copyBufferToBuffer()` a staging buffers pequeños + `mapAsync(GPUMapMode.READ)` + copia a `Float32Array`/`BigUint64Array` + `unmap()`.
+   - **Fase E (Tiempo total):** suma $A + B + C + D$, verificada frente al reloj continuo `wallClockTotalMs` (excluyendo generación del dataset sintético en CPU y renderizado DOM).
+2. **Limitaciones documentadas de la instrumentación:**
+   - `performance.now()` en navegador presenta resolución reducida (~0.1 ms) por mitigaciones contra ataques de temporización (Spectre) y mide tiempo de pared (CPU + IPC + driver + GPU), no tiempo exclusivo del silicio GPU.
+   - Los timestamps de `GPUQuerySet` en WebGPU también son cuantizados por el navegador (típicamente a pasos de ~65–100 µs según plataforma) por seguridad; ejecuciones ultracortas pueden redondearse.
+   - El sistema utiliza memoria unificada (GPU integrada Intel Iris Xe sobre RAM compartida); las transferencias de gran escala (190–381 MiB) reflejan paginación/mapeo inicial del controlador en el *warm-up* (`1,459 ms` en *warm-up* frente a `459 ms` de media en repeticiones para $N = 1{,}000{,}000, D = 100$).
+3. **Protocolo de repetición y atípicos:**
+   - Cada serie ejecuta 1 corrida inicial de calentamiento (*warm-up*) con compilación en frío medida aparte y excluida de media/mediana/DE, seguida de $k$ repeticiones medidas con los pipelines ya compilados.
+   - Los valores atípicos se detectan mediante el criterio de Tukey ($[Q_1 - 1.5\cdot\text{IQR}, Q_3 + 1.5\cdot\text{IQR}]$ para $k \ge 4$) y **se conservan** tanto en los estadísticos como en el CSV exportado.
+
+### 1. Verificación de no regresión (Etapa 4) y validación matemática controlada (Etapa 5)
+
+- **Etapa 4 (OLS simple intacta):** caso base (`y = 2.5170x + 1.3067`) y ampliado 1,000 datos (`y = 2.5000x + 1.5011`), ambos validados sin errores.
+- **Batería matemática controlada (3/3 superadas, $\eta = 0.1$, 150 épocas):**
+
+| Caso | Dataset | Coeficientes reales → estimados | Error máx. $\|\hat{\beta}-\beta\|$ | MSE | $R^2$ | Estado |
+|---|---|---|---:|---:|---:|---|
+| 1. Simple sin ruido | $N=1{,}000, D=1, \sigma=0$ | $\beta_0: 1.50 \to 1.50000$, $\beta_1: 2.50 \to 2.50000$ | `4.768e-7` | `2.895e-13` | `1.000000` | Validado |
+| 2. Simple con ruido | $N=2{,}000, D=1, \sigma=0.25$ | $\beta_0: 1.50 \to 1.49093$, $\beta_1: 2.50 \to 2.49897$ | `0.009068` | `0.066301` | `0.989391` | Validado |
+| 3. Multivariable sin ruido | $N=1{,}000, D=2, \sigma=0$ | $\beta_0: -1.20 \to -1.20000$, $\beta_1: 3.00 \to 3.00000$, $\beta_2: -2.00 \to -2.00000$ | `4.768e-7` | `4.281e-13` | `1.000000` | Validado |
+
+- **Prueba de inestabilidad controlada ($\eta = 1.5$, $N = 1{,}000, D = 2, 40$ épocas):** detectó divergencia (`MSE = 5.592e+27`, estado `Inestable / Divergente (explosión numérica)`) sin bloquear ni producir errores de validación WebGPU.
+
+### 2. Escalamiento progresivo y repeticiones medidas (seed = 42, $\eta = 0.1$)
+
+Todos los experimentos mostraron **consistencia exacta (`0.000000` de dispersión en coeficientes, MSE y $R^2$)** entre repeticiones y **0 errores** en consola WebGPU.
+
+| $N$ | $D$ | Épocas | $\sigma$ | Rep. | MSE | $R^2$ | Error máx. coef | Transf. media (ms) | GPU host media (ms) | GPU TS media ± DE (ms) | Lect. media (ms) | Total media / mediana ± DE (ms) | Atípicos IQR (total) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 1,000 | 2 | 100 | 0.0 | 5 | `5.612e-13` | `1.000000` | `4.768e-7` | 6.70 | 13.08 | 5.34 ± 2.21 | 8.26 | 28.18 / 30.70 ± 4.10 | Ninguno |
+| 10,000 | 2 | 100 | 0.0 | 5 | `5.338e-13` | `1.000000` | `4.768e-7` | 6.56 | 16.28 | 7.66 ± 0.09 | 8.28 | 31.24 / 31.10 ± 1.05 | Rep. 1, 4 |
+| 100,000 | 2 | 100 | 0.0 | 5 | `5.445e-13` | `1.000000` | `4.768e-7` | 7.22 | 22.84 | 15.78 ± 8.77 | 8.84 | 39.00 / 33.10 ± 11.13 | Rep. 1 |
+| 1,000,000 | 2 | 100 | 0.0 | 5 | `5.457e-13` | `1.000000` | `4.768e-7` | 22.16 | 93.74 | 85.29 ± 7.53 | 5.62 | 121.82 / 121.50 ± 11.39 | Ninguno |
+| 10,000 | 10 | 100 | 0.1 | 5 | `0.009778` | `0.999718` | `0.001233` | 4.90 | 16.80 | 5.32 ± 0.03 | 7.86 | 29.84 / 30.30 ± 2.41 | Ninguno |
+| 10,000 | 50 | 100 | 0.1 | 5 | `0.009744` | `0.999798` | `0.001993` | 7.86 | 32.58 | 23.96 ± 0.56 | 4.60 | 45.40 / 45.90 ± 2.92 | Rep. 1, 3 |
+| 10,000 | 100 | 100 | 0.1 | 5 | `0.009709` | `0.999879` | `0.002108` | 12.58 | 63.24 | 54.57 ± 3.29 | 8.38 | 84.60 / 84.10 ± 3.69 | Ninguno |
+| 100,000 | 50 | 100 | 0.1 | 5 | `0.009939` | `0.999794` | `0.000704` | 33.98 | 307.62 | 298.36 ± 34.11 | 5.94 | 347.90 / 367.30 ± 32.69 | Ninguno |
+| 100,000 | 100 | 100 | 0.1 | 5 | `0.009934` | `0.999879` | `0.000752` | 61.02 | 458.56 | 447.02 ± 136.76 | 4.42 | 524.28 / 532.00 ± 155.03 | Ninguno |
+| 1,000,000 | 10 | 100 | 0.1 | 3 | `0.009997` | `0.999708` | `0.000196` | 56.27 | 446.00 | 435.75 ± 41.27 | 2.20 | 504.77 / 525.40 ± 39.34 | Req. ≥ 4 |
+| 1,000,000 | 50 | 50 | 0.1 | 3 | `0.009997` | `0.999792` | `0.000211` | 331.30 | 968.17 | 896.25 ± 191.51 | 1.83 | 1301.80 / 1145.60 ± 431.45 | Req. ≥ 4 |
+| 1,000,000 | 100 | 50 | 0.1 | 3 | `0.009996` | `0.999878` | `0.000232` | 459.23 | 1903.50 | 1717.50 ± 24.45 | 1.37 | 2364.47 / 2380.70 ± 124.65 | Req. ≥ 4 |
+
+- **Compilación en frío (primera corrida de sesión):** `83.60 ms` aislada dentro de la Fase A (`init_time_ms = 86.50 ms`), sin contaminar la Fase B (`transfer_time_ms = 9.50 ms`). En *warm-ups* posteriores con caché de driver caliente, `cold_pipeline_compile_ms` osciló entre `0.90 ms` y `26.10 ms`; en las repeticiones medidas, `init_time_ms` (creación de buffers y `BindGroup`) se mantuvo entre `0.10 ms` y `0.50 ms`.
+- **Archivo CSV real exportado desde la aplicación:** `results/webgpu_linear_regression_results_2026-12-07T22-18-56.csv` (71 líneas: 1 encabezado de 36 columnas + 70 registros reales de ejecución).
+
+### 3. Pruebas de control de errores y verificaciones unitarias (Etapa 5)
+
+| Prueba | Resultado real |
+|---|---|
+| Chrome sin GPU (`--disable-gpu`) | Aviso claro de `requestAdapter() devolvió null`; botones de entrenamiento, repetición y validación matemática deshabilitados; 0 excepciones no capturadas. |
+| Reproducibilidad exacta por semilla | Dos generaciones consecutivas con `seed = 42` ($N=1{,}000, D=10, \sigma=0.1$) produjeron arreglos `X` e `Y` bit a bit idénticos. |
+| Exceso de límite 128 MiB por defecto ($N=1{,}000{,}000, D=100$) | Bloqueado preventivamente informando exceso de `maxStorageBufferBindingSize` (128 MiB) y `maxBufferSize` (256 MiB). |
+| Exceso de límite ampliado 512 MiB ($N=1{,}000{,}000, D=200$) | Bloqueado preventivamente informando exceso de `maxStorageBufferBindingSize` (512 MiB) y `maxBufferSize` (512 MiB). |
+| Estadísticos y atípicos IQR (`[10, 11, 10.5, 10.2, 45]`) | Media `17.34` (conservando el atípico), mediana `10.5`, DE `15.467`, atípico detectado en repetición `5`. |
+| Consola del navegador durante 70 ejecuciones GPU | 0 errores de validación WebGPU, 0 errores OOM, 0 advertencias WGSL, 0 excepciones JS. |
