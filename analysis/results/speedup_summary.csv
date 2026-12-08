@@ -1,0 +1,9 @@
+﻿compared_impl_id,compared_implementation,metric,configs_comparable,best_speedup_webgpu_x,best_speedup_config,worst_speedup_webgpu_x,worst_speedup_config,median_speedup_x,geometric_mean_speedup_x,webgpu_faster_count,compared_faster_count,pct_configs_webgpu_faster,pct_configs_compared_faster
+tfjs-webgpu,TF.js WebGPU,Tiempo de entrenamiento,12,16.132530120481928,C01 (1k×2 (100e)),0.6780982073265782,C08 (100k×50 (50e)),3.4567274725345256,3.3610363278840545,10,2,83.33333333333334,16.666666666666664
+tfjs-webgpu,TF.js WebGPU,Tiempo total comparable (parcial),12,6.2100840336134455,C01 (1k×2 (100e)),0.6085063630274614,C08 (100k×50 (50e)),2.2120376570685782,2.3111035743164066,10,2,83.33333333333334,16.666666666666664
+tfjs-webgl,TF.js WebGL,Tiempo de entrenamiento,11,8.951807228915662,C01 (1k×2 (100e)),1.2461538461538462,C07 (10k×100 (100e)),5.01840490797546,4.641164644625565,11,0,100.0,0.0
+tfjs-webgl,TF.js WebGL,Tiempo total comparable (parcial),11,6.544457978075518,C10 (1M×10 (50e)),1.2307142857142859,C07 (10k×100 (100e)),3.2225806451612904,3.2993702371168028,11,0,100.0,0.0
+tfjs-cpu,TF.js CPU,Tiempo de entrenamiento,7,84.82436974789917,C04 (1M×2 (50e)),4.421686746987952,C01 (1k×2 (100e)),23.458064516129035,19.909342812717263,7,0,100.0,0.0
+tfjs-cpu,TF.js CPU,Tiempo total comparable (parcial),7,66.98473788984738,C04 (1M×2 (50e)),1.5756302521008403,C01 (1k×2 (100e)),11.459119496855346,12.005866350418943,7,0,100.0,0.0
+tf-python-cpu,TF Python CPU,Tiempo de entrenamiento,12,1.4266129856850716,C10 (1M×10 (50e)),0.3964615384615385,C07 (10k×100 (100e)),0.9718492406601195,0.8534112355722786,6,6,50.0,50.0
+tf-python-cpu,TF Python CPU,Tiempo total comparable (parcial),12,1.2111254567600487,C10 (1M×10 (50e)),0.2967290322580645,C02 (10k×2 (100e)),0.6475723460230306,0.594554713337051,2,10,16.666666666666664,83.33333333333334

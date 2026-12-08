@@ -1,0 +1,128 @@
+{
+  "generated_at_utc": "2026-12-08T02:52:11.855696+00:00",
+  "stage": "Etapa 8 - Análisis Estadístico Integral, Comparación de Rendimiento y Conclusiones Experimentales",
+  "read_only_sources_verified": true,
+  "reproduction_command": "python -m analysis.scripts.generate_final_report",
+  "python_runtime": {
+    "python_version": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "scikit_learn": "1.9.1",
+      "tensorflow_installed_in_venv": "2.21.0"
+    }
+  },
+  "historical_experiment_environment": {
+    "cpu": "13th Gen Intel Core i5-1334U (10 cores / 12 threads)",
+    "gpu": "Intel Iris Xe Graphics (gen-12lp, iGPU memoria unificada)",
+    "ram": "16 GB",
+    "os": "Windows 11 Home 64-bit",
+    "browser_stages_5_6": "Chrome / HeadlessChrome 158.0.0.0",
+    "tfjs_version_stage_6": "4.22.0",
+    "python_version_stage_7": "3.12.10",
+    "tensorflow_python_version_stage_7": "2.21.0 (CPU:0 oneDNN, sin GPU CUDA)"
+  },
+  "statistical_parameters": {
+    "alpha": 0.05,
+    "iqr_quantile_method": "linear (R-7)",
+    "tukey_fence_multiplier": 1.5,
+    "std_ddof": 1,
+    "outliers_removed": false,
+    "warmups_excluded_from_main_stats": true,
+    "bootstrap_resamples": 5000,
+    "bootstrap_seed": 20261208,
+    "bootstrap_min_n": 5,
+    "multiple_testing_correction": "Holm-Bonferroni",
+    "speedup_formula": "T_comparada / T_WebGPU",
+    "estimated_ops_per_epoch_formula": "4*N*D + 4*N + 2*(D + 1)",
+    "chart_dpi": 300
+  },
+  "source_files_sha256": {
+    "stage5_csv": "f6e911097c6a34ef12f0f10cb6779b9ab3a496d573872807f72306157f758570",
+    "stage6_csv": "4001165cdc5ae23fbcf4174ac328ecc9f87e657ba8435daed8f53e800e082c6a",
+    "stage7_csv": "fa44aa940fc02c9ea9526e7e86263c3b27a667f3136c9e79414bf51cce4757c5",
+    "stage7_consolidated_all": "4e4be9cd438e2d2e950ac8930fbb5bebdc4318a46791d6f1b05a5d357ca9a436",
+    "stage7_consolidated_summary": "bdeca849e61cb7b81791ad589c26311ca99ce41243de2cb8660510290718b32d",
+    "stage7_config_json": "2b0bde254387b1ff386897f26feb91a1beba98f46dceef4c51613e76cbd50225",
+    "stage7_report_md": "3597e7bd135733102003c170e100e8a4c8c90888a0f2f640326d992771b769fc"
+  },
+  "generated_tables": {
+    "01_descriptive_stats": {
+      "csv": "C:\\proyecto_final\\analysis\\tables\\01_descriptive_stats.csv",
+      "md": "C:\\proyecto_final\\analysis\\tables\\01_descriptive_stats.md",
+      "rows": 108
+    },
+    "02_mathematical_quality": {
+      "csv": "C:\\proyecto_final\\analysis\\tables\\02_mathematical_quality.csv",
+      "md": "C:\\proyecto_final\\analysis\\tables\\02_mathematical_quality.md",
+      "rows": 54
+    },
+    "03_training_time_comparison": {
+      "csv": "C:\\proyecto_final\\analysis\\tables\\03_training_time_comparison.csv",
+      "md": "C:\\proyecto_final\\analysis\\tables\\03_training_time_comparison.md",
+      "rows": 12
+    },
+    "04_total_time_comparison": {
+      "csv": "C:\\proyecto_final\\analysis\\tables\\04_total_time_comparison.csv",
+      "md": "C:\\proyecto_final\\analysis\\tables\\04_total_time_comparison.md",
+      "rows": 12
+    },
+    "05_speedup_by_config": {
+      "csv": "C:\\proyecto_final\\analysis\\tables\\05_speedup_by_config.csv",
+      "md": "C:\\proyecto_final\\analysis\\tables\\05_speedup_by_config.md",
+      "rows": 48
+    },
+    "06_scalability_by_n": {
+      "csv": "C:\\proyecto_final\\analysis\\tables\\06_scalability_by_n.csv",
+      "md": "C:\\proyecto_final\\analysis\\tables\\06_scalability_by_n.md",
+      "rows": 45
+    },
+    "07_scalability_by_d": {
+      "csv": "C:\\proyecto_final\\analysis\\tables\\07_scalability_by_d.csv",
+      "md": "C:\\proyecto_final\\analysis\\tables\\07_scalability_by_d.md",
+      "rows": 49
+    },
+    "08_breakeven_analysis": {
+      "csv": "C:\\proyecto_final\\analysis\\tables\\08_breakeven_analysis.csv",
+      "md": "C:\\proyecto_final\\analysis\\tables\\08_breakeven_analysis.md",
+      "rows": 42
+    },
+    "09_warmup_analysis": {
+      "csv": "C:\\proyecto_final\\analysis\\tables\\09_warmup_analysis.csv",
+      "md": "C:\\proyecto_final\\analysis\\tables\\09_warmup_analysis.md",
+      "rows": 54
+    },
+    "10_outliers_tukey_iqr": {
+      "csv": "C:\\proyecto_final\\analysis\\tables\\10_outliers_tukey_iqr.csv",
+      "md": "C:\\proyecto_final\\analysis\\tables\\10_outliers_tukey_iqr.md",
+      "rows": 31
+    },
+    "11_omitted_and_limitations": {
+      "csv": "C:\\proyecto_final\\analysis\\tables\\11_omitted_and_limitations.csv",
+      "md": "C:\\proyecto_final\\analysis\\tables\\11_omitted_and_limitations.md",
+      "rows": 14
+    },
+    "12_inferential_tests": {
+      "csv": "C:\\proyecto_final\\analysis\\tables\\12_inferential_tests.csv",
+      "md": "C:\\proyecto_final\\analysis\\tables\\12_inferential_tests.md",
+      "rows": 10
+    }
+  },
+  "generated_charts": [
+    "C:\\proyecto_final\\analysis\\charts\\01_training_time_comparison.png",
+    "C:\\proyecto_final\\analysis\\charts\\02_total_time_comparison.png",
+    "C:\\proyecto_final\\analysis\\charts\\03_scalability_by_n.png",
+    "C:\\proyecto_final\\analysis\\charts\\04_scalability_by_d.png",
+    "C:\\proyecto_final\\analysis\\charts\\05_mse_comparison.png",
+    "C:\\proyecto_final\\analysis\\charts\\06_r2_comparison.png",
+    "C:\\proyecto_final\\analysis\\charts\\07_speedup_vs_webgpu.png",
+    "C:\\proyecto_final\\analysis\\charts\\08_breakeven_analysis.png",
+    "C:\\proyecto_final\\analysis\\charts\\09_warmup_vs_measured.png",
+    "C:\\proyecto_final\\analysis\\charts\\10_dispersion_variability.png",
+    "C:\\proyecto_final\\analysis\\charts\\11_cpu_vs_gpu_comparison.png",
+    "C:\\proyecto_final\\analysis\\charts\\12_confidence_intervals_95.png"
+  ]
+}

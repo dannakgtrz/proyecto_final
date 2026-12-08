@@ -1,0 +1,700 @@
+{
+  "audit": {
+    "counts": {
+      "stage5_rows": 70,
+      "stage6_rows": 216,
+      "stage7_rows": 60,
+      "sum_s5_s6_s7": 346,
+      "stage7_consolidated_all_rows": 346,
+      "stage7_consolidated_summary_rows": 70,
+      "consolidated_count_matches_sources": true
+    },
+    "integrity_checks": {
+      "zero_exact_duplicates_all_sources": true,
+      "stage6_and_stage7_12_configs_identical": true,
+      "stage5_exact_config_overlap_with_stage6": 3,
+      "stage5_non_converged_rows": 1,
+      "stage6_non_converged_rows": 1,
+      "stage7_non_converged_rows": 0,
+      "stage5_divergence_explanation": "La única fila no convergente en Etapa 5 corresponde a la prueba deliberada de inestabilidad numérica (N=1,000, D=2, 40 épocas, η=1.5, run_type='single').",
+      "stage5_vs_stage6_role_note": "La Etapa 5 evaluó WebGPU nativo de forma exploratoria (incluyendo σ=0 en D=2 y 100 épocas en 100k×50/100 y 1M×10). La comparación controlada 1:1 entre las 5 implementaciones se realiza sobre las 12 configuraciones idénticas de Etapa 6 + Etapa 7 (seed=42, σ=0.1, η=0.1), conservando Etapa 5 en el consolidado para trazabilidad histórica."
+    },
+    "source_checksums": {
+      "stage5_csv": "f6e911097c6a34ef12f0f10cb6779b9ab3a496d573872807f72306157f758570",
+      "stage6_csv": "4001165cdc5ae23fbcf4174ac328ecc9f87e657ba8435daed8f53e800e082c6a",
+      "stage7_csv": "fa44aa940fc02c9ea9526e7e86263c3b27a667f3136c9e79414bf51cce4757c5",
+      "stage7_consolidated_all": "4e4be9cd438e2d2e950ac8930fbb5bebdc4318a46791d6f1b05a5d357ca9a436",
+      "stage7_consolidated_summary": "bdeca849e61cb7b81791ad589c26311ca99ce41243de2cb8660510290718b32d",
+      "stage7_config_json": "2b0bde254387b1ff386897f26feb91a1beba98f46dceef4c51613e76cbd50225",
+      "stage7_report_md": "3597e7bd135733102003c170e100e8a4c8c90888a0f2f640326d992771b769fc"
+    },
+    "csv_audits": {
+      "stage5_csv": {
+        "key": "stage5_csv",
+        "path": "C:\\proyecto_final\\results\\webgpu_linear_regression_results_2026-12-07T22-18-56.csv",
+        "exists": true,
+        "size_bytes": 28657,
+        "sha256": "f6e911097c6a34ef12f0f10cb6779b9ab3a496d573872807f72306157f758570",
+        "row_count": 70,
+        "column_count": 36,
+        "columns": [
+          "experiment_id",
+          "timestamp_iso",
+          "samples_n",
+          "features_d",
+          "epochs",
+          "learning_rate",
+          "noise_std",
+          "seed",
+          "run_type",
+          "repetition_number",
+          "is_outlier_total_ms",
+          "mse",
+          "r2",
+          "max_coef_error",
+          "mae_coef_error",
+          "converged",
+          "init_time_ms",
+          "pipelines_compiled_cold",
+          "cold_pipeline_compile_ms",
+          "transfer_time_ms",
+          "gpu_execution_time_ms",
+          "gpu_timestamp_ms",
+          "readback_time_ms",
+          "total_time_ms",
+          "wall_clock_total_ms",
+          "workgroup_size",
+          "row_blocks",
+          "gpu_vendor",
+          "gpu_architecture",
+          "gpu_device",
+          "gpu_description",
+          "timestamp_query_enabled",
+          "max_buffer_size_bytes",
+          "max_storage_buffer_binding_bytes",
+          "hardware_concurrency",
+          "user_agent"
+        ],
+        "exact_duplicates": 0,
+        "run_type_counts": {
+          "repetition": 54,
+          "warmup": 12,
+          "single": 4
+        },
+        "implementation_counts": {},
+        "null_counts_by_column": {
+          "gpu_device": 70,
+          "gpu_description": 70
+        },
+        "unique_experiment_ids": 16,
+        "unique_configs_count": 16,
+        "time_units_confirmed": "Milisegundos (ms) en 9 columnas (*_ms)",
+        "notes": [
+          "Contiene 4 corridas de tipo 'single' (3 pruebas de validación matemática + 1 prueba de divergencia controlada η=1.5), aparte de las 12 series de calentamiento + repeticiones."
+        ]
+      },
+      "stage6_csv": {
+        "key": "stage6_csv",
+        "path": "C:\\proyecto_final\\results\\comparison_webgpu_vs_tfjs_2026-12-08T01-32-18.csv",
+        "exists": true,
+        "size_bytes": 91238,
+        "sha256": "4001165cdc5ae23fbcf4174ac328ecc9f87e657ba8435daed8f53e800e082c6a",
+        "row_count": 216,
+        "column_count": 38,
+        "columns": [
+          "experiment_id",
+          "timestamp_iso",
+          "execution_order",
+          "implementation",
+          "implementation_id",
+          "backend_requested",
+          "backend_active",
+          "samples_n",
+          "features_d",
+          "epochs",
+          "learning_rate",
+          "noise_std",
+          "seed",
+          "run_type",
+          "repetition_number",
+          "is_outlier_total_ms",
+          "mse",
+          "r2",
+          "max_coef_error_vs_true",
+          "mae_coef_error_vs_true",
+          "max_coef_diff_vs_webgpu",
+          "max_pred_diff_vs_webgpu",
+          "converged",
+          "init_time_ms",
+          "data_prep_time_ms",
+          "transfer_time_ms",
+          "training_time_ms",
+          "gpu_timestamp_ms",
+          "readback_time_ms",
+          "total_time_ms",
+          "wall_clock_total_ms",
+          "tensor_count_delta",
+          "tensor_bytes_delta",
+          "hardware_gpu_vendor",
+          "hardware_gpu_architecture",
+          "hardware_concurrency",
+          "browser_user_agent",
+          "tfjs_version"
+        ],
+        "exact_duplicates": 0,
+        "run_type_counts": {
+          "repetition": 174,
+          "warmup": 42
+        },
+        "implementation_counts": {
+          "webgpu-native": 60,
+          "tfjs-webgpu": 60,
+          "tfjs-webgl": 56,
+          "tfjs-cpu": 40
+        },
+        "null_counts_by_column": {
+          "transfer_time_ms": 156,
+          "gpu_timestamp_ms": 156,
+          "tensor_count_delta": 60,
+          "tensor_bytes_delta": 60
+        },
+        "unique_experiment_ids": 12,
+        "unique_configs_count": 12,
+        "time_units_confirmed": "Milisegundos (ms) en 9 columnas (*_ms)",
+        "notes": [
+          "Contiene las 12 configuraciones de comparación controlada entre WebGPU nativo y TensorFlow.js (CPU, WebGL y WebGPU) con seed=42, σ=0.1, η=0.1."
+        ]
+      },
+      "stage7_csv": {
+        "key": "stage7_csv",
+        "path": "C:\\proyecto_final\\python\\results\\tf_python_experiments.csv",
+        "exists": true,
+        "size_bytes": 29624,
+        "sha256": "fa44aa940fc02c9ea9526e7e86263c3b27a667f3136c9e79414bf51cce4757c5",
+        "row_count": 60,
+        "column_count": 47,
+        "columns": [
+          "stage",
+          "experiment_id",
+          "stage6_experiment_id",
+          "config_index",
+          "timestamp_iso",
+          "implementation",
+          "implementation_id",
+          "backend",
+          "device_used",
+          "device_type",
+          "loss_mode",
+          "samples_n",
+          "features_d",
+          "epochs",
+          "learning_rate",
+          "noise_std",
+          "seed",
+          "run_type",
+          "repetition_number",
+          "is_outlier_total_ms",
+          "mse",
+          "rmse",
+          "r2",
+          "intercept_estimated",
+          "intercept_true",
+          "max_coef_error_vs_true",
+          "mae_coef_error_vs_true",
+          "residual_mean",
+          "residual_std",
+          "converged",
+          "mse_diff_vs_stage6_webgpu",
+          "r2_diff_vs_stage6_webgpu",
+          "max_coef_diff_vs_numpy_f64",
+          "max_pred_diff_vs_numpy_f64",
+          "init_time_ms",
+          "graph_traced_cold",
+          "cold_graph_trace_ms",
+          "data_prep_time_ms",
+          "transfer_time_ms",
+          "training_time_ms",
+          "readback_time_ms",
+          "total_time_ms",
+          "wall_clock_total_ms",
+          "python_version",
+          "tensorflow_version",
+          "cpu_logical_cores",
+          "platform_os"
+        ],
+        "exact_duplicates": 0,
+        "run_type_counts": {
+          "repetition": 48,
+          "warmup": 12
+        },
+        "implementation_counts": {
+          "tf-python-cpu": 60
+        },
+        "null_counts_by_column": {
+          "max_coef_diff_vs_numpy_f64": 20,
+          "max_pred_diff_vs_numpy_f64": 20,
+          "transfer_time_ms": 60
+        },
+        "unique_experiment_ids": 12,
+        "unique_configs_count": 12,
+        "time_units_confirmed": "Milisegundos (ms) en 9 columnas (*_ms)",
+        "notes": [
+          "Contiene las 12 configuraciones equivalentes ejecutadas en TensorFlow Python 2.21.0 (CPU:0 oneDNN): 12 warm-ups + 48 repeticiones medidas = 60 registros."
+        ]
+      },
+      "stage7_consolidated_all": {
+        "key": "stage7_consolidated_all",
+        "path": "C:\\proyecto_final\\python\\results\\consolidated_all_runs_stages5_6_7.csv",
+        "exists": true,
+        "size_bytes": 123750,
+        "sha256": "4e4be9cd438e2d2e950ac8930fbb5bebdc4318a46791d6f1b05a5d357ca9a436",
+        "row_count": 346,
+        "column_count": 28,
+        "columns": [
+          "stage",
+          "experiment_id",
+          "timestamp_iso",
+          "implementation",
+          "implementation_id",
+          "backend",
+          "device_category",
+          "device_detail",
+          "samples_n",
+          "features_d",
+          "epochs",
+          "learning_rate",
+          "noise_std",
+          "seed",
+          "run_type",
+          "repetition_number",
+          "is_outlier_total_ms",
+          "mse",
+          "r2",
+          "init_time_ms",
+          "data_prep_time_ms",
+          "transfer_time_ms",
+          "training_time_ms",
+          "gpu_timestamp_ms",
+          "readback_time_ms",
+          "total_time_ms",
+          "hardware",
+          "software_version"
+        ],
+        "exact_duplicates": 0,
+        "run_type_counts": {
+          "repetition": 276,
+          "warmup": 66,
+          "single": 4
+        },
+        "implementation_counts": {
+          "webgpu-native-s5": 70,
+          "webgpu-native": 60,
+          "tfjs-webgpu": 60,
+          "tf-python-cpu": 60,
+          "tfjs-webgl": 56,
+          "tfjs-cpu": 40
+        },
+        "null_counts_by_column": {
+          "transfer_time_ms": 216,
+          "gpu_timestamp_ms": 216
+        },
+        "unique_experiment_ids": 40,
+        "unique_configs_count": 25,
+        "time_units_confirmed": "Milisegundos (ms) en 8 columnas (*_ms)",
+        "notes": []
+      },
+      "stage7_consolidated_summary": {
+        "key": "stage7_consolidated_summary",
+        "path": "C:\\proyecto_final\\python\\results\\consolidated_summary_comparison.csv",
+        "exists": true,
+        "size_bytes": 21605,
+        "sha256": "bdeca849e61cb7b81791ad589c26311ca99ce41243de2cb8660510290718b32d",
+        "row_count": 70,
+        "column_count": 28,
+        "columns": [
+          "stage",
+          "samples_n",
+          "features_d",
+          "epochs",
+          "learning_rate",
+          "noise_std",
+          "seed",
+          "implementation",
+          "implementation_id",
+          "backend",
+          "device_category",
+          "device_detail",
+          "status",
+          "repetitions",
+          "mse",
+          "r2",
+          "train_mean_ms",
+          "train_median_ms",
+          "train_std_ms",
+          "total_mean_ms",
+          "total_median_ms",
+          "total_std_ms",
+          "warmup_total_ms",
+          "outliers_iqr_total",
+          "speedup_train_vs_webgpu",
+          "speedup_total_vs_webgpu",
+          "hardware",
+          "software_version"
+        ],
+        "exact_duplicates": 0,
+        "run_type_counts": {},
+        "implementation_counts": {
+          "webgpu-native-s5": 16,
+          "webgpu-native": 12,
+          "tfjs-webgpu": 12,
+          "tf-python-cpu": 12,
+          "tfjs-webgl": 11,
+          "tfjs-cpu": 7
+        },
+        "null_counts_by_column": {
+          "warmup_total_ms": 4,
+          "outliers_iqr_total": 52,
+          "speedup_train_vs_webgpu": 16,
+          "speedup_total_vs_webgpu": 16
+        },
+        "unique_experiment_ids": 0,
+        "unique_configs_count": 25,
+        "time_units_confirmed": "Milisegundos (ms) en 7 columnas (*_ms)",
+        "notes": []
+      }
+    },
+    "stage7_environment_snapshot": {
+      "python_version": "3.12.10",
+      "tensorflow_version": "2.21.0",
+      "numpy_version": "2.5.5",
+      "pandas_version": "3.1.2",
+      "matplotlib_version": "3.11.2",
+      "scikit_learn_version": "1.9.1",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "cpu_logical_cores": 12,
+      "built_with_cuda": false,
+      "onednn_enabled": true,
+      "physical_cpus": [
+        "/physical_device:CPU:0"
+      ],
+      "physical_gpus": [],
+      "selected_device": "/CPU:0",
+      "device_type": "CPU",
+      "gpu_unavailable_reason": "TensorFlow >= 2.11 no ofrece soporte nativo de GPU en Windows y la GPU del equipo es Intel Iris Xe (sin CUDA). Se ejecuta de forma estable y reproducible en CPU con oneDNN."
+    }
+  },
+  "quality_summary": {
+    "webgpu-native": {
+      "configs_evaluated": 12,
+      "all_measured_converged": true,
+      "max_delta_mse_vs_webgpu": 0.0,
+      "max_delta_r2_vs_webgpu": 0.0,
+      "max_mse_rep_spread": 0.0,
+      "max_r2_rep_spread": 0.0,
+      "max_coef_error_vs_true": 0.00502396,
+      "max_coef_diff_vs_webgpu": 0.0,
+      "max_pred_diff_vs_webgpu": 0.0,
+      "max_coef_diff_vs_numpy_f64": null,
+      "max_pred_diff_vs_numpy_f64": null
+    },
+    "tfjs-webgpu": {
+      "configs_evaluated": 12,
+      "all_measured_converged": true,
+      "max_delta_mse_vs_webgpu": 9.999999999940612e-09,
+      "max_delta_r2_vs_webgpu": 3.0000000039720476e-08,
+      "max_mse_rep_spread": 0.0,
+      "max_r2_rep_spread": 0.0,
+      "max_coef_error_vs_true": 0.00502396,
+      "max_coef_diff_vs_webgpu": 1.192093e-07,
+      "max_pred_diff_vs_webgpu": 7.629395e-06,
+      "max_coef_diff_vs_numpy_f64": null,
+      "max_pred_diff_vs_numpy_f64": null
+    },
+    "tfjs-webgl": {
+      "configs_evaluated": 11,
+      "all_measured_converged": true,
+      "max_delta_mse_vs_webgpu": 9.999999999940612e-09,
+      "max_delta_r2_vs_webgpu": 3.0000000039720476e-08,
+      "max_mse_rep_spread": 0.0,
+      "max_r2_rep_spread": 0.0,
+      "max_coef_error_vs_true": 0.00502396,
+      "max_coef_diff_vs_webgpu": 1.192093e-07,
+      "max_pred_diff_vs_webgpu": 5.722046e-06,
+      "max_coef_diff_vs_numpy_f64": null,
+      "max_pred_diff_vs_numpy_f64": null
+    },
+    "tfjs-cpu": {
+      "configs_evaluated": 7,
+      "all_measured_converged": true,
+      "max_delta_mse_vs_webgpu": 9.999999999940612e-09,
+      "max_delta_r2_vs_webgpu": 3.0000000039720476e-08,
+      "max_mse_rep_spread": 0.0,
+      "max_r2_rep_spread": 0.0,
+      "max_coef_error_vs_true": 0.00502396,
+      "max_coef_diff_vs_webgpu": 1.192093e-07,
+      "max_pred_diff_vs_webgpu": 5.722046e-06,
+      "max_coef_diff_vs_numpy_f64": null,
+      "max_pred_diff_vs_numpy_f64": null
+    },
+    "tf-python-cpu": {
+      "configs_evaluated": 12,
+      "all_measured_converged": true,
+      "max_delta_mse_vs_webgpu": 9.999999999940612e-09,
+      "max_delta_r2_vs_webgpu": 0.0,
+      "max_mse_rep_spread": 0.0,
+      "max_r2_rep_spread": 0.0,
+      "max_coef_error_vs_true": 0.00502396,
+      "max_coef_diff_vs_webgpu": null,
+      "max_pred_diff_vs_webgpu": null,
+      "max_coef_diff_vs_numpy_f64": 5.597338e-07,
+      "max_pred_diff_vs_numpy_f64": 5.032447e-06
+    }
+  },
+  "speedup_summary": {
+    "tfjs-webgpu": {
+      "training": {
+        "configs_comparable": 12,
+        "best_speedup_webgpu": 16.132530120481928,
+        "best_speedup_config": "C01 (1k×2 (100e))",
+        "worst_speedup_webgpu": 0.6780982073265782,
+        "worst_speedup_config": "C08 (100k×50 (50e))",
+        "median_speedup": 3.4567274725345256,
+        "geometric_mean_speedup": 3.3610363278840545,
+        "stratified_arithmetic_means": {
+          "Grande (N·D > 5×10⁶)": 2.751735277356512,
+          "Mediano (10⁵ < N·D ≤ 5×10⁶)": 3.7358508263234604,
+          "Pequeño (N·D ≤ 10⁵)": 9.518099788824802
+        },
+        "webgpu_faster_count": 10,
+        "compared_faster_count": 2,
+        "ties_count": 0,
+        "pct_configs_webgpu_faster": 83.33333333333334,
+        "pct_configs_compared_faster": 16.666666666666664
+      },
+      "total_comparable": {
+        "configs_comparable": 12,
+        "best_speedup_webgpu": 6.2100840336134455,
+        "best_speedup_config": "C01 (1k×2 (100e))",
+        "worst_speedup_webgpu": 0.6085063630274614,
+        "worst_speedup_config": "C08 (100k×50 (50e))",
+        "median_speedup": 2.2120376570685782,
+        "geometric_mean_speedup": 2.3111035743164066,
+        "stratified_arithmetic_means": {
+          "Grande (N·D > 5×10⁶)": 1.9947705434334984,
+          "Mediano (10⁵ < N·D ≤ 5×10⁶)": 2.859724897552682,
+          "Pequeño (N·D ≤ 10⁵)": 4.404943815627285
+        },
+        "webgpu_faster_count": 10,
+        "compared_faster_count": 2,
+        "ties_count": 0,
+        "pct_configs_webgpu_faster": 83.33333333333334,
+        "pct_configs_compared_faster": 16.666666666666664
+      }
+    },
+    "tfjs-webgl": {
+      "training": {
+        "configs_comparable": 11,
+        "best_speedup_webgpu": 8.951807228915662,
+        "best_speedup_config": "C01 (1k×2 (100e))",
+        "worst_speedup_webgpu": 1.2461538461538462,
+        "worst_speedup_config": "C07 (10k×100 (100e))",
+        "median_speedup": 5.01840490797546,
+        "geometric_mean_speedup": 4.641164644625565,
+        "stratified_arithmetic_means": {
+          "Grande (N·D > 5×10⁶)": 8.425794162974777,
+          "Mediano (10⁵ < N·D ≤ 5×10⁶)": 3.0127670068151424,
+          "Pequeño (N·D ≤ 10⁵)": 6.4266298520819864
+        },
+        "webgpu_faster_count": 11,
+        "compared_faster_count": 0,
+        "ties_count": 0,
+        "pct_configs_webgpu_faster": 100.0,
+        "pct_configs_compared_faster": 0.0
+      },
+      "total_comparable": {
+        "configs_comparable": 11,
+        "best_speedup_webgpu": 6.544457978075518,
+        "best_speedup_config": "C10 (1M×10 (50e))",
+        "worst_speedup_webgpu": 1.2307142857142859,
+        "worst_speedup_config": "C07 (10k×100 (100e))",
+        "median_speedup": 3.2225806451612904,
+        "geometric_mean_speedup": 3.2993702371168028,
+        "stratified_arithmetic_means": {
+          "Grande (N·D > 5×10⁶)": 6.259775940886702,
+          "Mediano (10⁵ < N·D ≤ 5×10⁶)": 2.420546215249172,
+          "Pequeño (N·D ≤ 10⁵)": 3.2402436162129695
+        },
+        "webgpu_faster_count": 11,
+        "compared_faster_count": 0,
+        "ties_count": 0,
+        "pct_configs_webgpu_faster": 100.0,
+        "pct_configs_compared_faster": 0.0
+      }
+    },
+    "tfjs-cpu": {
+      "training": {
+        "configs_comparable": 7,
+        "best_speedup_webgpu": 84.82436974789917,
+        "best_speedup_config": "C04 (1M×2 (50e))",
+        "worst_speedup_webgpu": 4.421686746987952,
+        "worst_speedup_config": "C01 (1k×2 (100e))",
+        "median_speedup": 23.458064516129035,
+        "geometric_mean_speedup": 19.909342812717263,
+        "stratified_arithmetic_means": {
+          "Mediano (10⁵ < N·D ≤ 5×10⁶)": 46.825937467100076,
+          "Pequeño (N·D ≤ 10⁵)": 11.910837333104434
+        },
+        "webgpu_faster_count": 7,
+        "compared_faster_count": 0,
+        "ties_count": 0,
+        "pct_configs_webgpu_faster": 100.0,
+        "pct_configs_compared_faster": 0.0
+      },
+      "total_comparable": {
+        "configs_comparable": 7,
+        "best_speedup_webgpu": 66.98473788984738,
+        "best_speedup_config": "C04 (1M×2 (50e))",
+        "worst_speedup_webgpu": 1.5756302521008403,
+        "worst_speedup_config": "C01 (1k×2 (100e))",
+        "median_speedup": 11.459119496855346,
+        "geometric_mean_speedup": 12.005866350418943,
+        "stratified_arithmetic_means": {
+          "Mediano (10⁵ < N·D ≤ 5×10⁶)": 34.28180925380916,
+          "Pequeño (N·D ≤ 10⁵)": 5.724486475458513
+        },
+        "webgpu_faster_count": 7,
+        "compared_faster_count": 0,
+        "ties_count": 0,
+        "pct_configs_webgpu_faster": 100.0,
+        "pct_configs_compared_faster": 0.0
+      }
+    },
+    "tf-python-cpu": {
+      "training": {
+        "configs_comparable": 12,
+        "best_speedup_webgpu": 1.4266129856850716,
+        "best_speedup_config": "C10 (1M×10 (50e))",
+        "worst_speedup_webgpu": 0.3964615384615385,
+        "worst_speedup_config": "C07 (10k×100 (100e))",
+        "median_speedup": 0.9718492406601195,
+        "geometric_mean_speedup": 0.8534112355722786,
+        "stratified_arithmetic_means": {
+          "Grande (N·D > 5×10⁶)": 1.1655361686216388,
+          "Mediano (10⁵ < N·D ≤ 5×10⁶)": 0.8794774727816218,
+          "Pequeño (N·D ≤ 10⁵)": 0.6915266585439322
+        },
+        "webgpu_faster_count": 6,
+        "compared_faster_count": 6,
+        "ties_count": 0,
+        "pct_configs_webgpu_faster": 50.0,
+        "pct_configs_compared_faster": 50.0
+      },
+      "total_comparable": {
+        "configs_comparable": 12,
+        "best_speedup_webgpu": 1.2111254567600487,
+        "best_speedup_config": "C10 (1M×10 (50e))",
+        "worst_speedup_webgpu": 0.2967290322580645,
+        "worst_speedup_config": "C02 (10k×2 (100e))",
+        "median_speedup": 0.6475723460230306,
+        "geometric_mean_speedup": 0.594554713337051,
+        "stratified_arithmetic_means": {
+          "Grande (N·D > 5×10⁶)": 0.9230982414485206,
+          "Mediano (10⁵ < N·D ≤ 5×10⁶)": 0.6828408100669814,
+          "Pequeño (N·D ≤ 10⁵)": 0.32243487869483356
+        },
+        "webgpu_faster_count": 2,
+        "compared_faster_count": 10,
+        "ties_count": 0,
+        "pct_configs_webgpu_faster": 16.666666666666664,
+        "pct_configs_compared_faster": 83.33333333333334
+      }
+    }
+  },
+  "warmup_summary_by_impl": {
+    "webgpu-native": {
+      "configs_count": 12,
+      "c01_first_ever_total_ratio": 7.218487394957983,
+      "c01_first_ever_train_ratio": 5.795180722891566,
+      "median_train_warmup_ratio": 1.064290869722122,
+      "max_train_warmup_ratio": 5.795180722891566,
+      "max_train_warmup_config": "C01",
+      "median_total_warmup_ratio": 1.4015964577635802,
+      "max_total_warmup_ratio": 7.218487394957983,
+      "max_total_warmup_config": "C01",
+      "max_total_overhead_ms": 1103.7,
+      "non_converged_warmups": 0
+    },
+    "tfjs-webgpu": {
+      "configs_count": 12,
+      "c01_first_ever_total_ratio": 7.102165087956698,
+      "c01_first_ever_train_ratio": 7.77445855115758,
+      "median_train_warmup_ratio": 1.4532620372653304,
+      "max_train_warmup_ratio": 7.77445855115758,
+      "max_train_warmup_config": "C01",
+      "median_total_warmup_ratio": 1.416652416780666,
+      "max_total_warmup_ratio": 7.102165087956698,
+      "max_total_warmup_config": "C01",
+      "max_total_overhead_ms": 901.9000000000001,
+      "non_converged_warmups": 0
+    },
+    "tfjs-webgl": {
+      "configs_count": 11,
+      "c01_first_ever_total_ratio": 15.734030197444833,
+      "c01_first_ever_train_ratio": 16.356662180349932,
+      "median_train_warmup_ratio": 5.773997569866343,
+      "max_train_warmup_ratio": 16.356662180349932,
+      "max_train_warmup_config": "C01",
+      "median_total_warmup_ratio": 5.827510917030567,
+      "max_total_warmup_ratio": 15.734030197444833,
+      "max_total_warmup_config": "C01",
+      "max_total_overhead_ms": 2517.0999999999995,
+      "non_converged_warmups": 1
+    },
+    "tfjs-cpu": {
+      "configs_count": 7,
+      "c01_first_ever_total_ratio": 1.296,
+      "c01_first_ever_train_ratio": 1.2970027247956402,
+      "median_train_warmup_ratio": 1.1749123891981035,
+      "max_train_warmup_ratio": 2.59765625,
+      "max_train_warmup_config": "C02",
+      "median_total_warmup_ratio": 1.174737275911807,
+      "max_total_warmup_ratio": 2.595479345284489,
+      "max_total_warmup_config": "C02",
+      "max_total_overhead_ms": 331.20000000000005,
+      "non_converged_warmups": 0
+    },
+    "tf-python-cpu": {
+      "configs_count": 12,
+      "c01_first_ever_total_ratio": 118.72236338797813,
+      "c01_first_ever_train_ratio": 26.78522668356472,
+      "median_train_warmup_ratio": 1.031246858018875,
+      "max_train_warmup_ratio": 26.78522668356472,
+      "max_train_warmup_config": "C01",
+      "median_total_warmup_ratio": 1.053471614341684,
+      "max_total_warmup_ratio": 118.72236338797813,
+      "max_total_warmup_config": "C01",
+      "max_total_overhead_ms": 861.7276999999999,
+      "non_converged_warmups": 0
+    }
+  },
+  "inferential_methodology": {
+    "alpha": 0.05,
+    "bootstrap_resamples": 5000,
+    "bootstrap_seed": 20261208,
+    "parametric_tests_avoided_reason": "Con n=3 y n=5 repeticiones por configuración y presencia de atípicos IQR, no puede verificarse normalidad ni homocedasticidad; se opta por métodos no paramétricos.",
+    "per_config_n3_omission_reason": "Para n1=n2=3, el menor p-valor exacto bilateral en Mann-Whitney U es 2/C(6,3)=0.10 (y en Wilcoxon pareado es 2×0.5³=0.25), por lo que ninguna prueba puede alcanzar α=0.05.",
+    "cross_config_pairing_justification": "Cada una de las 12 configuraciones evalúa exactamente el mismo dataset sintético (semilla 42, misma matriz X y vector y), legitimando pruebas pareadas de Wilcoxon sobre las medianas por configuración entre pares de implementaciones."
+  },
+  "counts": {
+    "normalized_all_runs": 346,
+    "normalized_comparison_runs": 276,
+    "measured_runs": 222,
+    "warmup_runs": 54,
+    "tukey_outliers_detected_and_preserved": 31,
+    "breakeven_crossings_detected": 13,
+    "omitted_and_limitation_entries": 14,
+    "tables_exported_pairs": 12,
+    "charts_generated": 12
+  }
+}
