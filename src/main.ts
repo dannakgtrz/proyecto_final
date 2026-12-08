@@ -3,12 +3,14 @@ import "./styles/diagnostics.css";
 import "./styles/vectorAdd.css";
 import "./styles/linearRegression.css";
 import "./styles/experimentalEvaluation.css";
+import "./styles/frameworkComparison.css";
 import packageJson from "../package.json";
 import { renderProjectCard } from "./components/ProjectCard";
 import { mountWebGPUDiagnostics } from "./components/WebGPUDiagnostics";
 import { mountVectorAddDemo } from "./components/VectorAddDemo";
 import { mountLinearRegressionDemo } from "./components/LinearRegressionDemo";
 import { mountExperimentalEvaluation } from "./components/ExperimentalEvaluation";
+import { mountFrameworkComparison } from "./components/FrameworkComparison";
 import { getEnvironmentStatus } from "./utils/environment";
 import type { ProjectInfo } from "./types/project";
 
@@ -19,7 +21,7 @@ const info: ProjectInfo = {
   projectType: "Proyecto académico de maestría",
   environmentStatus: getEnvironmentStatus(),
   version: packageJson.version, // se lee de package.json
-  status: "Etapa 5: Validación experimental en WebGPU",
+  status: "Etapa 6: Comparación WebGPU vs. TensorFlow.js",
 };
 
 // Insertamos el HTML dentro del <div id="app"> de index.html.
@@ -50,5 +52,11 @@ if (app) {
   experimentalSection.className = "experimental-evaluation";
   app.appendChild(experimentalSection);
   mountExperimentalEvaluation(experimentalSection);
+
+  // Sección de comparación experimental WebGPU vs. TensorFlow.js (etapa 6).
+  const comparisonSection = document.createElement("section");
+  comparisonSection.className = "framework-comparison";
+  app.appendChild(comparisonSection);
+  mountFrameworkComparison(comparisonSection);
 }
 

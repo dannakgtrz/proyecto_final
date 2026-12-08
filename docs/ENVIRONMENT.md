@@ -238,3 +238,56 @@ Todos los experimentos mostraron **consistencia exacta (`0.000000` de dispersió
 | Exceso de límite ampliado 512 MiB ($N=1{,}000{,}000, D=200$) | Bloqueado preventivamente informando exceso de `maxStorageBufferBindingSize` (512 MiB) y `maxBufferSize` (512 MiB). |
 | Estadísticos y atípicos IQR (`[10, 11, 10.5, 10.2, 45]`) | Media `17.34` (conservando el atípico), mediana `10.5`, DE `15.467`, atípico detectado en repetición `5`. |
 | Consola del navegador durante 70 ejecuciones GPU | 0 errores de validación WebGPU, 0 errores OOM, 0 advertencias WGSL, 0 excepciones JS. |
+
+---
+
+## Entorno real y resultados experimentales de la etapa 6 (WebGPU vs. TensorFlow.js)
+
+Pruebas ejecutadas el **07/12/2026–08/12/2026** sobre el mismo equipo real (Windows 11 64-bit, Intel Core i5-1334U, 16 GB RAM, Intel Iris Xe Graphics `gen-12lp` driver `32.0.101.7076`, Google Chrome / HeadlessChrome `158.0.0.0`, Node `v24.13.0`, Vite `8.3.8`, TypeScript `7.0.2`).
+
+### Dependencias instaladas de TensorFlow.js (verificadas con `npm install`, 0 vulnerabilidades)
+
+| Paquete oficial | Versión instalada | Rol |
+|---|---|---|
+| `@tensorflow/tfjs-core` | `4.22.0` | Motor de tensores y operaciones matemáticas funcionales |
+| `@tensorflow/tfjs-backend-cpu` | `4.22.0` | Backend secuencial en CPU (hilo principal JavaScript) |
+| `@tensorflow/tfjs-backend-webgl` | `4.22.0` | Backend GPU basado en WebGL 2.0 y texturas de fragmentos |
+| `@tensorflow/tfjs-backend-webgpu` | `4.22.0` | Backend GPU basado en WebGPU administrado por TensorFlow.js |
+
+### Disponibilidad real de backends comprobada en Chrome 158
+
+| Backend TF.js | Modo normal (Intel Iris Xe) | Detalles reales reportados | Modo sin GPU (`--disable-gpu`) |
+|---|---|---|---|
+| `cpu` | **Disponible** (`active: cpu`, sonda `0.80 ms`) | Ejecución secuencial JS (`Float32`). | **Disponible** (`active: cpu`); ejecuta entrenamiento sin error. |
+| `webgl` | **Disponible** (`active: webgl`, sonda `70.30 ms`) | `WebGL 2.0 (OpenGL ES 3.0 Chromium)`, `MAX_TEXTURE_SIZE = 16384`, `Float32 render = Sí`. | **No disponible** (TF.js no activó `webgl`; `getBackend()` quedó en `cpu`, casilla deshabilitada). |
+| `webgpu` | **Disponible** (`active: webgpu`, sonda `318.70 ms`) | `GPUDevice` propio de TF.js: `maxBuffer = 2048 MiB`, `maxStorage = 2048 MiB`, `timestamp-query = Sí`. | **No disponible** (`getBackend()` quedó en `cpu`, casilla deshabilitada). |
+
+### Condiciones equivalentes garantizadas
+
+- Un único `SyntheticDataset` (`seed = 42`, $\sigma = 0.1$, $\eta = 0.1$) generado una sola vez por configuración y compartido bit a bit entre WebGPU nativo y los backends de TensorFlow.js (vista directa `[D, N]` de $X^T$ sin copiar ni transponer en CPU).
+- Inicialización idéntica ($\beta = 0$), pérdida MSE, descenso de gradiente por lotes puro, orden secuencial fijo (`webgpu-native → tfjs-webgpu → tfjs-webgl → tfjs-cpu`) con drenaje de cola entre implementaciones, 1 corrida *warm-up* excluida de estadísticos + $k$ repeticiones medidas (atípicos Tukey IQR conservados).
+
+### Resultados reales de comparación (12 configuraciones, 216 ejecuciones registradas)
+
+Tiempos expresados como **mediana** de las repeticiones medidas (`ms`). En todas las combinaciones ejecutadas, las 4 implementaciones lograron **0 fugas de tensores (`Δ tensores = 0`)** y equivalencia numérica de coeficientes dentro de **`0.000000` a `1.192e-7`** (diferencia máxima de MSE `≤ 1.863e-9`, diferencia máxima de predicciones `≤ 7.629e-6`).
+
+| $N$ | $D$ | Ép. | Rep. | MSE / $R^2$ | WebGPU nativo Entren. / Total (ms) | TF.js WebGPU Entren. / Total (ms) | TF.js WebGL Entren. / Total (ms) | TF.js CPU Entren. / Total (ms) | $|\Delta\hat{\beta}|_{\max}$ vs nativo |
+|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|
+| 1,000 | 2 | 100 | 5 | `0.009348` / `0.998913` | 8.30 / **23.80** | 133.90 / **147.80** (`6.21×`) | 74.30 / **86.10** (`3.62×`) | 36.70 / **37.50** (`1.58×`) | `0.000000` |
+| 10,000 | 2 | 100 | 5 | `0.009783` / `0.998869` | 16.30 / **31.00** | 127.60 / **137.60** (`4.44×`) | 81.80 / **99.90** (`3.22×`) | 128.00 / **128.30** (`4.14×`) | `0.000000` |
+| 100,000 | 2 | 100 | 5 | `0.009944` / `0.998869` | 25.40 / **39.30** | 202.90 / **215.60** (`5.49×`) | 91.30 / **106.50** (`2.71×`) | 1622.40 / **1622.90** (`41.30×`) | `0.000000` |
+| 1,000,000 | 2 | 50 | 3 | `0.009997` / `0.998861` | 119.00 / **150.70** | 806.90 / **821.80** (`5.45×`) | 397.50 / **415.00** (`2.75×`) | 10094.10 / **10094.60** (`66.98×`) | `0.000000` |
+| 10,000 | 10 | 100 | 5 | `0.009778` / `0.999718` | 15.50 / **31.80** | 71.20 / **81.60** (`2.57×`) | 82.30 / **91.60** (`2.88×`) | 363.60 / **364.40** (`11.46×`) | `0.000000` |
+| 10,000 | 50 | 100 | 5 | `0.009744` / `0.999798` | 33.60 / **47.90** | 77.10 / **89.00** (`1.86×`) | 159.90 / **167.70** (`3.50×`) | 970.20 / **970.60** (`20.26×`) | `1.192e-7` |
+| 10,000 | 100 | 100 | 5 | `0.009709` / `0.999879` | 123.50 / **140.00** | 115.80 / **125.00** (`0.89×`) | 153.90 / **172.30** (`1.23×`) | 1201.70 / **1201.80** (`8.58×`) | `1.192e-7` |
+| 100,000 | 50 | 50 | 3 | `0.009939` / `0.999794` | 256.60 / **298.60** | 174.00 / **181.70** (`0.61×`) | 545.00 / **569.50** (`1.91×`) | *Omitido (>120M ops)* | `1.192e-7` |
+| 100,000 | 100 | 50 | 3 | `0.009934` / `0.999879` | 155.90 / **209.80** | 323.30 / **337.90** (`1.61×`) | 1277.20 / **1292.10** (`6.16×`) | *Omitido (>120M ops)* | `1.192e-7` |
+| 1,000,000 | 10 | 50 | 3 | `0.009997` / `0.999708` | 195.60 / **246.30** | 883.70 / **898.40** (`3.65×`) | 1595.90 / **1611.90** (`6.54×`) | *Omitido (>120M ops)* | `0.000000` |
+| 1,000,000 | 50 | 30 | 3 | `0.010083` / `0.999790` | 537.50 / **793.20** | 1085.60 / **1099.40** (`1.39×`) | 4797.70 / **4819.60** (`6.08×`) | *Omitido (>120M ops)* | `0.000000` |
+| 1,000,000 | 100 | 30 | 3 | `0.010134` / `0.999876` | 1784.30 / **3243.50** | 4274.40 / **4329.70** (`1.33×`) | *Omitido (>256 MiB)* | *Omitido (>120M ops)* | `1.192e-7` |
+
+### Observaciones técnicas registradas durante las pruebas
+
+- **Archivo CSV comparativo generado:** `results/comparison_webgpu_vs_tfjs_2026-12-08T01-32-18.csv` (217 líneas: 1 encabezado de 38 columnas + 216 ejecuciones reales). Se verificó que el CSV original de la Etapa 5 (`results/webgpu_linear_regression_results_2026-12-07T22-18-56.csv`, 28,657 bytes) permaneció intacto.
+- **Impacto del *warm-up*:** en `TF.js WebGL`, la primera corrida con una nueva forma `(N, D)` llegó a ser entre `5.07×` y `15.73×` más lenta que la mediana posterior (`1,354.7 ms` vs. `86.1 ms` en $1{,}000 \times 2$) debido a compilación diferida de shaders GLSL por forma. En `TF.js WebGPU`, el primer *warm-up* alcanzó `7.10×` (`1,049.7 ms` vs. `147.8 ms`).
+- **Advertencias informativas en consola (0 errores, 0 excepciones):** Chrome reportó el aviso conocido de `powerPreference` en Windows (`crbug.com/369219127`, originado por TF.js al solicitar su adaptador) y TensorFlow.js emitió una advertencia heurística en $N = 1{,}000{,}000, D = 100$ (`High memory usage in GPU: 381.57 MB`) correspondiente al tensor legítimo `xT` de 381.47 MiB, que fue liberado con `tensor_count_delta = 0` y `tensor_bytes_delta = 0` al concluir la corrida.

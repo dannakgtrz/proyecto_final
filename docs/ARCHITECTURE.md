@@ -10,7 +10,8 @@ C:\proyecto_final
 │   │   ├── WebGPUDiagnostics.ts
 │   │   ├── VectorAddDemo.ts
 │   │   ├── LinearRegressionDemo.ts
-│   │   └── ExperimentalEvaluation.ts
+│   │   ├── ExperimentalEvaluation.ts
+│   │   └── FrameworkComparison.ts
 │   ├── shaders/
 │   │   ├── vectorAdd.wgsl
 │   │   ├── linearRegression.wgsl
@@ -20,7 +21,8 @@ C:\proyecto_final
 │   │   ├── diagnostics.css
 │   │   ├── vectorAdd.css
 │   │   ├── linearRegression.css
-│   │   └── experimentalEvaluation.css
+│   │   ├── experimentalEvaluation.css
+│   │   └── frameworkComparison.css
 │   ├── utils/
 │   │   ├── environment.ts
 │   │   ├── text.ts
@@ -34,17 +36,24 @@ C:\proyecto_final
 │   │   ├── linearRegressionExperiment.ts
 │   │   ├── experimentStats.ts
 │   │   ├── experimentCharts.ts
-│   │   └── csvExport.ts
+│   │   ├── csvExport.ts
+│   │   ├── tfjsBackends.ts
+│   │   ├── tfjsLinearRegression.ts
+│   │   ├── comparisonRunner.ts
+│   │   ├── comparisonCharts.ts
+│   │   └── comparisonCsvExport.ts
 │   ├── types/
 │   │   ├── project.ts
 │   │   ├── webgpu.ts
 │   │   ├── webgpu-globals.d.ts
 │   │   ├── vectorAdd.ts
 │   │   ├── linearRegression.ts
-│   │   └── experiments.ts
+│   │   ├── experiments.ts
+│   │   └── comparison.ts
 │   └── main.ts
 ├── results/
-│   └── webgpu_linear_regression_results_*.csv
+│   ├── webgpu_linear_regression_results_*.csv
+│   └── comparison_webgpu_vs_tfjs_*.csv
 ├── public/
 ├── docs/
 ├── index.html
@@ -60,12 +69,12 @@ C:\proyecto_final
 | Directorio | Responsabilidad | Contenido actual |
 |---|---|---|
 | `src/` | Todo el código fuente de la aplicación. | — |
-| `src/components/` | Funciones que generan partes de la interfaz. | `ProjectCard.ts`, `WebGPUDiagnostics.ts`, `VectorAddDemo.ts`, `LinearRegressionDemo.ts` (Etapa 4) y `ExperimentalEvaluation.ts` (Etapa 5). |
+| `src/components/` | Funciones que generan partes de la interfaz. | `ProjectCard.ts`, `WebGPUDiagnostics.ts`, `VectorAddDemo.ts`, `LinearRegressionDemo.ts` (Etapa 4), `ExperimentalEvaluation.ts` (Etapa 5) y `FrameworkComparison.ts` (Etapa 6). |
 | `src/shaders/` | Código de shaders en WGSL ejecutados en la GPU. | `vectorAdd.wgsl`, `linearRegression.wgsl` (OLS simple) y `linearRegressionGD.wgsl` (descenso de gradiente vectorizado multivariable). |
-| `src/styles/` | Hojas de estilo CSS. | `main.css`, `diagnostics.css`, `vectorAdd.css`, `linearRegression.css` y `experimentalEvaluation.css`. |
-| `src/utils/` | Lógica y funciones auxiliares, sin HTML. | Módulos WebGPU, `vectorAdd.ts`, `linearRegression.ts`, `syntheticDataset.ts`, `linearRegressionExperiment.ts`, `experimentStats.ts`, `experimentCharts.ts`, `csvExport.ts`, `environment.ts` y `text.ts`. |
-| `src/types/` | Definiciones de tipos de TypeScript. | `project.ts`, `webgpu.ts`, `webgpu-globals.d.ts`, `vectorAdd.ts`, `linearRegression.ts` y `experiments.ts`. |
-| `results/` | Archivos CSV generados a partir de ejecuciones experimentales reales. | Exportaciones de la Etapa 5. |
+| `src/styles/` | Hojas de estilo CSS. | `main.css`, `diagnostics.css`, `vectorAdd.css`, `linearRegression.css`, `experimentalEvaluation.css` y `frameworkComparison.css`. |
+| `src/utils/` | Lógica y funciones auxiliares, sin HTML. | Módulos WebGPU, `vectorAdd.ts`, `linearRegression.ts`, módulos experimentales de Etapa 5 y módulos de TensorFlow.js y comparación (`tfjsBackends.ts`, `tfjsLinearRegression.ts`, `comparisonRunner.ts`, `comparisonCharts.ts`, `comparisonCsvExport.ts`). |
+| `src/types/` | Definiciones de tipos de TypeScript. | `project.ts`, `webgpu.ts`, `webgpu-globals.d.ts`, `vectorAdd.ts`, `linearRegression.ts`, `experiments.ts` y `comparison.ts`. |
+| `results/` | Archivos CSV generados a partir de ejecuciones experimentales reales. | Exportaciones de la Etapa 5 y comparaciones de la Etapa 6 (archivos separados). |
 | `public/` | Archivos estáticos que se sirven tal cual, sin procesar. | `favicon.svg`. |
 | `docs/` | Documentación del proyecto. | Entorno, arquitectura y hoja de ruta. |
 
@@ -92,7 +101,8 @@ index.html ──carga──▶ src/main.ts ──usa──▶ utils/environment
                           ├──monta──▶ components/WebGPUDiagnostics.ts  (etapa 2)
                           ├──monta──▶ components/VectorAddDemo.ts          (etapa 3)
                           ├──monta──▶ components/LinearRegressionDemo.ts   (etapa 4)
-                          └──monta──▶ components/ExperimentalEvaluation.ts (etapa 5)
+                          ├──monta──▶ components/ExperimentalEvaluation.ts (etapa 5)
+                          └──monta──▶ components/FrameworkComparison.ts    (etapa 6)
 ```
 
 ## Integración de WebGPU (etapa 2)
@@ -304,3 +314,41 @@ El motor (`src/utils/linearRegressionExperiment.ts`) aísla cinco fases explíci
 - **Estadísticos descriptivos:** se calculan media, mediana (interpolación lineal R-7), desviación estándar muestral ($s$, divisor $k-1$), mínimo, máximo y detección de valores atípicos mediante el criterio de Tukey ($[Q_1 - 1.5\cdot\text{IQR}, Q_3 + 1.5\cdot\text{IQR}]$ para $k \ge 4$). Los atípicos se señalizan explícitamente en tablas, gráficas y CSV **sin eliminarlos automáticamente**.
 - **Consistencia:** se verifica la dispersión máxima de coeficientes, MSE y $R^2$ entre repeticiones.
 - **Exportación CSV (`src/utils/csvExport.ts`):** genera un archivo RFC 4180 con BOM UTF-8 y 36 columnas (identificador, fecha ISO, $N$, $D$, épocas, $\eta$, $\sigma$, semilla, tipo de corrida, número de repetición, bandera de atípico, MSE, $R^2$, errores de coeficientes, convergencia, tiempos A–E + timestamps GPU + compilación en frío, configuración de workgroups y metadatos reales del adaptador y navegador). Solo se exportan corridas realmente ejecutadas.
+
+---
+
+## Integración de TensorFlow.js y comparador experimental (etapa 6)
+
+La etapa 6 integra los paquetes oficiales modulares de **TensorFlow.js `4.22.0`** (`@tensorflow/tfjs-core`, `@tensorflow/tfjs-backend-cpu`, `@tensorflow/tfjs-backend-webgl` y `@tensorflow/tfjs-backend-webgpu`) sin modificar la lógica de las etapas 1 a 5, añadiendo un subsistema de comparación controlada bajo condiciones experimentales equivalentes.
+
+### 1. Arquitectura del comparador experimental
+
+```text
+FrameworkComparison.ts (UI comparativa + tablas + 5 gráficas SVG reales)
+   ├── tfjsBackends.ts          → registro, sonda funcional, verificación estricta de getBackend(),
+   │                               inspección de límites (MAX_TEXTURE_SIZE, maxBufferSize) y drenaje
+   ├── tfjsLinearRegression.ts  → descenso de gradiente por lotes en TF.js (CPU / WebGL / WebGPU),
+   │                               operaciones funcionales de tfjs-core y control de fugas tf.memory()
+   ├── comparisonRunner.ts      → dataset único compartido (syntheticDataset.ts), guardias preventivos,
+   │                               ejecución estrictamente secuencial, warm-up + k repeticiones,
+   │                               estadísticos IQR (experimentStats.ts) y equivalencia vs WebGPU nativo
+   ├── comparisonCharts.ts      → 5 gráficas SVG (tiempos por backend, MSE, R², escalamiento N y D)
+   └── comparisonCsvExport.ts   → CSV comparativo independiente (38 columnas, prefijo comparison_webgpu_vs_tfjs_)
+```
+
+### 2. Gestión y verificación real de backends (`src/utils/tfjsBackends.ts`)
+
+- Al importar los paquetes modulares se registran los tres backends (`cpu`, `webgl`, `webgpu`) sin asumir disponibilidad.
+- `detectTfjsBackends()` prueba secuencialmente `await tf.setBackend(name); await tf.ready();`, verifica estrictamente `tf.getBackend() === name` (evitando confundir un respaldo silencioso hacia `cpu` como si fuera `webgpu` o `webgl`), ejecuta una suma mínima de comprobación (`1 + 1 = 2`) verificando 0 fugas de tensores e inspecciona límites expuestos (`MAX_TEXTURE_SIZE` en WebGL 2.0 y `maxBufferSize`/`maxStorageBufferBindingSize`/`timestamp-query` en TF.js WebGPU).
+- Si un backend no está disponible (por ejemplo, en un entorno sin GPU), se documenta el error concreto, se deshabilita su casilla y la aplicación continúa operando con los backends disponibles.
+
+### 3. Metodología de condiciones equivalentes de comparación
+
+Para que los resultados entre WebGPU nativo y TensorFlow.js sean científicamente comparables:
+
+1. **Mismo dataset en memoria sin copia ni transposición CPU:** `comparisonRunner.ts` genera un único `SyntheticDataset` mediante `generateSyntheticDataset()` (Etapa 5). Como `dataset.x` ya está almacenado en *column-major* (`X[j * N + i]`), en TensorFlow.js se envuelve directamente como tensor $X^T$ de forma `[D, N]` (`tf.tensor2d(dataset.x, [d, n], "float32")`), logrando simetría exacta con WebGPU nativo (una multiplicación transpuesta en *forward* `tf.matMul(xT, w, true, false)` y una no transpuesta en gradiente `tf.matMul(xT, err, false, false)`) sin duplicar hasta 381.5 MiB de RAM.
+2. **Equivalencia algorítmica exacta:** ambos frameworks inicializan $\beta_0 = 0$ y $\beta_j = 0$ en `float32`, ejecutan exactamente $E$ épocas de descenso de gradiente por lotes minimizando $\text{MSE} = \frac{1}{N}\sum (\hat{y}_i - y_i)^2$ con tasa $\eta$ constante (sin optimizadores adaptativos ni lecturas CPU intermedias por época) y calculan en una evaluación final centrada el MSE, $R^2$ y los primeros 32 residuales.
+3. **Ejecución estrictamente secuencial y drenaje entre corridas:** las implementaciones seleccionadas se ejecutan una tras otra en orden explícito (`webgpu-native → tfjs-webgpu → tfjs-webgl → tfjs-cpu`), drenando la cola GPU/WebGL al concluir cada una para impedir competencia por recursos o contaminación de tiempos.
+4. **Transparencia en la separación de fases:** WebGPU nativo aísla explícitamente Transferencia CPU→GPU (`writeBuffer` + `onSubmittedWorkDone`) y timestamps hardware (`GPUQuerySet`). En TensorFlow.js, los backends WebGL y WebGPU suben texturas/buffers de forma diferida al primer kernel, por lo que `transfer_time_ms` se reporta explícitamente como `null` (*Acoplada / N/A*) en lugar de fabricar un dato artificial; al cierre del entrenamiento se fuerza sincronización real (`device.queue.onSubmittedWorkDone()` en TF.js WebGPU; `gl.flush()` cada 10 épocas + `gl.finish()` y lectura dependiente de 1 escalar `finalMse` en WebGL).
+5. **Control de fugas y guardias preventivos:** cada corrida de TensorFlow.js envuelve cada época en `tf.tidy()`, destruye todos los tensores en `finally` y verifica `Δ tensores = 0` mediante `tf.memory()`. Los guardias preventivos omiten de forma explícita configuraciones que congelarían la pestaña (`N × D × E > 120,000,000` en TF.js CPU secuencial o matriz $X > 256$ MiB en texturas WebGL).
+6. **Trazabilidad CSV separada:** las exportaciones de la Etapa 6 usan el prefijo `comparison_webgpu_vs_tfjs_*.csv` (38 columnas incluyendo versión de TensorFlow.js, backend solicitado vs. activo, orden de ejecución, diferencias matemáticas frente a WebGPU nativo y variación de tensores), preservando intacto el CSV original de la Etapa 5.

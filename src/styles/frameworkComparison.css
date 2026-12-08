@@ -1,0 +1,99 @@
+/* Estilos de la sección: Comparación de rendimiento: WebGPU vs. TensorFlow.js (Etapa 6).
+   Coherente con la estética sobria y académica de main.css y experimentalEvaluation.css. */
+
+.framework-comparison {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--color-borde);
+}
+
+.cmp-header {
+  margin-bottom: 1.25rem;
+}
+
+.cmp-header h2 {
+  margin: 0 0 0.35rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  color: var(--color-acento);
+}
+
+.cmp-backends-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.cmp-backends-bar h3 {
+  margin: 0;
+}
+
+.cmp-impl-fieldset {
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0 0 1rem;
+  background: var(--color-fondo);
+}
+
+.cmp-impl-fieldset legend {
+  padding: 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-secundario);
+}
+
+.cmp-checkbox-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.cmp-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--color-texto);
+  cursor: pointer;
+}
+
+.cmp-checkbox input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--color-acento);
+}
+
+.cmp-checkbox--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cmp-preflight-list {
+  margin: 0.35rem 0 0;
+  padding-left: 1.25rem;
+  font-size: 0.84rem;
+}
+
+.cmp-preflight-list li {
+  margin-bottom: 0.2rem;
+}
+
+.cmp-status-skipped {
+  color: #6b4e00;
+  background: #fff8e6;
+}
+
+.cmp-status-failed {
+  color: #8a1f1f;
+  background: #fdeaea;
+}
+
+.cmp-charts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+}
