@@ -291,3 +291,46 @@ Tiempos expresados como **mediana** de las repeticiones medidas (`ms`). En todas
 - **Archivo CSV comparativo generado:** `results/comparison_webgpu_vs_tfjs_2026-12-08T01-32-18.csv` (217 líneas: 1 encabezado de 38 columnas + 216 ejecuciones reales). Se verificó que el CSV original de la Etapa 5 (`results/webgpu_linear_regression_results_2026-12-07T22-18-56.csv`, 28,657 bytes) permaneció intacto.
 - **Impacto del *warm-up*:** en `TF.js WebGL`, la primera corrida con una nueva forma `(N, D)` llegó a ser entre `5.07×` y `15.73×` más lenta que la mediana posterior (`1,354.7 ms` vs. `86.1 ms` en $1{,}000 \times 2$) debido a compilación diferida de shaders GLSL por forma. En `TF.js WebGPU`, el primer *warm-up* alcanzó `7.10×` (`1,049.7 ms` vs. `147.8 ms`).
 - **Advertencias informativas en consola (0 errores, 0 excepciones):** Chrome reportó el aviso conocido de `powerPreference` en Windows (`crbug.com/369219127`, originado por TF.js al solicitar su adaptador) y TensorFlow.js emitió una advertencia heurística en $N = 1{,}000{,}000, D = 100$ (`High memory usage in GPU: 381.57 MB`) correspondiente al tensor legítimo `xT` de 381.47 MiB, que fue liberado con `tensor_count_delta = 0` y `tensor_bytes_delta = 0` al concluir la corrida.
+
+---
+
+## Entorno real de Python y TensorFlow (etapa 7)
+
+Verificado y ejecutado el **08/12/2026** sobre el mismo equipo real (Windows 11 Home 64-bit, Intel Core i5-1334U 10 núcleos / 12 hilos, 16 GB RAM, Intel Iris Xe Graphics `gen-12lp`).
+
+### Entorno virtual aislado y versiones reales instaladas
+
+- **Ubicación del entorno virtual:** `C:\proyecto_final\python\.venv` (creado con `py -3.12 -m venv`).
+- **Intérprete del `.venv`:** Python `3.12.10` (64-bit AMD64; también existe Python `3.14` en el sistema, no utilizado por incompatibilidad con TensorFlow).
+- **`pip` del `.venv`:** `26.3`.
+
+| Biblioteca Python | Versión instalada (`python/.venv`) | Uso en la Etapa 7 |
+|---|---|---|
+| `tensorflow` | `2.21.0` | Entrenamiento vectorizado `tf.float32` con grafo `@tf.function` |
+| `numpy` | `2.5.5` | Generador determinista `Mulberry32` vectorizado y referencia `float64` |
+| `pandas` | `3.1.2` | Consolidación y lectura tabular para gráficas |
+| `matplotlib` | `3.11.2` | Generación de las 8 gráficas científicas PNG (300 DPI) |
+| `scikit-learn` | `1.9.1` | Dependencia científica verificada |
+| `scipy` | `1.18.1` | Dependencia numérica de soporte |
+
+### Dispositivos detectados por TensorFlow Python 2.21.0
+
+| Propiedad | Valor real detectado |
+|---|---|
+| `tf.config.list_physical_devices('CPU')` | `['/physical_device:CPU:0']` |
+| `tf.config.list_physical_devices('GPU')` | `[]` (ninguna GPU detectada) |
+| `tf.test.is_built_with_cuda()` | `False` |
+| `nvidia-smi` / `nvcc` | No encontrados (GPU del equipo es Intel Iris Xe, no NVIDIA) |
+| Aceleración CPU activa | **oneDNN** habilitado (`SSE3`, `SSE4.1`, `SSE4.2`, `AVX`, `AVX2`, `AVX_VNNI`, `FMA` sobre 12 hilos lógicos) |
+
+### Análisis de compatibilidad GPU en Windows nativo
+
+1. **TensorFlow nativo en Windows:** a partir de TensorFlow 2.11 se discontinuó el soporte nativo de GPU en Windows (`WARNING: TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11`).
+2. **Hardware Intel Iris Xe:** no soporta CUDA/cuDNN. El plugin `tensorflow-directml-plugin` quedó archivado para versiones antiguas (TF $\le 2.10$ / Python $\le 3.10$) y `intel-extension-for-tensorflow` requiere Linux/WSL2 con drivers Intel oneAPI Level Zero.
+3. **Decisión documentada:** aunque el equipo posee WSL2 (`docker-desktop`), no se instalaron subsistemas ni drivers experimentales; TensorFlow Python se ejecutó de forma estable y reproducible en **`/CPU:0` (oneDNN)**. Esta restricción de plataforma contrasta directamente con WebGPU, que sí aprovecha la GPU integrada Intel Iris Xe en Windows nativo desde el navegador sin dependencias externas.
+
+### Verificaciones de la Etapa 7
+
+- **Paridad de datos TS vs. Python:** coincidencia bit a bit (`max|ΔCoef| = 0`, `max|ΔX| = 0`, `max|ΔY| = 0`) frente a `src/utils/syntheticDataset.ts`.
+- **Suite de pruebas (`python/tests/test_stage7.py`):** 10/10 criterios superados (`Ran 9 tests in 21.869s — OK`).
+- **Campaña completa (`python -m python.main --run-all`):** 12/12 configuraciones completadas, 60 ejecuciones reales exportadas a `python/results/tf_python_experiments.csv`, 346 corridas consolidadas de las Etapas 5–7 en `python/results/consolidated_all_runs_stages5_6_7.csv`, 8 gráficas PNG de 300 DPI en `python/results/charts/`, y verificación de integridad de los CSV originales de las Etapas 5 y 6. Ver resultados detallados en `docs/EXPERIMENTS.md`.

@@ -8,6 +8,12 @@ dist/
 *.log
 *.tsbuildinfo
 
+# Entorno virtual y caché de Python (Etapa 7)
+python/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
 # Archivos locales del sistema y editores
 .DS_Store
 Thumbs.db

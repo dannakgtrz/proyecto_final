@@ -54,8 +54,34 @@ C:\proyecto_final
 ├── results/
 │   ├── webgpu_linear_regression_results_*.csv
 │   └── comparison_webgpu_vs_tfjs_*.csv
+├── python/
+│   ├── .venv/                     # Entorno virtual aislado Python 3.12.10 (ignorado en Git)
+│   ├── datasets/
+│   │   └── dataset_loader.py      # Réplica bit a bit de Mulberry32 + Box-Muller (Etapa 5)
+│   ├── models/
+│   │   ├── linear_regression_tf.py        # Batch GD puro en TensorFlow 2.21 (tf.float32)
+│   │   └── linear_regression_reference.py # Referencia NumPy float64 + OLS analítico
+│   ├── benchmarking/
+│   │   ├── metrics.py             # MSE, RMSE, R², residuales y equivalencia numérica
+│   │   ├── experiment_stats.py    # Media, mediana (R-7), DE muestral y atípicos Tukey IQR
+│   │   └── benchmark_runner.py    # Ejecución de las 12 configs exactas de la Etapa 6
+│   ├── exports/
+│   │   ├── csv_export.py          # CSV Python, JSON de configuración e informe Markdown
+│   │   └── consolidate_results.py # Consolidación solo lectura de Etapas 5, 6 y 7
+│   ├── visualizations/
+│   │   └── comparison_charts.py   # 8 gráficas científicas Matplotlib PNG (300 DPI)
+│   ├── tests/
+│   │   └── test_stage7.py         # Suite de 10 criterios de validación
+│   ├── results/                   # Salidas exclusivas de Etapa 7 (CSV, JSON, MD y charts/)
+│   ├── requirements.txt
+│   └── main.py                    # CLI reproducible (--inspect / --run-all)
 ├── public/
 ├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── ENVIRONMENT.md
+│   ├── METHODOLOGY.md
+│   ├── EXPERIMENTS.md
+│   └── ROADMAP.md
 ├── index.html
 ├── package.json
 ├── tsconfig.json
@@ -74,9 +100,10 @@ C:\proyecto_final
 | `src/styles/` | Hojas de estilo CSS. | `main.css`, `diagnostics.css`, `vectorAdd.css`, `linearRegression.css`, `experimentalEvaluation.css` y `frameworkComparison.css`. |
 | `src/utils/` | Lógica y funciones auxiliares, sin HTML. | Módulos WebGPU, `vectorAdd.ts`, `linearRegression.ts`, módulos experimentales de Etapa 5 y módulos de TensorFlow.js y comparación (`tfjsBackends.ts`, `tfjsLinearRegression.ts`, `comparisonRunner.ts`, `comparisonCharts.ts`, `comparisonCsvExport.ts`). |
 | `src/types/` | Definiciones de tipos de TypeScript. | `project.ts`, `webgpu.ts`, `webgpu-globals.d.ts`, `vectorAdd.ts`, `linearRegression.ts`, `experiments.ts` y `comparison.ts`. |
-| `results/` | Archivos CSV generados a partir de ejecuciones experimentales reales. | Exportaciones de la Etapa 5 y comparaciones de la Etapa 6 (archivos separados). |
+| `results/` | Archivos CSV generados a partir de ejecuciones experimentales reales de la aplicación web. | Exportaciones de la Etapa 5 y comparaciones de la Etapa 6 (archivos separados, nunca sobrescritos). |
+| `python/` | Implementación independiente en TensorFlow Python, benchmarking, consolidación y visualización (Etapa 7). | `datasets/`, `models/`, `benchmarking/`, `exports/`, `visualizations/`, `tests/`, `results/`, `requirements.txt`, `main.py` y `.venv/`. |
 | `public/` | Archivos estáticos que se sirven tal cual, sin procesar. | `favicon.svg`. |
-| `docs/` | Documentación del proyecto. | Entorno, arquitectura y hoja de ruta. |
+| `docs/` | Documentación académica del proyecto. | `ARCHITECTURE.md`, `ENVIRONMENT.md`, `METHODOLOGY.md`, `EXPERIMENTS.md` y `ROADMAP.md`. |
 
 ## Archivos de la raíz
 
@@ -352,3 +379,33 @@ Para que los resultados entre WebGPU nativo y TensorFlow.js sean científicament
 4. **Transparencia en la separación de fases:** WebGPU nativo aísla explícitamente Transferencia CPU→GPU (`writeBuffer` + `onSubmittedWorkDone`) y timestamps hardware (`GPUQuerySet`). En TensorFlow.js, los backends WebGL y WebGPU suben texturas/buffers de forma diferida al primer kernel, por lo que `transfer_time_ms` se reporta explícitamente como `null` (*Acoplada / N/A*) en lugar de fabricar un dato artificial; al cierre del entrenamiento se fuerza sincronización real (`device.queue.onSubmittedWorkDone()` en TF.js WebGPU; `gl.flush()` cada 10 épocas + `gl.finish()` y lectura dependiente de 1 escalar `finalMse` en WebGL).
 5. **Control de fugas y guardias preventivos:** cada corrida de TensorFlow.js envuelve cada época en `tf.tidy()`, destruye todos los tensores en `finally` y verifica `Δ tensores = 0` mediante `tf.memory()`. Los guardias preventivos omiten de forma explícita configuraciones que congelarían la pestaña (`N × D × E > 120,000,000` en TF.js CPU secuencial o matriz $X > 256$ MiB en texturas WebGL).
 6. **Trazabilidad CSV separada:** las exportaciones de la Etapa 6 usan el prefijo `comparison_webgpu_vs_tfjs_*.csv` (38 columnas incluyendo versión de TensorFlow.js, backend solicitado vs. activo, orden de ejecución, diferencias matemáticas frente a WebGPU nativo y variación de tensores), preservando intacto el CSV original de la Etapa 5.
+
+---
+
+## Implementación en TensorFlow Python y comparación integrada (etapa 7)
+
+La etapa 7 incorpora un entorno Python completamente independiente en `C:\proyecto_final\python\` (con su propio entorno virtual aislado `python/.venv` en Python `3.12.10`), sin modificar la aplicación web (`src/`) ni los archivos CSV originales de `results/`.
+
+### 1. Arquitectura modular de `python/`
+
+```text
+python/main.py (CLI --inspect / --run-all)
+   ├── datasets/dataset_loader.py       → Mulberry32 vectorizado + Box-Muller (paridad bit a bit 0.000e+00 vs TS)
+   ├── models/linear_regression_tf.py   → Batch GD en tf.float32 con @tf.function (trazado único en warm-up)
+   ├── models/linear_regression_reference.py → Referencia NumPy float64 + OLS analítico (validación independiente)
+   ├── benchmarking/
+   │   ├── metrics.py                   → MSE, RMSE, R², errores de coeficientes, residuales y equivalencia
+   │   ├── experiment_stats.py          → Media, mediana R-7, DE muestral y atípicos Tukey IQR (conservados)
+   │   └── benchmark_runner.py          → Lee las 12 configs exactas del CSV Etapa 6 y ejecuta warm-up + k reps
+   ├── exports/
+   │   ├── csv_export.py                → tf_python_experiments.csv, experiment_config.json y stage7_results_report.md
+   │   └── consolidate_results.py       → Une Etapas 5, 6 y 7 en modo solo lectura (346 filas / 70 resúmenes)
+   └── visualizations/comparison_charts.py → 8 gráficas PNG de alta resolución (300 DPI) en python/results/charts/
+```
+
+### 2. Decisiones técnicas clave en Python
+
+- **Paridad de datos verificada:** `dataset_loader.py` vectoriza `Mulberry32` en `uint32` de NumPy usando la progresión lineal $\text{state}_k = (\text{seed} + k\cdot\text{0x6D2B79F5}) \bmod 2^{32}$, logrando coincidencia bit a bit (`max|Δ| = 0.000e+00`) en coeficientes, $X$ e $y$ frente a `src/utils/syntheticDataset.ts` en milisegundos.
+- **Descenso de gradiente compilado (`@tf.function`):** `linear_regression_tf.py` utiliza operaciones tensoriales puras en `tf.float32` (sin Keras ni optimizadores adaptativos) dentro de un grafo con firma dinámica `[None, None]`, de modo que el trazado se realiza una única vez en la Fase 1 del *warm-up* (`cold_graph_trace_ms`) y las repeticiones miden la ejecución real compilada con `time.perf_counter()`.
+- **Dispositivo real en Windows nativo:** `detect_tensorflow_devices()` consulta dinámicamente `tf.config.list_physical_devices()`. Al no existir soporte GPU nativo en TensorFlow $\ge 2.11$ sobre Windows ni GPU NVIDIA/CUDA en el equipo (Intel Iris Xe), el sistema selecciona `/CPU:0` con aceleración oneDNN (AVX2/FMA) y registra el motivo técnico sin inventar resultados GPU.
+- **Aislamiento de salidas:** todos los CSV, JSON, informes Markdown y PNG generados por la Etapa 7 se escriben bajo `python/results/`, dejando intactos los CSV de `C:\proyecto_final\results\`. Para detalles del protocolo experimental ver `docs/METHODOLOGY.md` y para resultados completos ver `docs/EXPERIMENTS.md`.
