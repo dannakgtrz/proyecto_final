@@ -1,0 +1,25 @@
+{
+  "vendor": "google",
+  "architecture": "swiftshader",
+  "description": "",
+  "is_fallback_adapter": true,
+  "timestamp_query": true,
+  "max_buffer_size": 536870912,
+  "max_storage_binding": 536870912,
+  "max_invocations_per_workgroup": 256,
+  "max_workgroup_storage_bytes": 16384,
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "tfjs_version": "4.22.0",
+  "suite": "validate",
+  "options": {
+    "suite": "validate",
+    "software": true,
+    "headed": false,
+    "reps": 5,
+    "warmups": 1,
+    "tfjs": "webgpu,webgl",
+    "tag": "",
+    "browserPath": "/usr/bin/google-chrome"
+  },
+  "timestamp": "2026-12-09T01:59:58.309Z"
+}

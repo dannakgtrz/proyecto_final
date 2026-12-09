@@ -12,8 +12,9 @@ Plan de etapas del proyecto. Las etapas técnicas 1 a 8 están realizadas y veri
 | 6 | Integración de TensorFlow.js y comparación experimental con WebGPU | Completada |
 | 7 | Implementación de regresión lineal en Python con TensorFlow y comparación experimental | Completada |
 | 8 | Análisis estadístico integral, comparación de rendimiento y conclusiones experimentales | Completada |
-| 9 | Artículo científico Springer LNCS con Typst (elaboración personal del autor) | Pendiente |
-| 10 | Preparación de la presentación final (elaboración personal del autor) | Pendiente |
+| 9 | Artículo científico Springer LNCS con Typst (borrador en `paper/`; revisión final del autor) | En revisión |
+| 10 | Preparación de la presentación final (guion en `docs/PRESENTACION.md`) | En preparación |
+| 11 | Auditoría: arnés automatizado, barrido de workgroup, datasets reales | Implementada; mediciones en GPU real pendientes |
 
 ## Descripción de las etapas
 

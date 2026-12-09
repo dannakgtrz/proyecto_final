@@ -50,9 +50,20 @@ function nextGaussian(rng: () => number): number {
  * Calcula el número de bloques de filas (workgroups en eje X) para reducciones
  * paralelas con bucle grid-stride, acotado para evitar exceder límites de despacho.
  */
-export function computeRowBlocks(sampleCount: number): number {
-  const needed = Math.ceil(sampleCount / GD_WORKGROUP_SIZE);
+export function computeRowBlocks(
+  sampleCount: number,
+  workgroupSize: number = GD_WORKGROUP_SIZE,
+): number {
+  const needed = Math.ceil(sampleCount / workgroupSize);
   return Math.max(1, Math.min(needed, MAX_ROW_BLOCKS));
+}
+
+/** Tamaños de workgroup admitidos por la reducción en árbol (potencias de 2). */
+export const SUPPORTED_WORKGROUP_SIZES: readonly number[] = [32, 64, 128, 256];
+
+/** Devuelve el tamaño de workgroup efectivo de una configuración (por defecto 256). */
+export function resolveWorkgroupSize(config: Pick<ExperimentConfig, "workgroupSize">): number {
+  return config.workgroupSize ?? GD_WORKGROUP_SIZE;
 }
 
 /**
@@ -93,6 +104,14 @@ export function validateExperimentConfig(config: ExperimentConfig): string[] {
     errors.push("El número de repeticiones debe ser un entero entre 1 y 30.");
   }
   if (
+    config.workgroupSize !== undefined &&
+    !SUPPORTED_WORKGROUP_SIZES.includes(config.workgroupSize)
+  ) {
+    errors.push(
+      `El tamaño de workgroup debe ser una potencia de 2 en {${SUPPORTED_WORKGROUP_SIZES.join(", ")}} (reducción en árbol).`,
+    );
+  }
+  if (
     config.customTrueCoefficients &&
     config.customTrueCoefficients.length !== config.featureCount + 1
   ) {
@@ -109,13 +128,14 @@ export function validateExperimentConfig(config: ExperimentConfig): string[] {
  * respeta los límites reales del dispositivo WebGPU antes de intentar crear buffers.
  */
 export function estimateExperimentMemory(
-  config: Pick<ExperimentConfig, "sampleCount" | "featureCount" | "epochs">,
+  config: Pick<ExperimentConfig, "sampleCount" | "featureCount" | "epochs" | "workgroupSize">,
   deviceLimits?: DeviceMemoryLimits | null,
 ): MemoryRequirementEstimate {
   const bytesPerFloat = Float32Array.BYTES_PER_ELEMENT;
   const n = config.sampleCount;
   const d = config.featureCount;
-  const rowBlocks = computeRowBlocks(n);
+  const workgroupSize = resolveWorkgroupSize(config);
+  const rowBlocks = computeRowBlocks(n, workgroupSize);
 
   const xBufferBytes = n * d * bytesPerFloat;
   const yBufferBytes = n * bytesPerFloat;
@@ -181,9 +201,9 @@ export function estimateExperimentMemory(
         `El eje Y de despacho (${d + 2}) excede maxComputeWorkgroupsPerDimension (${deviceLimits.maxComputeWorkgroupsPerDimension}).`,
       );
     }
-    if (GD_WORKGROUP_SIZE > deviceLimits.maxComputeInvocationsPerWorkgroup) {
+    if (workgroupSize > deviceLimits.maxComputeInvocationsPerWorkgroup) {
       limitErrors.push(
-        `El tamaño de workgroup (${GD_WORKGROUP_SIZE}) excede maxComputeInvocationsPerWorkgroup (${deviceLimits.maxComputeInvocationsPerWorkgroup}).`,
+        `El tamaño de workgroup (${workgroupSize}) excede maxComputeInvocationsPerWorkgroup (${deviceLimits.maxComputeInvocationsPerWorkgroup}).`,
       );
     }
   }

@@ -1,0 +1,15 @@
+// Generado por paper/tools/build_assets.py — no editar a mano.
+#table(columns: 8, align: (left, left, right, right, right, right, right, right), stroke: none,
+  table.hline(),
+  [*Compared with*], [*Time*], [*$m$*], [*Median $S$*], [*Geo. mean $S$*], [*WebGPU faster*], [*$p_"Holm"$*], [*$r_(r b)$*],
+  table.hline(stroke: 0.5pt),
+  [TF.js WebGPU], [training], [12], [3.46×], [3.36×], [10/12], [0.0073], [+0.92],
+  [TF.js WebGPU], [total], [12], [2.21×], [2.31×], [10/12], [0.0205], [+0.85],
+  [TF.js WebGL], [training], [11], [5.02×], [4.64×], [11/11], [0.0039], [+1.00],
+  [TF.js WebGL], [total], [11], [3.22×], [3.30×], [11/11], [0.0039], [+1.00],
+  [TF.js CPU], [training], [7], [23.46×], [19.91×], [7/7], [0.0312], [+1.00],
+  [TF.js CPU], [total], [7], [11.46×], [12.01×], [7/7], [0.0205], [+1.00],
+  [TF Python CPU], [training], [12], [0.97×], [0.85×], [6/12], [0.3804], [-0.31],
+  [TF Python CPU], [total], [12], [0.65×], [0.59×], [2/12], [0.0205], [-0.85],
+  table.hline(),
+)

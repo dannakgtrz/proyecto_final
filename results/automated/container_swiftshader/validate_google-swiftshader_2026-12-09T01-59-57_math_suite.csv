@@ -1,0 +1,4 @@
+case_id,passed,failure_reasons,samples_n,features_d,epochs,learning_rate,mse,r2,max_coef_error_vs_true,coef_tolerance
+math-simple-noiseless,true,,1000,1,150,0.100000000,2.89521282e-13,1,4.76837158e-7,0.000100000000
+math-simple-noisy,true,,2000,1,150,0.100000000,0.0663011223,0.989391387,0.00906753540,0.0300000000
+math-multi-d2-noiseless,true,,1000,2,150,0.100000000,4.28065867e-13,1,4.76837158e-7,0.000100000000

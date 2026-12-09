@@ -19,7 +19,11 @@
 //   - Todos los pases comparten un único Bind Group con 1 uniform + 7 storage
 //     buffers (dentro del límite mínimo WebGPU de 8 storage buffers por etapa).
 
-const WORKGROUP_SIZE: u32 = 256u;
+// Tamaño de workgroup como constante sobreescribible en la creación del pipeline
+// (GPUProgrammableStage.constants). Debe ser potencia de 2 (reducción en árbol)
+// y <= maxComputeInvocationsPerWorkgroup. Valor por defecto 256 = configuración
+// usada en todas las campañas experimentales de las Etapas 5–8.
+override WORKGROUP_SIZE: u32 = 256u;
 
 // Uniform Buffer (32 bytes, alineado a 16 bytes).
 struct Params {
@@ -58,16 +62,17 @@ struct MetricsState {
 @group(0) @binding(6) var<storage, read_write> lossHistory: array<f32>;
 @group(0) @binding(7) var<storage, read_write> metricsState: MetricsState;
 
-// Memoria compartida por workgroup para reducciones en árbol O(log₂ 256) = 8 pasos.
-var<workgroup> sharedA: array<f32, 256>;
-var<workgroup> sharedB: array<f32, 256>;
-var<workgroup> sharedC: array<f32, 256>;
+// Memoria compartida por workgroup para reducciones en árbol O(log₂ WG) pasos
+// (8 pasos con WG = 256). Uso: 3 · WG · 4 bytes por workgroup (3 KiB con WG = 256).
+var<workgroup> sharedA: array<f32, WORKGROUP_SIZE>;
+var<workgroup> sharedB: array<f32, WORKGROUP_SIZE>;
+var<workgroup> sharedC: array<f32, WORKGROUP_SIZE>;
 
 // ============================================================================
 // PASE 1 (por época y evaluación final): Predicción y error eᵢ = ŷᵢ - yᵢ
 // ============================================================================
 // Despacho: (rowBlocks, 1, 1) con bucle grid-stride sobre las N muestras.
-@compute @workgroup_size(256, 1, 1)
+@compute @workgroup_size(WORKGROUP_SIZE, 1, 1)
 fn forwardAndResiduals(
     @builtin(global_invocation_id) global_id: vec3<u32>,
 ) {
@@ -102,7 +107,7 @@ fn forwardAndResiduals(
 //   - wg_id.y == 0        : Σ eᵢ                   (para gradiente de β₀)
 //   - 1 <= wg_id.y <= D   : Σ eᵢ · X[(j)·N + i]    (para gradiente de βⱼ)
 //   - wg_id.y == D + 1    : Σ eᵢ²                  (para MSE de la época actual)
-@compute @workgroup_size(256, 1, 1)
+@compute @workgroup_size(WORKGROUP_SIZE, 1, 1)
 fn reduceGradientsAndLoss(
     @builtin(local_invocation_id) local_id: vec3<u32>,
     @builtin(workgroup_id) wg_id: vec3<u32>,
@@ -168,7 +173,7 @@ fn reduceGradientsAndLoss(
 // PASE 3 (por época): Consolidación, actualización de pesos y registro de MSE
 // ============================================================================
 // Despacho: (D + 2, 1, 1)
-@compute @workgroup_size(256, 1, 1)
+@compute @workgroup_size(WORKGROUP_SIZE, 1, 1)
 fn updateWeightsAndRecordLoss(
     @builtin(local_invocation_id) local_id: vec3<u32>,
     @builtin(workgroup_id) wg_id: vec3<u32>,
@@ -225,7 +230,7 @@ fn updateWeightsAndRecordLoss(
 // ============================================================================
 // Pase 4: Reducción paralela de Y para obtener ȳ (necesario para SST centrado).
 // Despacho: (rowBlocks, 1, 1)
-@compute @workgroup_size(256, 1, 1)
+@compute @workgroup_size(WORKGROUP_SIZE, 1, 1)
 fn evalReduceY(
     @builtin(local_invocation_id) local_id: vec3<u32>,
     @builtin(workgroup_id) wg_id: vec3<u32>,
@@ -266,7 +271,7 @@ fn evalReduceY(
 
 // Pase 5: Consolida Σ yᵢ y calcula ȳ.
 // Despacho: (1, 1, 1)
-@compute @workgroup_size(256, 1, 1)
+@compute @workgroup_size(WORKGROUP_SIZE, 1, 1)
 fn evalComputeMeanY(
     @builtin(local_invocation_id) local_id: vec3<u32>,
 ) {
@@ -308,7 +313,7 @@ fn evalComputeMeanY(
 // Pase 6: Reducción paralela de SSE = Σ eᵢ², Σ (yᵢ - ŷᵢ) y SST = Σ (yᵢ - ȳ)².
 // Reutiliza los primeros 3 * rowBlocks elementos de partialSums (D >= 1 ⇒ D + 2 >= 3).
 // Despacho: (rowBlocks, 1, 1)
-@compute @workgroup_size(256, 1, 1)
+@compute @workgroup_size(WORKGROUP_SIZE, 1, 1)
 fn evalReduceFinalStats(
     @builtin(local_invocation_id) local_id: vec3<u32>,
     @builtin(workgroup_id) wg_id: vec3<u32>,
@@ -363,7 +368,7 @@ fn evalReduceFinalStats(
 
 // Pase 7: Consolidación final de MSE, R² y media de residuales en GPU.
 // Despacho: (1, 1, 1)
-@compute @workgroup_size(256, 1, 1)
+@compute @workgroup_size(WORKGROUP_SIZE, 1, 1)
 fn evalFinalizeMetrics(
     @builtin(local_invocation_id) local_id: vec3<u32>,
 ) {

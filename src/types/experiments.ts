@@ -26,6 +26,11 @@ export interface ExperimentConfig {
   repetitions: number;
   /** Coeficientes reales explícitos [β₀, β₁, ..., β_D] para pruebas controladas (opcional). */
   customTrueCoefficients?: number[];
+  /**
+   * Tamaño de workgroup del shader GD (constante `override` WGSL). Potencia de 2 en [32, 256].
+   * Opcional: por defecto 256 (valor usado en todas las campañas de las Etapas 5–8).
+   */
+  workgroupSize?: number;
 }
 
 export interface DeviceMemoryLimits {

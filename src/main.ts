@@ -21,7 +21,7 @@ const info: ProjectInfo = {
   projectType: "Proyecto académico de maestría",
   environmentStatus: getEnvironmentStatus(),
   version: packageJson.version, // se lee de package.json
-  status: "Etapa 6: Comparación WebGPU vs. TensorFlow.js",
+  status: "Etapas 1–8 completadas · artículo LNCS en paper/",
 };
 
 // Insertamos el HTML dentro del <div id="app"> de index.html.

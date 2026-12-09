@@ -1,0 +1,62 @@
+{
+  "name": "california_housing",
+  "sample_count": 20433,
+  "feature_count": 8,
+  "feature_names": [
+    "longitude",
+    "latitude",
+    "housing_median_age",
+    "total_rooms",
+    "total_bedrooms",
+    "population",
+    "households",
+    "median_income"
+  ],
+  "layout": "column-major float32 little-endian: X[j*N+i] (D*N valores) seguido de y (N valores)",
+  "feature_means": [
+    -119.57068859198068,
+    35.63322125972706,
+    28.633093525179856,
+    2636.5042333480155,
+    537.8705525375618,
+    1424.9469485635982,
+    499.43346547251997,
+    3.8711616013312273
+  ],
+  "feature_stds": [
+    2.0035288621599188,
+    2.1362953888415386,
+    12.591497074172494,
+    2185.21609229682,
+    421.37475856260727,
+    1133.1807595449118,
+    382.2898708223227,
+    1.8992447726633725
+  ],
+  "target_mean": 2.068644131604039,
+  "target_std": 1.1543284247483165,
+  "target_description": "Valor mediano de la vivienda por distrito (en cientos de miles de USD).",
+  "ols_reference_coefficients_f64": [
+    2.0686441315858097,
+    -0.8561102955076022,
+    -0.9081335484141005,
+    0.14579698313624057,
+    -0.1802743279328243,
+    0.47961174194730966,
+    -0.4349779852381324,
+    0.18235742932820648,
+    0.7653485821308257
+  ],
+  "ols_reference_mse": 0.48380577646338657,
+  "ols_reference_r2": 0.6369116877841976,
+  "gd_hessian_lambda_max": 7.81456887322548,
+  "gd_hessian_lambda_min": 0.029672975046258154,
+  "gd_max_stable_learning_rate": 0.25593222511000735,
+  "gd_condition_number": 263.3564332879699,
+  "source": "https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv",
+  "source_sha256": "8a3727f4cf54ac1a327f69b1d5b4db54c5834ea81c6e4efc0d163300022a685e",
+  "citation": "R. K. Pace, R. Barry. Sparse Spatial Autoregressions. Statistics & Probability Letters 33(3):291-297, 1997.",
+  "preprocessing": "Características estandarizadas (z-score poblacional) en float64 y cuantizadas a float32; objetivo en unidades originales. Se descartaron 207 filas con valores vacíos; se omitió la variable categórica ocean_proximity.",
+  "binary_file": "california_housing.f32",
+  "binary_sha256": "068d7c03622e8ffff5d30fc8f5102a5b5319c58e57e0feb67dd92d2b466a8d0b"
+}

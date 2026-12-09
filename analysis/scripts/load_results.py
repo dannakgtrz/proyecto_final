@@ -51,8 +51,17 @@ class CsvAuditEntry:
 
 
 def compute_sha256(path: Path) -> str:
-    """Calcula la huella SHA-256 de un archivo en modo solo lectura."""
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """Calcula la huella SHA-256 de un archivo en modo solo lectura.
+
+    Los finales de línea se canonicalizan a CRLF antes de calcular el hash: las huellas
+    de analysis_config.json se registraron en Windows (checkout CRLF), mientras que Git
+    (``.gitattributes: * text=auto``) entrega LF en Linux/macOS. Sin esta normalización
+    la verificación de integridad fallaba en cualquier sistema que no fuera Windows aunque
+    el contenido de los CSV fuera idéntico.
+    """
+    raw = path.read_bytes()
+    canonical = raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    return hashlib.sha256(canonical).hexdigest()
 
 
 def audit_csv_file(key: str, path: Path) -> tuple[pd.DataFrame, CsvAuditEntry]:

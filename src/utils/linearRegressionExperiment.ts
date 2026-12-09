@@ -25,6 +25,7 @@ import {
   estimateExperimentMemory,
   GD_WORKGROUP_SIZE,
   generateSyntheticDataset,
+  resolveWorkgroupSize,
   SAMPLE_PREDICTIONS_READBACK,
   validateExperimentConfig,
 } from "./syntheticDataset";
@@ -48,7 +49,8 @@ interface CompiledGDPipelines {
 
 // Caché de pipelines por GPUDevice para evitar mezclar compilación de shaders
 // en las repeticiones medidas, liberándose automáticamente si el dispositivo cambia.
-const pipelineCache = new WeakMap<GPUDevice, CompiledGDPipelines>();
+// La clave interna es el tamaño de workgroup (constante `override` WGSL).
+const pipelineCache = new WeakMap<GPUDevice, Map<number, CompiledGDPipelines>>();
 
 /**
  * Extrae los límites relevantes del GPUDevice activo para validación previa.
@@ -65,7 +67,10 @@ export function readDeviceMemoryLimits(device: GPUDevice): DeviceMemoryLimits {
 /**
  * Captura una instantánea reproducible de la configuración real del dispositivo y navegador.
  */
-export function snapshotDeviceConfiguration(context: WebGPUContext): DeviceConfigurationSnapshot {
+export function snapshotDeviceConfiguration(
+  context: WebGPUContext,
+  workgroupSize: number = GD_WORKGROUP_SIZE,
+): DeviceConfigurationSnapshot {
   const adapterInfo = readAdapterDescription(context.adapter);
   const limits = context.device.limits;
   const nav = typeof navigator !== "undefined" ? navigator : null;
@@ -81,7 +86,7 @@ export function snapshotDeviceConfiguration(context: WebGPUContext): DeviceConfi
     maxStorageBufferBindingSize: limits.maxStorageBufferBindingSize,
     maxComputeWorkgroupsPerDimension: limits.maxComputeWorkgroupsPerDimension,
     maxComputeInvocationsPerWorkgroup: limits.maxComputeInvocationsPerWorkgroup,
-    workgroupSize: GD_WORKGROUP_SIZE,
+    workgroupSize,
     userAgent: nav?.userAgent ?? "No disponible",
     platform: nav?.platform ?? "No disponible",
     hardwareConcurrency:
@@ -94,7 +99,10 @@ export function snapshotDeviceConfiguration(context: WebGPUContext): DeviceConfi
  * el tiempo real de compilación del backend (p. ej. D3D12) se mida íntegramente
  * dentro de la Fase A (Inicialización) y no se filtre hacia la Fase B.
  */
-async function compileGDPipelinesAsync(device: GPUDevice): Promise<CompiledGDPipelines> {
+async function compileGDPipelinesAsync(
+  device: GPUDevice,
+  workgroupSize: number,
+): Promise<CompiledGDPipelines> {
   const shaderModule = device.createShaderModule({
     label: "Stage 5 Linear Regression GD WGSL Module",
     code: shaderCode,
@@ -123,7 +131,7 @@ async function compileGDPipelinesAsync(device: GPUDevice): Promise<CompiledGDPip
     device.createComputePipelineAsync({
       label: `Stage 5 GD Pipeline: ${entryPoint}`,
       layout: pipelineLayout,
-      compute: { module: shaderModule, entryPoint },
+      compute: { module: shaderModule, entryPoint, constants: { WORKGROUP_SIZE: workgroupSize } },
     });
 
   const [
@@ -359,7 +367,8 @@ export async function runSingleLinearRegressionExperiment(
   const n = config.sampleCount;
   const d = config.featureCount;
   const epochs = config.epochs;
-  const rowBlocks = computeRowBlocks(n);
+  const workgroupSize = resolveWorkgroupSize(config);
+  const rowBlocks = computeRowBlocks(n, workgroupSize);
   const sampleReadCount = Math.min(n, SAMPLE_PREDICTIONS_READBACK);
 
   const buffersToDestroy: GPUBuffer[] = [];
@@ -396,16 +405,23 @@ export async function runSingleLinearRegressionExperiment(
   let errorScopesActive = true;
 
   try {
-    let pipelines = options.forceRecompilePipelines ? undefined : pipelineCache.get(device);
+    let devicePipelines = pipelineCache.get(device);
+    if (!devicePipelines) {
+      devicePipelines = new Map<number, CompiledGDPipelines>();
+      pipelineCache.set(device, devicePipelines);
+    }
+    let pipelines = options.forceRecompilePipelines
+      ? undefined
+      : devicePipelines.get(workgroupSize);
     let pipelinesCompiledCold = false;
     let coldPipelineCompileMs = 0;
 
     if (!pipelines) {
       const compileStart = performance.now();
-      pipelines = await compileGDPipelinesAsync(device);
+      pipelines = await compileGDPipelinesAsync(device, workgroupSize);
       coldPipelineCompileMs = performance.now() - compileStart;
       pipelinesCompiledCold = true;
-      pipelineCache.set(device, pipelines);
+      devicePipelines.set(workgroupSize, pipelines);
     }
 
     const createTrackedBuffer = (descriptor: GPUBufferDescriptor): GPUBuffer => {
@@ -813,8 +829,8 @@ export async function runSingleLinearRegressionExperiment(
       runType: options.runType,
       repetitionNumber: options.repetitionNumber,
       config: { ...config },
-      deviceInfo: snapshotDeviceConfiguration(context),
-      workgroupSize: GD_WORKGROUP_SIZE,
+      deviceInfo: snapshotDeviceConfiguration(context, workgroupSize),
+      workgroupSize,
       rowBlocks,
       metrics,
       timings,

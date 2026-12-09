@@ -8,12 +8,20 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:webgpu": "node scripts/webgpu-harness.mjs validate",
+    "test:webgpu:software": "node scripts/webgpu-harness.mjs validate --software",
+    "test:python": "python -m pytest -q python/tests analysis/tests",
+    "bench:workgroup": "node scripts/webgpu-harness.mjs workgroup --reps 10 --warmups 1",
+    "bench:real": "node scripts/webgpu-harness.mjs real --reps 10 --warmups 1 --tfjs webgpu,webgl,cpu",
+    "bench:convergence": "node scripts/webgpu-harness.mjs convergence",
+    "paper": "python paper/tools/build_assets.py && python paper/build.py"
   },
   "engines": {
     "node": ">=20.19.0"
   },
   "devDependencies": {
+    "playwright-core": "^1.63.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.8"
   },
