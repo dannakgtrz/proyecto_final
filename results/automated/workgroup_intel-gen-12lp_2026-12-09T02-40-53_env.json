@@ -1,0 +1,26 @@
+{
+  "vendor": "intel",
+  "architecture": "gen-12lp",
+  "description": "",
+  "is_fallback_adapter": false,
+  "timestamp_query": true,
+  "max_buffer_size": 536870912,
+  "max_storage_binding": 536870912,
+  "max_invocations_per_workgroup": 256,
+  "max_workgroup_storage_bytes": 16384,
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "tfjs_version": "4.22.0",
+  "suite": "workgroup",
+  "options": {
+    "suite": "workgroup",
+    "quick": false,
+    "software": false,
+    "headed": false,
+    "reps": 10,
+    "warmups": 1,
+    "tfjs": "webgpu,webgl",
+    "tag": "",
+    "browserPath": ""
+  },
+  "timestamp": "2026-12-09T02:41:23.716Z"
+}
