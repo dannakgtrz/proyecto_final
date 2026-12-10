@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """Genera el documento ejecutivo en PDF (vía HTML + Chromium) y en Word (.docx).
-Uso: python3 build_documento.py   (requiere python-docx y Playwright de Node)"""
-import html, os, re, subprocess, sys
+Uso: python3 build_documento.py [contenido|contenido_tecnico]   (requiere python-docx y Playwright de Node)"""
+import html, importlib, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from contenido import B, FECHA
+_m = importlib.import_module(sys.argv[1] if len(sys.argv) > 1 else 'contenido')
+B, FECHA, TITLE, SUB, OUT, FOOT = _m.B, _m.FECHA, _m.TITLE, _m.SUB, _m.OUT, _m.FOOT
+EYEBROW = getattr(_m, 'EYEBROW', 'Documento para los socios · Confidencial')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TITLE = 'Propuesta de nuevo sitio web institucional'
-SUB = 'Auditoría, benchmarking, maquetas visuales, seguridad y posicionamiento'
 
 def md(t):
     t = html.escape(t)
@@ -40,7 +40,7 @@ def build_html():
     css = open(os.path.join(HERE, 'documento.css'), encoding='utf-8').read()
     cover = f'''<section class="cover">
 <img class="clogo" src="../prototipo/assets/img/logo-ba-blanco.png">
-<div class="ctxt"><div class="ey">Documento para los socios · Confidencial</div>
+<div class="ctxt"><div class="ey">{EYEBROW}</div>
 <h1 class="ct">{TITLE}</h1><p class="cs">{SUB}</p></div>
 <div class="cfoot"><span>Beristain + Asociados</span><span>{FECHA}</span><span>Propuesta visual y prototipo conceptual</span></div>
 </section>'''
@@ -83,7 +83,7 @@ def build_docx(path):
     # Portada
     p = d.add_paragraph(); p.add_run().add_picture(os.path.join(HERE, 'img', 'portada_logo.png'), width=Cm(8))
     for _ in range(6): d.add_paragraph()
-    p = d.add_paragraph(); runs(p, 'DOCUMENTO PARA LOS SOCIOS · CONFIDENCIAL', 9, VINO)
+    p = d.add_paragraph(); runs(p, EYEBROW.upper(), 9, VINO)
     p = d.add_paragraph(); r = p.add_run(TITLE); r.font.name = 'Georgia'; r.font.size = Pt(32); r.font.color.rgb = TINTA
     p = d.add_paragraph(); runs(p, SUB, 13, GRIS)
     for _ in range(10): d.add_paragraph()
@@ -141,16 +141,16 @@ if __name__ == '__main__':
     # logo para portada Word (sobre fondo blanco)
     from PIL import Image
     im = Image.open('../prototipo/assets/img/logo-ba.png').convert('RGBA'); bg = Image.new('RGB', im.size, 'white'); bg.paste(im, mask=im.split()[3]); bg.save('img/portada_logo.png')
-    with open('Propuesta_Beristain_Asociados.html', 'w', encoding='utf-8') as f:
+    with open(OUT + '.html', 'w', encoding='utf-8') as f:
         f.write(build_html())
     js = r"""
 const { chromium } = require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage();
-await p.goto('file://'+process.argv[2]+'/Propuesta_Beristain_Asociados.html',{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);
-await p.pdf({path:process.argv[2]+'/Propuesta_Beristain_Asociados.pdf',format:'A4',printBackground:true,preferCSSPageSize:true,displayHeaderFooter:true,
-headerTemplate:'<div></div>',footerTemplate:'<div style="font-family:Arial;font-size:7.5px;color:#8A847D;width:100%;padding:0 20mm;display:flex;justify-content:space-between"><span>Beristain + Asociados · Propuesta de nuevo sitio web · Confidencial</span><span class="pageNumber"></span></div>'});
+await p.goto('file://'+process.argv[2]+'/'+process.argv[3]+'.html',{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);
+await p.pdf({path:process.argv[2]+'/'+process.argv[3]+'.pdf',format:'A4',printBackground:true,preferCSSPageSize:true,displayHeaderFooter:true,
+headerTemplate:'<div></div>',footerTemplate:'<div style="font-family:Arial;font-size:7.5px;color:#8A847D;width:100%;padding:0 20mm;display:flex;justify-content:space-between"><span>'+process.argv[4]+'</span><span class="pageNumber"></span></div>'});
 await b.close();})();"""
     open(os.path.join(HERE, 'render_pdf.cjs'), 'w').write(js)
-    subprocess.run(['node', os.path.join(HERE, 'render_pdf.cjs'), HERE], check=True)
-    build_docx('Propuesta_Beristain_Asociados.docx')
+    subprocess.run(['node', os.path.join(HERE, 'render_pdf.cjs'), HERE, OUT, FOOT], check=True)
+    build_docx(OUT + '.docx')
     print('ok')

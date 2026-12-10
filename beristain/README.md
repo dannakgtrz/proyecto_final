@@ -1,19 +1,23 @@
-# Beristain + Asociados — Propuesta de nuevo sitio web
+# Beristain + Asociados — Propuesta de nuevo sitio web (v2)
 
-Auditoría, benchmarking, maquetas de alta fidelidad y documento ejecutivo (revisión del 10 de diciembre de 2026).
+Concepto "Arquitectura del criterio", prototipo navegable, maquetas, asistente con IA (Atrio), seguridad y documento ejecutivo (revisión del 10 de diciembre de 2026).
 
-Propuesta única: **$60,500 MXN**, que incluye el rediseño, 24 controles de seguridad, asistente virtual con IA (chatbot), base de prospectos, inicio de sesión con roles y permisos, boletín y agenda de citas.
+**Plan A — Renovación integral: $60,500 MXN + IVA.** Único plan. Incluye UX/UI, rediseño de las 15 vistas, perfiles, organigrama, áreas, experiencia, publicaciones, contacto, tarjetas QR, asistente con IA, 12 controles de seguridad del sitio y 8 del asistente, SEO, responsive, pruebas, capacitación, implementación y publicación. Los costos recurrentes de terceros (hosting, dominio, consumo de API de IA, correo, licencias) se pagan aparte al proveedor.
 
 | Entregable | Ruta |
 |---|---|
-| Documento ejecutivo (PDF, 42 págs.) | `documento/Propuesta_Beristain_Asociados.pdf` |
-| Documento ejecutivo (Word, editable) | `documento/Propuesta_Beristain_Asociados.docx` |
-| Prototipo navegable | `prototipo/index.html` (abrir en el navegador; índice en `#indice`) |
-| Maquetas en imagen (11 vistas, escritorio y móvil; vista 11: asistente IA, agenda y acceso del equipo) | `maquetas/` |
-| Diagramas (identidad, sitemap, seguridad base y funciones avanzadas, arquitectura, SEO, cronograma) | `maquetas/diagrama_*.png` · fuente: `diagramas/index.html` |
+| A · Prototipo navegable | `prototipo/index.html` (abrir en el navegador; índice en `#indice`) |
+| B · Maquetas en imagen (escritorio, móvil, estados de Atrio, tarjeta, seguridad) | `maquetas/vista*.png` |
+| B · Diagramas (concepto, sitemap, 12 controles, arquitectura, controles de IA, flujo de Atrio, SEO, cronograma, inversión) | `maquetas/diagrama_*.png` · fuente: `diagramas/index.html` |
+| C · Documento ejecutivo (PDF y Word) | `documento/Propuesta_Beristain_Asociados.pdf` / `.docx` |
+| D · Resumen técnico (PDF y Word) | `documento/Resumen_Tecnico_Beristain_Asociados.pdf` / `.docx` |
 | Capturas del sitio actual | `capturas_actuales/` |
 
-Regenerar el documento: `python3 documento/build_documento.py` (requiere python-docx y Playwright).
-Contenido editable del documento: `documento/contenido.py`.
+Parámetros del prototipo: `?chat=demo` (conversación de ejemplo), `?chat=open`, `?shot=1` (modo captura), `?embed=1` (sin franja de prototipo).
 
-Notas: material de propuesta / prototipo conceptual. Fotografías de ambientes tomadas del sitio actual del despacho; retratos sustituidos por siluetas rotuladas como pendientes. Todo lo marcado "pendiente" requiere información o autorización del despacho.
+Regenerar documentos (requiere python-docx y Playwright):
+
+- `python3 documento/build_documento.py` → documento ejecutivo (`documento/contenido.py`)
+- `python3 documento/build_documento.py contenido_tecnico` → resumen técnico (`documento/contenido_tecnico.py`)
+
+Notas: material de propuesta / prototipo conceptual. Las respuestas de Atrio, el envío de formularios, el mapa y la agenda son demostraciones rotuladas como tales. Fotografías de ambientes tomadas del sitio actual del despacho; retratos sustituidos por siluetas rotuladas como pendientes. Todo lo marcado "pendiente" requiere información o autorización del despacho.

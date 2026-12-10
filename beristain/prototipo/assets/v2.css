@@ -737,9 +737,9 @@ body.chat-open .cw{display:flex;animation:fadeUp .4s var(--ease)}
 /* ---------- MÓVIL (vista 14) ---------- */
 .phones{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 28px;justify-items:center}
 .phones figure{display:flex;flex-direction:column;align-items:center}
-.phones .fr{width:280px;height:600px;border-radius:40px;background:#111;padding:11px;box-shadow:0 30px 60px rgba(27,25,23,.28)}
-.phones iframe{width:390px;height:842px;border:0;border-radius:30px;transform:scale(.6615);transform-origin:0 0;background:#fff}
-.phones .clip{width:258px;height:578px;border-radius:30px;overflow:hidden}
+.phones .fr{width:262px;height:564px;border-radius:40px;background:#111;padding:11px;box-shadow:0 30px 60px rgba(27,25,23,.28)}
+.phones iframe{width:390px;height:842px;border:0;border-radius:30px;transform:scale(.6154);transform-origin:0 0;background:#fff}
+.phones .clip{width:240px;height:542px;border-radius:30px;overflow:hidden}
 .phones figcaption{margin-top:18px;text-align:center}
 .phones figcaption b{font-family:var(--serif);font-size:22px;font-weight:500;display:block}
 .phones figcaption span{font-size:12.5px;color:var(--grafito)}
@@ -976,3 +976,4 @@ button.btn.btn-vino:hover{background:var(--vino-osc)}
 .card-notes p,#v-tarjeta p{overflow-wrap:anywhere}
 @media (max-width:760px){.mx-scroll{overflow-x:auto;margin:0 -22px;padding:0 22px}.org-matrix{min-width:620px}}
 body.shot .mbar{display:none!important}
+.hero2 h1 em{color:var(--laton-claro)}
