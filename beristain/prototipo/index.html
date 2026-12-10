@@ -3,680 +3,763 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beristain + Asociados — Prototipo conceptual del nuevo sitio</title>
+<title>Beristain + Asociados — Prototipo conceptual v2 · Arquitectura del criterio</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/v2.css">
 </head>
 <body>
 
-<div class="proto-ribbon"><b>PROTOTIPO CONCEPTUAL</b><span class="rb-long"> · Propuesta visual para Beristain + Asociados · Los elementos marcados “pendiente” requieren información o autorización del despacho</span></div>
+<!-- Iconografía (trazo fino, sin rellenos) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-atrio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 21V11a7 7 0 0114 0v10"/><path d="M9.5 21v-6.5a2.5 2.5 0 015 0V21"/><path d="M3 21h18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="10"/><path d="M8 10V7a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="18"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.8-2 2-3 3.5-3s2.7 1 3.5 3M14 9h5M14 13h4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="7"/><rect x="4" y="13" width="16" height="7"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+  <symbol id="i-wall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14"/><path d="M3 10h18M3 15h18M9 5v5M15 10v5M9 15v4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="i-wp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M6 8l3.5 10L12 11l2.5 7L18 8"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+ </defs>
+</svg>
 
-<div class="topbar"><div class="wrap">
-  <span>Av. Tecamachalco 35, Lomas de Chapultepec, Ciudad de México</span>
-  <div class="tb-right"><span>(55) 5202-8384 · (55) 5202-8922</span>
-  <div class="lang"><a class="on" href="#">ES</a><span class="sep">|</span><a href="#">EN</a></div></div>
+<div class="proto-ribbon"><b>PROTOTIPO CONCEPTUAL v2</b><span class="rb-long"> · Propuesta visual para Beristain + Asociados · Las funciones marcadas como demostración no son integraciones operativas · “Pendiente” = requiere información o autorización del despacho</span></div>
+
+<div class="topline"><div class="wrap">
+  <span><b>CDMX</b>Av. Tecamachalco 35, Lomas de Chapultepec</span>
+  <div class="r"><span>(55) 5202-8384 · (55) 5202-8922</span><div class="lang"><a class="on" href="#">ES</a><span class="sep">|</span><a href="#">EN</a></div></div>
 </div></div>
 
-<header class="site"><div class="wrap">
+<header class="s2"><div class="wrap">
   <a class="logo" href="#inicio"><img src="assets/img/logo-ba.png" alt="Beristain + Asociados"></a>
-  <nav class="main">
-    <a href="#despacho" data-nav="despacho">El despacho</a>
-    <a href="#equipo" data-nav="equipo">Equipo</a>
-    <a href="#areas" data-nav="areas">Áreas de práctica</a>
-    <a href="#experiencia" data-nav="experiencia">Experiencia</a>
-    <a href="#publicaciones" data-nav="publicaciones">Publicaciones</a>
-    <a class="btn btn-vino" href="#contacto">Contacto</a>
+  <nav class="nav2">
+    <a href="#despacho" data-nav="despacho"><i>01</i>Despacho</a>
+    <a href="#equipo" data-nav="equipo"><i>02</i>Equipo</a>
+    <a href="#areas" data-nav="areas"><i>03</i>Áreas</a>
+    <a href="#experiencia" data-nav="experiencia"><i>04</i>Experiencia</a>
+    <a href="#publicaciones" data-nav="publicaciones"><i>05</i>Publicaciones</a>
   </nav>
-  <button class="burger" aria-label="Menú"><i></i><i></i><i></i></button>
-</div></header>
+  <div class="tools">
+    <button class="tbtn m-show" data-search title="Buscar"><svg class="ico"><use href="#i-search"/></svg><span>Buscar</span> <kbd>Ctrl K</kbd></button>
+    <button class="tbtn atrio" data-atrio><svg class="ico"><use href="#i-atrio"/></svg>Atrio</button>
+    <button class="tbtn icon-only" data-menu title="Índice completo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <a class="tbtn vino" href="#contacto">Contacto</a>
+  </div>
+  <button class="burger2" data-menu aria-label="Menú"><i></i><i></i><i></i></button>
+</div><div class="progress"><i id="prog"></i></div></header>
+
+<div class="folio" id="folio"><b>§ 00</b><span>Inicio</span></div>
 
 <main>
 
 <!-- =============================== VISTA 1 · INICIO =============================== -->
 <section class="view" id="v-inicio">
-  <div class="hero">
-    <div class="bg" style="background-image:url(assets/img/baa-hero-arcada-oscura.webp)"></div>
-    <div class="shade"></div>
+  <section class="hero2 colonnade">
     <div class="wrap">
-      <div class="eyebrow light"><span class="rule"></span>Despacho de abogados · Ciudad de México</div>
-      <h1 class="display">Solidez jurídica para los asuntos <em>que exigen criterio</em>.</h1>
-      <p class="lead">Litigio, materia regulatoria y asuntos corporativos para empresas nacionales e internacionales, grupos corporativos e inversionistas. Ocho áreas de práctica en un solo despacho.</p>
-      <div class="ctas"><a class="btn btn-vino" href="#despacho">Conozca el despacho</a><a class="btn btn-line" href="#contacto">Contactar al despacho</a></div>
-      <div class="hero-meta">
-        <div><b>48+</b><span>Años de ejercicio profesional</span></div>
-        <div><b>8</b><span>Áreas de práctica</span></div>
-        <div><b>360°</b><span>Litigio, regulatorio y corporativo</span></div>
-        <div><b>ES · EN</b><span>Atención nacional e internacional</span></div>
-      </div>
-    </div>
-  </div>
-
-  <section class="block">
-    <div class="wrap intro-grid">
       <div>
-        <div class="eyebrow"><span class="rule"></span>El despacho</div>
-        <h2 class="h2" style="margin-top:18px">Una firma boutique con cobertura integral.</h2>
-        <p class="quote">«Donde otros ven dificultades, B+A hace de las oportunidades una realidad.»</p>
+        <div class="kicker light"><span class="sect">§</span>Despacho de abogados · Ciudad de México</div>
+        <h1 class="h1x">Solidez jurídica para los asuntos <em>que exigen criterio.</em></h1>
+        <p class="lead">Litigio, materia regulatoria y asuntos corporativos para empresas nacionales e internacionales, grupos corporativos e inversionistas. Ocho áreas de práctica bajo una misma visión.</p>
+        <div class="ctas"><a class="btn btn-vino" href="#despacho">Conozca el despacho</a><button class="btn btn-line" data-atrio>Preguntar a Atrio</button></div>
       </div>
-      <div>
-        <p class="lead">Beristain + Asociados genera soluciones legales integrales para salvaguardar los valores de sus clientes, bajo una política de blindaje legal a nivel nacional e internacional.</p>
-        <p class="lead" style="margin-top:18px">Para clientes extranjeros, el despacho actúa como aliado local: apertura y operación guiada en el mercado mexicano, con una transición controlada.</p>
-        <a class="link-arrow" href="#despacho" style="margin-top:34px">Historia y filosofía</a>
-      </div>
-    </div>
-    <div class="wrap">
-      <div class="pillars">
-        <div><span class="n">I</span><h4>Criterio de litigante y visión corporativa</h4><p>Un mismo equipo entiende el litigio, la mediación y la operación del negocio.</p></div>
-        <div><span class="n">II</span><h4>Planes maestros con visión 360</h4><p>Estrategias que mapean escenarios desde varios ángulos y se ajustan a la evolución de cada asunto.</p></div>
-        <div><span class="n">III</span><h4>Coordinación con su empresa</h4><p>Trabajo alineado a las políticas, principios y objetivos de cada cliente, con seguimiento puntual.</p></div>
+      <div class="visual">
+        <div class="arch-img" style="background-image:url(assets/img/baa-hero-arcada-oscura.webp)"></div>
+        <div class="stamp"><b>48+</b><span>años de ejercicio</span></div>
       </div>
     </div>
   </section>
-
-  <section class="block bg-marfil">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><div class="eyebrow"><span class="rule"></span>Áreas de práctica</div><h2 class="h2">Ocho materias, un solo despacho.</h2></div>
-        <p class="lead">La mayoría de los asuntos integra varias materias. Su análisis conjunto permite soluciones completas y mitiga riesgos.</p>
-      </div>
-      <div class="areas-grid" id="home-areas"></div>
+  <section class="routes"><div class="wrap">
+    <div class="q"><b>¿Cómo llega usted?</b><span>Rutas directas según su necesidad</span></div>
+    <div class="rs">
+      <a href="#contacto"><i>01</i><b>Tengo un plazo corriendo</b><span class="arrow"></span></a>
+      <a href="#areas"><i>02</i><b>Quiero prevenir un riesgo legal</b><span class="arrow"></span></a>
+      <a href="#areas" data-area="1"><i>03</i><b>Voy a invertir u operar en México</b><span class="arrow"></span></a>
+      <a href="#equipo"><i>04</i><b>Busco a un especialista</b><span class="arrow"></span></a>
     </div>
-  </section>
+  </div></section>
+  <section class="finder"><div class="wrap">
+    <span class="lbl">Encuentre</span>
+    <div class="box" data-search><svg class="ico"><use href="#i-search"/></svg>Busque un abogado, una materia o un tema…<div class="chips-i"><span>Regulación sanitaria</span><span>Litigio fiscal</span><span>Inversión extranjera</span></div></div>
+    <button class="btn btn-line-dark" data-atrio><svg class="ico"><use href="#i-atrio"/></svg>Preguntar a Atrio</button>
+  </div></section>
 
-  <section class="director">
-    <div class="ph portrait dark" data-cap="Fotografía profesional pendiente de sesión"></div>
-    <div class="txt">
-      <div class="eyebrow light"><span class="rule"></span>Socio fundador y Director General</div>
+  <section class="block tight"><div class="wrap">
+    <div class="stats rv">
+      <div><b data-count="48">48<sup>+</sup></b><span>Años de ejercicio profesional</span></div>
+      <div><b data-count="8">8</b><span>Áreas de práctica integradas</span></div>
+      <div><b>ES · EN</b><span>Atención nacional e internacional</span></div>
+      <div><b>360<sup>°</sup></b><span>Visión de cada asunto</span></div>
+    </div>
+  </div></section>
+
+  <section class="block" style="padding-top:40px"><div class="wrap manifest rv">
+    <div class="glyph">§</div>
+    <div>
+      <div class="kicker"><span class="sect">01</span>Presentación institucional</div>
+      <p class="big" style="margin-top:22px">Una firma boutique con <em>cobertura integral</em>: litigio, materia regulatoria y asuntos corporativos bajo un mismo criterio.</p>
+    </div>
+    <div>
+      <p class="lead">Beristain + Asociados genera soluciones legales integrales para salvaguardar los valores de sus clientes, bajo una política de blindaje legal a nivel nacional e internacional.</p>
+      <p class="lead" style="margin-top:16px">Para clientes extranjeros, el despacho actúa como aliado local: apertura y operación guiada en el mercado mexicano, con una transición controlada.</p>
+      <blockquote>«Donde otros ven dificultades, B+A hace de las oportunidades una realidad.»<cite>Frase institucional del despacho</cite></blockquote>
+      <a class="link-arrow" href="#despacho" style="margin-top:30px">Historia y filosofía</a>
+    </div>
+  </div></section>
+
+  <section class="block bg-marfil colonnade-d"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><span class="sect">02</span>Áreas de práctica</div><h2 class="h2">Ocho materias, <em>un solo despacho.</em></h2></div><p class="lead">La mayoría de los asuntos integra varias materias. Pase el cursor sobre cada área para ver su alcance; Atrio puede orientarle sobre cuál corresponde a su tema.</p></div>
+    <div class="aindex rv">
+      <ol id="home-aindex"></ol>
+      <div class="preview"><div class="arch-img" id="aprev"></div><div class="cap"><b id="aprev-t">Litigio Especializado Integral</b><a class="link-arrow" href="#areas">Ver área</a></div></div>
+    </div>
+  </div></section>
+
+  <section class="feat">
+    <div class="pic"><div class="portrait dark" data-cap="Fotografía profesional pendiente de sesión"></div></div>
+    <div class="txt rv">
+      <div class="kicker light"><span class="sect">03</span>Socio fundador y Director General</div>
       <h2>Sergio Beristain Souza</h2>
-      <div class="role">Licenciado y Maestro en Derecho</div>
-      <p>Más de 48 años de ejercicio profesional. Encabeza la práctica de litigio y arbitraje, nacional e internacional, y la asesoría de blindaje legal a empresas y a proyectos de energía e infraestructura de gran escala.</p>
-      <div class="facts">
-        <div><b>Formación</b><span>UNAM · Universidad Panamericana–IPADE · Universidad Carlos III de Madrid</span></div>
-        <div><b>Práctica</b><span>Civil, mercantil, penal, amparo y arbitraje</span></div>
-        <div><b>Sectores</b><span>Energía, infraestructura, manufactura, tecnología e industria editorial</span></div>
-        <div><b>Idiomas</b><span>Español · Inglés · Francés básico</span></div>
-      </div>
-      <a class="btn btn-line" href="#perfil">Ver perfil completo</a>
+      <div class="mnote light">Licenciado y Maestro en Derecho · más de 48 años de ejercicio profesional</div>
+      <p class="q">Encabeza la práctica de litigio y arbitraje, nacional e internacional, y la asesoría de blindaje legal a empresas y a proyectos de energía e infraestructura de gran escala.</p>
+      <dl>
+        <div><dt>Formación</dt><dd>UNAM · Universidad Panamericana–IPADE · Universidad Carlos III de Madrid</dd></div>
+        <div><dt>Práctica</dt><dd>Civil, mercantil, penal, amparo y arbitraje</dd></div>
+        <div><dt>Sectores</dt><dd>Energía, infraestructura, manufactura, tecnología e industria editorial</dd></div>
+        <div><dt>Idiomas</dt><dd>Español · Inglés · Francés básico</dd></div>
+      </dl>
+      <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn btn-vino" href="#socio">Conocer al socio director</a><a class="btn btn-line" href="#perfil">Perfil y contacto</a></div>
     </div>
   </section>
 
-  <section class="block">
-    <div class="wrap team-teaser">
-      <div>
-        <div class="eyebrow"><span class="rule"></span>Nuestro equipo</div>
-        <h2 class="h2" style="margin:18px 0 20px">Especialistas por materia y por sector.</h2>
-        <p class="lead">Abogados y consultores con especialización jurídica, técnica y de negocio. Consulte cada perfil por área de práctica.</p>
-        <a class="btn btn-line-dark" href="#equipo" style="margin-top:34px">Directorio de abogados</a>
-      </div>
-      <div class="mini-grid">
-        <div class="portrait" data-cap="Pendiente"></div><div class="portrait" data-cap="Pendiente"></div><div class="portrait" data-cap="Pendiente"></div><div class="portrait" data-cap="Pendiente"></div>
-      </div>
+  <section class="block"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><span class="sect">04</span>Abogados destacados</div><h2 class="h2">Especialistas <em>por materia y por sector.</em></h2></div><div><p class="lead">Cada integrante con un perfil completo: trayectoria, formación, idiomas, publicaciones y contacto directo.</p><a class="link-arrow" href="#equipo" style="margin-top:22px">Directorio de abogados</a></div></div>
+    <div class="stagger rv" id="home-team" style="margin-top:56px"></div>
+  </div></section>
+
+  <section class="block bg-tinta"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker light"><span class="sect">05</span>Experiencia relevante</div><h2 class="h2">Asuntos de relevancia, <em>presentados con discreción.</em></h2></div><p class="lead" style="color:rgba(255,255,255,.7)">Fichas por tipo de asunto y sector. Los nombres de clientes solo se publican con autorización expresa; el resto se presenta de forma anonimizada.</p></div>
+    <div class="mosaic rv">
+      <a class="lead-t" href="#experiencia"><span class="k">Económico y regulatorio · Energía</span><h3>Estrategia regulatoria y permisos en proyectos de energía e infraestructura.</h3><p>Ficha de muestra: contexto, estrategia y resultado en tres líneas, validados por el despacho.</p><div class="st"><span>Ficha anonimizada</span><span class="arrow"></span></div></a>
+      <a href="#experiencia"><span class="k">Corporativo y empresarial</span><h3>Representación legal y estructuras corporativas.</h3><div class="st"><span>Anonimizada</span><span class="arrow"></span></div></a>
+      <a href="#experiencia"><span class="k">Fiscal y comercio exterior</span><h3>Juicios de nulidad, amparo y regímenes aduaneros.</h3><div class="st"><span>Anonimizada</span><span class="arrow"></span></div></a>
+      <a href="#experiencia"><span class="k">Litigio y arbitraje</span><h3>Arbitraje comercial y litigio de alta especialidad.</h3><div class="st"><span>Anonimizada</span><span class="arrow"></span></div></a>
+      <a href="#experiencia"><span class="k">Interés social</span><h3>Derechos humanos y responsabilidad legal.</h3><div class="st"><span>Anonimizada</span><span class="arrow"></span></div></a>
     </div>
+  </div></section>
+
+  <section class="block tight"><div class="wrap">
+    <div class="kicker rv"><span class="sect">06</span>Sectores y empresas representadas</div>
+  </div>
+  <div class="ribbon" style="margin-top:34px"><div class="rtrack" id="ribbon"></div></div>
+  <div class="wrap"><div class="authlogos rv"><p class="t">Empresas representadas: los logotipos aparecen <b>solo con autorización escrita</b> de cada cliente.</p><div class="s">Logotipo autorizado</div><div class="s">Logotipo autorizado</div><div class="s">Logotipo autorizado</div><div class="s">Logotipo autorizado</div><div class="s">Logotipo autorizado</div></div></div>
   </section>
 
-  <section class="block bg-tinta">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><div class="eyebrow light"><span class="rule"></span>Experiencia</div><h2 class="h2">Asuntos de relevancia, presentados con discreción.</h2></div>
-        <p class="lead" style="color:rgba(255,255,255,.7)">Fichas por tipo de asunto y sector. Los nombres de clientes solo se publican con autorización expresa; el resto se presenta de forma anonimizada.</p>
-      </div>
-      <div class="exp-cats">
-        <a class="exp-cat" href="#experiencia"><span class="k">01</span><h3>Corporativo y empresarial</h3><p>Representación legal de empresas, estructuras corporativas, contratos e inversión.</p><span class="go">Ver fichas</span></a>
-        <a class="exp-cat" href="#experiencia"><span class="k">02</span><h3>Económico y regulatorio</h3><p>Permisos, concesiones, competencia económica y relación con autoridades sectoriales.</p><span class="go">Ver fichas</span></a>
-        <a class="exp-cat" href="#experiencia"><span class="k">03</span><h3>Fiscal y comercio exterior</h3><p>Litigio fiscal, juicios de nulidad, amparo y regímenes aduaneros.</p><span class="go">Ver fichas</span></a>
-        <a class="exp-cat" href="#experiencia"><span class="k">04</span><h3>Litigio y asuntos jurídicos relevantes</h3><p>Civil, mercantil, administrativo, constitucional, penal y arbitraje.</p><span class="go">Ver fichas</span></a>
-        <a class="exp-cat" href="#experiencia"><span class="k">05</span><h3>Interés social</h3><p>Derechos humanos, acciones colectivas y responsabilidad legal.</p><span class="go">Ver fichas</span></a>
-        <a class="exp-cat" href="#experiencia"><span class="k">06</span><h3>Público y político</h3><p>Licitaciones, asociaciones público-privadas y controversias constitucionales.</p><span class="go">Ver fichas</span></a>
-      </div>
+  <section class="block bg-marfil"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><span class="sect">07</span>Publicaciones</div><h2 class="h2">Análisis para <em>decidir con certeza.</em></h2></div><p class="lead">Artículos, actualidad legislativa y noticias del despacho. <span class="pend">Temas sugeridos · contenido por redactar</span></p></div>
+    <div class="ed rv">
+      <a class="cover-story" href="#articulo" style="background-image:url(assets/img/baa-plazos-sobre.webp)"><div class="in"><span class="meta">Análisis · Litigio</span><h3>Requerimientos y notificaciones de autoridad: cómo responder sin perder plazos.</h3><span class="link-arrow" style="color:#fff;border-color:rgba(255,255,255,.3)">Leer</span></div></a>
+      <div class="list" id="home-list"></div>
     </div>
-  </section>
+  </div></section>
 
-  <section class="block">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><div class="eyebrow"><span class="rule"></span>Publicaciones y actualidad jurídica</div><h2 class="h2">Análisis para decidir con certeza.</h2></div>
-        <p class="lead">Artículos, actualizaciones legislativas y noticias del despacho. <span class="pend">Temas sugeridos · contenido por redactar</span></p>
-      </div>
-      <div class="pub-grid" id="home-pubs"></div>
-      <div style="margin-top:48px"><a class="link-arrow" href="#publicaciones">Todas las publicaciones</a></div>
+  <section class="block atrio-band"><div class="wrap">
+    <div class="rv">
+      <div class="atrio-mark"><div class="m"><svg width="34" height="34"><use href="#i-atrio"/></svg></div><div><span>Asistente institucional</span><b>Atrio</b></div></div>
+      <h2 class="hx" style="margin:34px 0 20px">La entrada al despacho, <em>abierta a cualquier hora.</em></h2>
+      <p class="lead">Atrio responde preguntas sobre el despacho, sus áreas, su equipo y sus medios de contacto con base en información pública autorizada. Cuando su asunto lo requiere, le conecta con un abogado.</p>
+      <p class="mnote light" style="margin-top:30px">Orienta, no sustituye la asesoría jurídica · Sin datos confidenciales</p>
     </div>
-  </section>
+    <div class="ask rv">
+      <div class="top"><span>Pregunte a Atrio</span><span class="demo">Demostración</span></div>
+      <div class="inp" data-atrio>¿En qué podemos orientarle?<span class="send"><svg class="ico"><use href="#i-send"/></svg></span></div>
+      <div class="sugs">
+        <button class="sug" data-ask="¿Qué áreas de práctica atiende el despacho?">¿Qué áreas atiende el despacho?</button>
+        <button class="sug" data-ask="¿Asesoran a empresas extranjeras que quieren operar en México?">¿Asesoran a empresas extranjeras?</button>
+        <button class="sug" data-ask="¿Quién dirige el despacho?">¿Quién dirige el despacho?</button>
+        <button class="sug" data-ask="¿Dónde se ubican sus oficinas?">¿Dónde se ubican?</button>
+      </div>
+      <p class="disc">Las respuestas de Atrio son informativas y no constituyen asesoría jurídica. No comparta información confidencial.</p>
+    </div>
+  </div></section>
 
-  <section class="block bg-vino">
-    <div class="wrap cta-band">
-      <div>
-        <div class="eyebrow light"><span class="rule"></span>Contacto</div>
-        <h2 class="h2" style="margin:18px 0 18px">Plantee su asunto al despacho.</h2>
-        <p class="lead" style="color:rgba(255,255,255,.75)">Lo dirigimos al área que corresponde desde el primer contacto. Si hay un plazo corriendo, llame.</p>
-        <div style="display:flex;gap:16px;margin-top:34px"><a class="btn btn-line" href="#contacto">Escribir al despacho</a></div>
-      </div>
-      <div class="data">
-        <div><b>Oficina</b><span>Av. Tecamachalco 35, Lomas de Chapultepec<br>Ciudad de México, 11000</span></div>
-        <div><b>Teléfonos</b><span>(55) 5202-8384 · (55) 5202-8922</span></div>
-      </div>
+  <section class="block"><div class="wrap trust">
+    <div class="rv">
+      <div class="kicker"><span class="sect">08</span>Confianza digital</div>
+      <h2 class="h2" style="margin:18px 0 20px">Confianza, privacidad y <em>seguridad digital.</em></h2>
+      <p class="lead">El sitio se diseñó con medidas de protección para la información y las comunicaciones de quienes contactan al despacho.</p>
+      <a class="link-arrow" href="#privacidad" style="margin-top:28px">Aviso de privacidad</a>
     </div>
-  </section>
+    <div class="rv">
+      <div class="trust-grid">
+        <div><span class="ic"><svg class="ico"><use href="#i-lock"/></svg></span><div><h4>Comunicación cifrada</h4><p>Toda la navegación y los formularios viajan por conexión segura.</p></div></div>
+        <div><span class="ic"><svg class="ico"><use href="#i-form"/></svg></span><div><h4>Formularios protegidos</h4><p>Filtros contra envíos automatizados y solo los datos necesarios.</p></div></div>
+        <div><span class="ic"><svg class="ico"><use href="#i-eye"/></svg></span><div><h4>Privacidad de sus datos</h4><p>Tratamiento conforme al aviso de privacidad, con fines limitados.</p></div></div>
+        <div><span class="ic"><svg class="ico"><use href="#i-atrio"/></svg></span><div><h4>Asistente con límites</h4><p>Atrio no solicita documentos ni datos confidenciales y no revela información interna.</p></div></div>
+      </div>
+      <div class="alertline"><svg class="ico" style="color:var(--laton-claro);margin-top:2px"><use href="#i-shield"/></svg><span><b>Verifique nuestras comunicaciones.</b> El despacho no solicita pagos ni documentos por canales no oficiales. Ante un mensaje dudoso, llame al (55) 5202-8384. <span class="pend dark">Mensaje sugerido · por aprobar</span></span></div>
+    </div>
+  </div></section>
+
+  <section class="block closing colonnade-d"><div class="wrap">
+    <div class="rv"><div class="kicker"><span class="sect">09</span>Contacto</div><h2 class="hx" style="margin-top:20px">Plantee su asunto <em>al despacho.</em></h2><p class="lead" style="margin-top:20px;max-width:560px">Lo dirigimos al área que corresponde desde el primer contacto. Si hay un plazo corriendo, llame.</p><div style="display:flex;gap:14px;margin-top:34px;flex-wrap:wrap"><a class="btn btn-vino" href="#contacto">Escribir al despacho</a><button class="btn btn-line-dark" data-ask="Necesito hablar con un abogado">Hablar con un abogado</button></div></div>
+    <div class="data rv"><div><b>Oficina</b><span>Av. Tecamachalco 35, Lomas de Chapultepec, CDMX 11000</span></div><div><b>Teléfonos</b><span>(55) 5202-8384 · (55) 5202-8922</span></div><div><b>Idiomas</b><span>Español · English</span></div></div>
+  </div></section>
 </section>
 
-<!-- =============================== VISTA 2 · EL DESPACHO Y SOCIO DIRECTOR =============================== -->
+<!-- =============================== VISTA 2 · EL DESPACHO =============================== -->
 <section class="view" id="v-despacho">
-  <div class="page-head">
-    <div class="bg" style="background-image:url(assets/img/baa-hero-firma.webp)"></div><div class="shade"></div>
-    <div class="wrap">
-      <div class="crumbs">Inicio / <b>El despacho</b></div>
-      <h1>Más de 48 años construyendo certeza jurídica.</h1>
-      <p>Una firma boutique, con alta especialización y cobertura integral, para empresas nacionales y extranjeras.</p>
-    </div>
-  </div>
+  <div class="ph2"><div class="wrap">
+    <div class="txt"><div class="crumbs">Inicio / <b>El despacho</b></div><div class="kicker light"><span class="sect">§ 01</span>Historia · Filosofía · Trayectoria</div><h1>Más de 48 años <em>construyendo certeza jurídica.</em></h1><p>Una firma boutique, con alta especialización y cobertura integral, para empresas nacionales y extranjeras.</p></div>
+    <div class="arch-img" style="background-image:url(assets/img/baa-hero-firma.webp)"></div>
+  </div></div>
+  <nav class="anchor-bar"><div class="wrap"><a class="on" href="#despacho">Historia</a><a href="#despacho">Filosofía</a><a href="#despacho">Trayectoria</a><a href="#despacho">Diferenciadores</a><a href="#despacho">Mensaje del socio director</a><span class="rt">Lectura de 4 min</span></div></nav>
 
-  <section class="block">
-    <div class="wrap intro-grid">
-      <div>
-        <div class="eyebrow"><span class="rule"></span>Historia y trayectoria</div>
-        <h2 class="h2" style="margin-top:18px">El desarrollo siempre es resultado de una suma.</h2>
-      </div>
-      <div>
-        <p class="lead">Beristain + Asociados presta servicios jurídicos basados en resultados concretos, experiencia, capacitación continua, talento y principios éticos sólidos. Su atención es personalizada y puntual, con rápida ejecución de soluciones.</p>
-        <p class="lead" style="margin-top:18px">El despacho integra especialistas en diversas materias del derecho y consultores de otras disciplinas, para atender cada asunto con un enfoque jurídico, técnico y de comprensión del negocio.</p>
-      </div>
+  <section class="block"><div class="wrap history rv">
+    <div><div class="kicker"><span class="sect">I</span>Historia</div><h2 class="h2" style="margin-top:18px">El desarrollo siempre es <em>resultado de una suma.</em></h2></div>
+    <div>
+      <p class="lead dropcap">Beristain + Asociados presta servicios jurídicos basados en resultados concretos, experiencia, capacitación continua, talento y principios éticos sólidos. Su atención es personalizada y puntual, con rápida ejecución de soluciones.</p>
+      <p class="lead" style="margin-top:18px">El despacho integra especialistas en diversas materias del derecho y consultores de otras disciplinas, para atender cada asunto con un enfoque jurídico, técnico y de comprensión del negocio.</p>
     </div>
-    <div class="wrap">
-      <div class="timeline">
-        <div><b><span class="pend">Año por confirmar</span></b><p>Fundación del despacho por el Lic. Sergio Beristain Souza.</p></div>
-        <div><b>48+ años</b><p>De ejercicio profesional en litigio, regulatorio y corporativo.</p></div>
-        <div><b>8 áreas</b><p>De práctica integradas en un solo despacho.</p></div>
-        <div><b><span class="pend">Hitos por documentar</span></b><p>Espacio para hitos institucionales aprobados por los socios.</p></div>
-      </div>
-    </div>
-  </section>
+  </div></section>
 
-  <section class="block tight bg-marfil">
-    <div class="wrap">
-      <div class="eyebrow" style="text-align:center;margin-bottom:28px">Filosofía · Siete valores que reconocemos como derechos del cliente</div>
-      <div class="values">
-        <span><i>01</i>Ética</span><span><i>02</i>Experiencia</span><span><i>03</i>Talento</span><span><i>04</i>Capacitación</span><span><i>05</i>Eficiencia</span><span><i>06</i>Confianza</span><span><i>07</i>Resultados</span>
-      </div>
-      <p class="lead" style="text-align:center;max-width:760px;margin:36px auto 0">Esta convicción ha permitido abatir costos, generar ahorros a los clientes y mantener relaciones de largo plazo.</p>
-    </div>
-  </section>
+  <section class="block tight bg-marfil"><div class="wrap">
+    <div class="kicker rv" style="justify-content:center"><span class="sect">II</span>Filosofía · siete valores que el despacho reconoce como derechos del cliente</div>
+    <div class="equation rv" style="margin-top:30px"><span>Ética</span><i>+</i><span>Experiencia</span><i>+</i><span>Talento</span><i>+</i><span>Capacitación</span><i>+</i><span>Eficiencia</span><i>+</i><span>Confianza</span><i>=</i><b>Resultados</b></div>
+    <p class="lead rv" style="text-align:center;max-width:760px;margin:30px auto 0">Esta convicción ha permitido abatir costos, generar ahorros a los clientes y mantener relaciones de largo plazo.</p>
+  </div></section>
 
-  <section class="block">
-    <div class="wrap dir-feature">
-      <div>
-        <div class="portrait" data-cap="Fotografía profesional pendiente de sesión"></div>
-      </div>
-      <div>
-        <div class="eyebrow"><span class="rule"></span>Socio fundador y Director General</div>
-        <h2 class="h2" style="margin:18px 0 6px">Sergio Beristain Souza</h2>
-        <p class="serif-i" style="font-size:22px;color:var(--vino);margin-bottom:26px">Licenciado y Maestro en Derecho · más de 48 años de ejercicio profesional</p>
-        <p class="lead">Encabeza la práctica de litigio y arbitraje, nacional e internacional, y la asesoría de blindaje legal a empresas y a proyectos de energía e infraestructura de gran escala, con amplio conocimiento en Derechos Humanos y su progresividad.</p>
-        <ul class="cv-list" style="margin-top:36px">
-          <li><b>Formación</b><span>Licenciado en Derecho por la UNAM, con doble mención honorífica. Maestro en Derecho Corporativo (Universidad Panamericana–IPADE). Maestro en Derechos Humanos (Universidad Carlos III de Madrid).</span></li>
-          <li><b>Especialización</b><span>Amparo ante la Suprema Corte de Justicia de la Nación; contratación internacional, arbitraje comercial y contratos de gas natural y GNL ante la Cámara de Comercio Internacional, en México y en París.</span></li>
-          <li><b>Experiencia destacada</b><span>Litigio civil, mercantil, penal, amparo y arbitraje para compañías que invierten en energía, infraestructura, manufactura, tecnología e industria editorial. Asesoría en la implementación y certificación del Sistema Nacional Anticorrupción.</span></li>
-          <li><b>Docencia</b><span>Profesor de posgrado en la Maestría en Derecho Corporativo de la Universidad Panamericana–IPADE; cursos y conferencias sobre el sector energético.</span></li>
-          <li><b>Idiomas</b><span>Español nativo · Inglés fluido · Francés básico</span></li>
-        </ul>
-        <div style="display:flex;gap:14px;margin-top:36px"><a class="btn btn-vino" href="#perfil">Perfil completo</a><a class="btn btn-line-dark" href="#tarjeta">Tarjeta profesional</a></div>
-      </div>
-    </div>
-  </section>
+  <section class="block"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><span class="sect">III</span>Trayectoria</div><h2 class="h2">Una línea de tiempo <em>por completar con los socios.</em></h2></div><p class="lead">Los hitos se publican solo con fechas y datos confirmados por el despacho.</p></div>
+    <div class="tl2 rv"><div class="row">
+      <div class="k"><span class="yr"><span class="pend">Año por confirmar</span></span><h4>Fundación</h4><p>Fundación del despacho por el Lic. Sergio Beristain Souza.</p></div>
+      <div><span class="yr">—</span><h4>Litigio y arbitraje</h4><p>Consolidación de la práctica contenciosa nacional e internacional. <span class="pend">Fecha</span></p></div>
+      <div><span class="yr">—</span><h4>Regulatorio y energía</h4><p>Asesoría a proyectos de energía e infraestructura de gran escala. <span class="pend">Fecha</span></p></div>
+      <div><span class="yr">—</span><h4>Ocho áreas</h4><p>Integración de las ocho áreas de práctica actuales. <span class="pend">Fecha</span></p></div>
+      <div class="k"><span class="yr">Hoy</span><h4>48+ años</h4><p>De ejercicio profesional en litigio, regulatorio y corporativo.</p></div>
+    </div></div>
+  </div></section>
 
-  <section class="block bg-tinta">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><div class="eyebrow light"><span class="rule"></span>Cómo trabajamos</div><h2 class="h2">Así se atiende cada asunto.</h2></div>
-        <p class="lead" style="color:rgba(255,255,255,.7)">Metodología propia, seguimiento puntual y confidencialidad bajo la política de blindaje legal del despacho.</p>
-      </div>
-      <div class="exp-cats">
-        <div class="exp-cat"><span class="k">01</span><h3>Revisión y plazos</h3><p>Se revisa el asunto, se identifican términos y plazos y se define la prioridad.</p></div>
-        <div class="exp-cat"><span class="k">02</span><h3>Estrategia 360</h3><p>Se mapean escenarios desde varios ángulos y se presentan opciones de solución.</p></div>
-        <div class="exp-cat"><span class="k">03</span><h3>Ejecución y seguimiento</h3><p>Expedientes administrados de forma integral e informes con transparencia.</p></div>
-      </div>
+  <section class="block bg-tinta colonnade"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker light"><span class="sect">IV</span>Diferenciadores</div><h2 class="h2">Lo que distingue <em>a la firma.</em></h2></div><p class="lead" style="color:rgba(255,255,255,.7)">Planteamientos tomados del sitio actual del despacho, organizados para lectura ejecutiva.</p></div>
+    <div class="diffs rv">
+      <div><span class="n">I</span><h4>Criterio de litigante y visión corporativa</h4><p>Un mismo equipo entiende el litigio, la mediación y la operación del negocio.</p></div>
+      <div><span class="n">II</span><h4>Planes maestros con visión 360</h4><p>Estrategias que mapean escenarios desde varios ángulos y se ajustan a la evolución del asunto.</p></div>
+      <div><span class="n">III</span><h4>Coordinación con su empresa</h4><p>Trabajo alineado a las políticas, principios y objetivos de cada cliente.</p></div>
+      <div><span class="n">IV</span><h4>Aliado local para extranjeros</h4><p>Apertura y operación guiada en el mercado mexicano, con transición controlada.</p></div>
     </div>
-  </section>
+  </div></section>
+
+  <section class="block tight"><div class="wrap">
+    <div class="kicker rv"><span class="sect">V</span>Experiencia institucional</div>
+    <div class="inst-exp rv" style="margin-top:34px">
+      <div><b>Sectores estratégicos</b><p>Energía, infraestructura, manufactura, tecnología, alimentos, farmacéutico e industria editorial.</p></div>
+      <div><b>Clientes nacionales y extranjeros</b><p>Empresas, grupos corporativos e inversionistas que requieren atención en español e inglés.</p></div>
+      <div><b>Atención multidisciplinaria</b><p>Especialistas jurídicos y consultores de otras disciplinas en un mismo equipo.</p></div>
+    </div>
+  </div></section>
+
+  <section class="block bg-marfil"><div class="wrap msg-sd rv">
+    <div class="portrait" data-cap="Fotografía pendiente"></div>
+    <div>
+      <div class="kicker"><span class="sect">VI</span>Mensaje del socio director</div>
+      <p class="letter" style="margin-top:26px">«Donde otros ven dificultades, B+A hace de las oportunidades una realidad.»</p>
+      <p class="lead" style="margin-top:22px">Espacio para un mensaje breve del Lic. Sergio Beristain Souza sobre la visión de la firma. <span class="pend">Texto por redactar y aprobar con el socio director</span></p>
+      <div class="sig"><div><b>Sergio Beristain Souza</b><span class="small muted">Socio fundador y Director General</span></div><a class="link-arrow" href="#socio" style="margin-left:auto">Semblanza completa</a></div>
+    </div>
+  </div></section>
 </section>
 
-<!-- =============================== VISTA 3 · DIRECTORIO =============================== -->
-<section class="view" id="v-equipo">
-  <div class="page-head">
-    <div class="bg" style="background-image:url(assets/img/baa-hero-home.webp)"></div><div class="shade"></div>
-    <div class="wrap">
-      <div class="crumbs">Inicio / <b>Nuestro equipo</b></div>
-      <h1>Nuestro equipo</h1>
-      <p>Especialistas por materia y por sector. Filtre por área de práctica o busque por nombre.</p>
-    </div>
-  </div>
-  <section class="block tight">
-    <div class="wrap">
-      <div class="filters">
-        <div class="field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#56514C" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar por nombre</div>
-        <div class="field">Cargo: Todos<span class="caret"></span></div>
-        <div class="field">Idioma: Todos<span class="caret"></span></div>
-      </div>
-      <div class="chips" id="dir-chips"></div>
-      <div class="alpha"><span class="on">Todos</span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><span>T</span><span>U</span><span>V</span><span>W</span><span>X</span><span>Y</span><span>Z</span></div>
-      <div class="results-bar"><span id="dir-count">8 perfiles</span><span class="rb-pend"><span class="pend">Nombres y fotografías del equipo pendientes de entrega</span></span></div>
-      <div class="lawyers" id="dir-grid"></div>
-    </div>
-  </section>
-</section>
-
-<!-- =============================== VISTA 4 · PERFIL =============================== -->
-<section class="view" id="v-perfil">
-  <div class="profile-hero"><div class="wrap">
+<!-- =============================== VISTA 3 · SOCIO DIRECTOR =============================== -->
+<section class="view" id="v-socio">
+  <section class="sd-hero colonnade-d"><div class="wrap">
+    <div class="portrait" data-cap="Fotografía profesional pendiente de sesión"></div>
     <div class="txt">
-      <div class="crumbs" style="color:var(--gris)">Equipo / <b style="color:var(--tinta)">Sergio Beristain Souza</b></div>
+      <div class="crumbs" style="color:var(--gris)">El despacho / <b style="color:var(--tinta)">Socio director</b></div>
+      <h1>Sergio <span>Beristain Souza</span></h1>
+      <div class="role">Socio fundador y Director General</div>
+      <p class="lead" style="margin-top:22px;max-width:560px">Más de 48 años de ejercicio profesional en litigio, arbitraje y blindaje legal de empresas y proyectos de gran escala.</p>
+      <div class="quick"><a class="btn btn-vino" href="#perfil"><svg class="ico"><use href="#i-down"/></svg>CV en PDF</a><a class="btn btn-ghost" href="#perfil"><svg class="ico"><use href="#i-mail"/></svg>Correo</a><a class="btn btn-ghost" href="#perfil"><svg class="ico"><use href="#i-card"/></svg>vCard</a><button class="btn btn-ghost" data-ask="¿Cuál es la formación del socio director?"><svg class="ico"><use href="#i-atrio"/></svg>Preguntar a Atrio</button></div>
+    </div>
+  </div></section>
+  <section class="block"><div class="wrap sd-cols">
+    <aside class="side"><a class="on" href="#socio">Semblanza</a><a href="#socio">Formación</a><a href="#socio">Experiencia</a><a href="#socio">Especialidades</a><a href="#socio">Reconocimientos</a><a href="#socio">Publicaciones</a><a href="#socio">Contacto</a></aside>
+    <div class="body">
+      <section><h2><span class="sect">I</span>Semblanza</h2>
+        <p class="lede">Licenciado y Maestro en Derecho, encabeza la práctica de litigio y arbitraje, nacional e internacional, y la asesoría de blindaje legal a empresas y a proyectos de energía e infraestructura de gran escala.</p>
+        <p>Cuenta con amplio conocimiento en Derechos Humanos y su progresividad. Su liderazgo ha permitido formar y orientar al equipo de Beristain + Asociados en múltiples áreas de práctica: litigio civil y mercantil, administrativo, constitucional, amparo, penal, corporativo, propiedad intelectual, peritajes y negocios.</p>
+      </section>
+      <section><h2><span class="sect">II</span>Formación</h2>
+        <ul class="ledger">
+          <li><span class="y">Licenciatura</span><div><b>Licenciado en Derecho</b><span>Universidad Nacional Autónoma de México · doble mención honorífica</span></div></li>
+          <li><span class="y">Maestría</span><div><b>Maestría en Derecho Corporativo</b><span>Universidad Panamericana–IPADE</span></div></li>
+          <li><span class="y">Maestría</span><div><b>Maestría en Derechos Humanos</b><span>Universidad Carlos III de Madrid</span></div></li>
+          <li><span class="y">Especialización</span><div><b>Amparo; arbitraje y contratación internacional</b><span>Amparo ante la SCJN · contratación internacional, arbitraje comercial y contratos de gas natural y GNL ante la Cámara de Comercio Internacional (México y París)</span></div></li>
+        </ul>
+      </section>
+      <div class="pullq">Litigio en materia civil, mercantil, penal, amparo y arbitraje para compañías que invierten en energía, infraestructura, manufactura, tecnología e industria editorial.</div>
+      <section><h2><span class="sect">III</span>Experiencia</h2>
+        <ul class="bul"><li>Asesoría de blindaje legal a proyectos de energía e infraestructura de gran escala.</li><li>Asesoría en la implementación y certificación del Sistema Nacional Anticorrupción.</li><li>Profesor de posgrado en la Maestría en Derecho Corporativo de la Universidad Panamericana–IPADE; cursos y conferencias sobre el sector energético.</li></ul>
+        <p class="small muted" style="margin-top:14px"><span class="pend">Asuntos representativos: por definir y publicar solo con autorización</span></p>
+      </section>
+      <section><h2><span class="sect">IV</span>Especialidades</h2>
+        <div class="specs"><div><b>Litigio civil y mercantil</b><span>Litigio Especializado Integral</span></div><div><b>Amparo</b><span>Incluido amparo ante la SCJN</span></div><div><b>Arbitraje</b><span>Nacional e internacional</span></div><div><b>Derechos Humanos</b><span>Y su progresividad</span></div><div><b>Energía e infraestructura</b><span>Blindaje legal de proyectos</span></div><div><b>Penal</b><span>Litigio Especializado Integral</span></div></div>
+      </section>
+      <section><h2><span class="sect">V</span>Reconocimientos</h2>
+        <div class="empty-slot">Se publicarán únicamente reconocimientos con soporte documental (directorios legales, distinciones, membresías). <a class="link-arrow" href="#reconocimientos" style="margin-left:10px">Criterio de publicación</a></div>
+      </section>
+      <section><h2><span class="sect">VI</span>Publicaciones</h2>
+        <div class="empty-slot">Los textos firmados por el socio director se vinculan automáticamente desde “Publicaciones”. <span class="pend">Pendiente</span></div>
+      </section>
+    </div>
+    <aside class="rail">
+      <div class="card"><h5>Contacto directo</h5><ul><li>(55) 5202-8384</li><li>Correo <span class="pend">Por confirmar</span></li><li>Av. Tecamachalco 35, CDMX</li></ul></div>
+      <div class="card"><h5>Áreas</h5><ul><li>Litigio Especializado Integral</li><li>Energía y Minería</li><li>Emprendimiento, Negocios e Inversión</li></ul></div>
+      <div class="card"><h5>Idiomas</h5><ul><li>Español (nativo)</li><li>Inglés (fluido)</li><li>Francés (básico)</li></ul></div>
+      <div class="card" style="background:var(--tinta);color:#fff;border-color:var(--tinta)"><h5 style="color:var(--laton-claro)">Atrio</h5><p style="color:rgba(255,255,255,.72)">Pregunte por la trayectoria o la forma de contactar al socio director.</p><button class="btn btn-line" style="margin-top:14px;width:100%;justify-content:center" data-ask="¿En qué sectores tiene experiencia el socio director?">Preguntar</button></div>
+    </aside>
+  </div></section>
+</section>
+
+<!-- =============================== VISTA 4 · DIRECTORIO =============================== -->
+<section class="view" id="v-equipo">
+  <div class="ph2"><div class="wrap">
+    <div class="txt" style="padding-bottom:110px"><div class="crumbs">Inicio / <b>Nuestro equipo</b></div><div class="kicker light"><span class="sect">§ 02</span>Directorio de abogados</div><h1>Personas <em>con criterio.</em></h1><p>Especialistas por materia y por sector. Busque por nombre, área de práctica, cargo o idioma.</p></div>
+    <div class="arch-img" style="background-image:url(assets/img/baa-hero-home.webp);height:360px"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="dir-top">
+      <div class="dir-search">
+        <div class="row1"><input id="dir-q" placeholder="Buscar por nombre o especialidad"><div class="sel">Cargo: todos</div><div class="sel">Idioma: todos</div></div>
+        <div class="chips" id="dir-chips"></div>
+      </div>
+      <div class="dir-ai"><div><span class="kicker light"><svg class="ico"><use href="#i-atrio"/></svg>Atrio</span><p>¿No sabe a quién buscar? Describa el tema y Atrio le indica el área y su equipo.</p><b>«Recibimos una visita de verificación sanitaria.»</b></div><button class="btn btn-line" style="justify-content:center;margin-top:18px" data-ask="Recibimos una visita de verificación sanitaria, ¿qué área la atiende?">Probar con este ejemplo</button></div>
+    </div>
+    <div class="results-bar" style="margin-top:48px"><span id="dir-count">8 perfiles</span><div style="display:flex;gap:18px;align-items:center"><span class="rb-pend"><span class="pend">Nombres y fotografías pendientes de entrega</span></span><div class="view-toggle"><span class="on" data-vt="grid">Cuadrícula</span><span data-vt="list">Lista</span></div></div></div>
+    <div class="lawyers2" id="dir-grid"></div>
+    <div class="noresult" id="dir-none">Sin coincidencias. <button class="link-arrow" style="background:none;border:none;cursor:pointer" data-atrio>Preguntar a Atrio</button></div>
+    <div style="height:110px"></div>
+  </div>
+</section>
+
+<!-- =============================== VISTA 5 · PERFIL INDIVIDUAL =============================== -->
+<section class="view" id="v-perfil">
+  <div class="pf-head">
+    <div class="portrait dark" data-cap="Fotografía profesional pendiente"></div>
+    <div class="info">
+      <div class="crumbs" style="color:var(--gris)">Equipo / <b style="color:var(--tinta)">Sergio Beristain Souza</b> <span class="demo" style="margin-left:10px">Plantilla aplicada a cada integrante</span></div>
       <h1>Sergio Beristain Souza</h1>
       <div class="role">Socio fundador y Director General</div>
-      <p class="lead" style="margin-top:20px;max-width:600px">Litigio y arbitraje, nacional e internacional. Blindaje legal a empresas y a proyectos de energía e infraestructura de gran escala.</p>
-      <div class="contact-row">
-        <a class="btn btn-vino" href="#"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>Descargar CV (PDF)</a>
-        <a class="btn btn-line-dark" href="#"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>Correo</a>
-        <a class="btn btn-line-dark" href="#"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg>(55) 5202-8384</a>
-        <a class="btn btn-line-dark" href="#"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.8-2 2-3 3.5-3s2.7 1 3.5 3M14 9h5M14 13h4"/></svg>vCard</a>
+      <div class="facts">
+        <div><b>Áreas</b><span>Litigio · Energía y Minería · Negocios e Inversión</span></div>
+        <div><b>Idiomas</b><span>Español · Inglés · Francés básico</span></div>
+        <div><b>Sede</b><span>Ciudad de México</span></div>
       </div>
-      <p class="small muted" style="margin-top:16px"><span class="pend">Correo individual y CV en PDF pendientes de entrega</span></p>
+      <div class="pf-tabs" id="pf-tabs"><button class="on" data-p="tray">Trayectoria</button><button data-p="form">Formación</button><button data-p="esp">Especialidades</button><button data-p="pub">Publicaciones</button><button data-p="con">Contacto</button></div>
     </div>
-    <div class="portrait" data-cap="Fotografía profesional pendiente de sesión"></div>
-  </div></div>
-
-  <div class="wrap profile-body">
-    <aside>
-      <div class="aside-box"><h5>Áreas de práctica</h5><ul><li>Litigio Especializado Integral</li><li>Energía y Minería</li><li>Emprendimiento, Negocios e Inversión</li></ul></div>
-      <div class="aside-box"><h5>Especialidades</h5><ul><li>Litigio civil y mercantil</li><li>Amparo</li><li>Penal</li><li>Arbitraje nacional e internacional</li><li>Derechos Humanos</li></ul></div>
-      <div class="aside-box"><h5>Idiomas</h5><ul><li>Español (nativo)</li><li>Inglés (fluido)</li><li>Francés (básico)</li></ul></div>
-      <div class="aside-box"><h5>Contacto</h5><p>Av. Tecamachalco 35, Lomas de Chapultepec, Ciudad de México, 11000<br>(55) 5202-8384</p></div>
-    </aside>
+  </div>
+  <div class="wrap pf-body">
     <div>
-      <div class="prof-sec"><h2>Semblanza</h2>
-        <p>Licenciado y Maestro en Derecho con más de 48 años de ejercicio profesional. Encabeza la práctica de litigio y arbitraje, nacional e internacional, y la asesoría de blindaje legal a empresas y a proyectos de energía e infraestructura de gran escala, con amplio conocimiento en Derechos Humanos y su progresividad.</p>
-        <p>Su liderazgo ha permitido formar y orientar al equipo de Beristain + Asociados en múltiples áreas de práctica: litigio civil y mercantil, administrativo, constitucional, amparo, penal, corporativo, propiedad intelectual, peritajes y negocios.</p>
-      </div>
-      <div class="prof-sec"><h2>Experiencia relevante</h2>
-        <ul class="bul">
-          <li>Litigio en materia civil, mercantil, penal, amparo y arbitraje para compañías que invierten en energía, infraestructura, manufactura, tecnología e industria editorial.</li>
-          <li>Asesoría de blindaje legal a proyectos de energía e infraestructura de gran escala.</li>
-          <li>Asesoría en la implementación y certificación del Sistema Nacional Anticorrupción.</li>
-          <li>Certificación en protección de datos personales.</li>
-        </ul>
-        <p class="small muted" style="margin-top:14px"><span class="pend">Asuntos representativos: por definir con el despacho y publicar solo con autorización</span></p>
-      </div>
-      <div class="prof-sec"><h2>Sectores atendidos</h2>
-        <div class="tags"><span class="tag">Energía</span><span class="tag">Infraestructura</span><span class="tag">Manufactura</span><span class="tag">Tecnología</span><span class="tag">Industria editorial</span></div>
-      </div>
-      <div class="prof-sec"><h2>Formación académica</h2>
-        <div class="edu">
-          <div><b>Licenciatura en Derecho</b><span>Universidad Nacional Autónoma de México · Doble mención honorífica</span></div>
-          <div><b>Maestría en Derecho Corporativo</b><span>Universidad Panamericana–IPADE</span></div>
-          <div><b>Maestría en Derechos Humanos</b><span>Universidad Carlos III de Madrid</span></div>
-          <div><b>Especializaciones</b><span>Amparo ante la SCJN · Contratación internacional, arbitraje comercial y contratos de gas natural y GNL ante la Cámara de Comercio Internacional (México y París)</span></div>
+      <div class="pf-pane on" id="pp-tray"><h2>Biografía y trayectoria</h2>
+        <p>Licenciado y Maestro en Derecho con más de 48 años de ejercicio profesional. Encabeza la práctica de litigio y arbitraje, nacional e internacional, y la asesoría de blindaje legal a empresas y a proyectos de energía e infraestructura de gran escala.</p>
+        <div class="track">
+          <div><span class="w">Práctica</span><b>Litigio y arbitraje</b><span>Civil, mercantil, penal, amparo y arbitraje para compañías que invierten en energía, infraestructura, manufactura, tecnología e industria editorial.</span></div>
+          <div><span class="w">Asesoría</span><b>Blindaje legal de proyectos</b><span>Proyectos de energía e infraestructura de gran escala.</span></div>
+          <div><span class="w">Cumplimiento</span><b>Sistema Nacional Anticorrupción</b><span>Asesoría en su implementación y certificación.</span></div>
+          <div><span class="w">Docencia</span><b>Universidad Panamericana–IPADE</b><span>Profesor de posgrado en la Maestría en Derecho Corporativo.</span></div>
         </div>
+        <h2 style="margin-top:20px">Asuntos relevantes autorizados</h2><div class="empty-slot">Solo asuntos con autorización escrita del cliente o en versión anonimizada. <span class="pend">Por definir</span></div>
       </div>
-      <div class="prof-sec"><h2>Docencia</h2>
-        <p>Profesor de posgrado en la Maestría en Derecho Corporativo de la Universidad Panamericana–IPADE, donde además asesora en materia de energía e imparte cursos y conferencias sobre el sector energético y sus reformas.</p>
-      </div>
-      <div class="prof-sec"><h2>Reconocimientos <small>Pendiente</small></h2>
-        <div class="empty-slot">Espacio para reconocimientos verificables (directorios legales, membresías, distinciones académicas). Se publicarán únicamente con soporte documental proporcionado por el despacho.</div>
-      </div>
-      <div class="prof-sec"><h2>Publicaciones <small>Pendiente</small></h2>
-        <div class="empty-slot">Las publicaciones firmadas por el abogado aparecerán aquí automáticamente al vincularlas desde la sección “Publicaciones y actualidad jurídica”.</div>
-      </div>
+      <div class="pf-pane" id="pp-form"><h2>Formación académica</h2><div class="edu"><div><b>Licenciatura en Derecho</b><span>UNAM · doble mención honorífica</span></div><div><b>Maestría en Derecho Corporativo</b><span>Universidad Panamericana–IPADE</span></div><div><b>Maestría en Derechos Humanos</b><span>Universidad Carlos III de Madrid</span></div><div><b>Especializaciones</b><span>Amparo ante la SCJN · arbitraje comercial y contratos de gas natural y GNL ante la CCI (México y París)</span></div></div></div>
+      <div class="pf-pane" id="pp-esp"><h2>Especialidades</h2><p>Distribución ilustrativa por áreas en las que participa; la ponderación se define con cada abogado.</p><div class="bars"><div>Litigio y arbitraje<i style="--w:92%"></i></div><div>Energía e infraestructura<i style="--w:78%"></i></div><div>Amparo y constitucional<i style="--w:74%"></i></div><div>Derechos Humanos<i style="--w:58%"></i></div><div>Corporativo e inversión<i style="--w:52%"></i></div></div><p class="small muted" style="margin-top:18px"><span class="pend">Ponderación ilustrativa · por validar</span></p></div>
+      <div class="pf-pane" id="pp-pub"><h2>Publicaciones</h2><div class="empty-slot">Los artículos firmados aparecen aquí al vincularse desde Publicaciones. <span class="pend">Pendiente</span></div></div>
+      <div class="pf-pane" id="pp-con"><h2>Contacto</h2><p>Escriba directamente o solicite una reunión; la solicitud llega al abogado y a coordinación.</p><a class="btn btn-vino" href="#contacto">Solicitar reunión</a></div>
     </div>
+    <aside class="pf-side">
+      <div class="box"><h5>Acciones directas</h5>
+        <div class="act"><svg class="ico"><use href="#i-mail"/></svg>Correo <span class="pend" style="margin-left:auto">Por confirmar</span></div>
+        <div class="act"><svg class="ico"><use href="#i-phone"/></svg>(55) 5202-8384</div>
+        <div class="act"><svg class="ico"><use href="#i-down"/></svg>Currículum en PDF <span class="pend" style="margin-left:auto">Pendiente</span></div>
+        <div class="act"><svg class="ico"><use href="#i-card"/></svg>Guardar contacto (vCard)</div>
+        <div class="act"><svg class="ico"><use href="#i-globe"/></svg>English profile</div>
+      </div>
+      <div class="box"><h5>Sectores</h5><div class="tags"><span class="tag">Energía</span><span class="tag">Infraestructura</span><span class="tag">Manufactura</span><span class="tag">Tecnología</span><span class="tag">Industria editorial</span></div></div>
+      <div class="box" style="background:var(--marfil)"><h5>Tarjeta con QR</h5><div style="display:flex;gap:16px;align-items:center"><img src="assets/img/qr-perfil-sbs.svg" alt="QR" style="width:84px;background:#fff;padding:6px"><p class="small muted">El código de la tarjeta impresa abre este perfil.</p></div></div>
+      <div class="box" style="background:var(--tinta);color:#fff;border-color:var(--tinta)"><h5 style="color:var(--laton-claro)">Atrio</h5><p class="small" style="color:rgba(255,255,255,.7)">Consulte la trayectoria pública de este perfil o pida que le contacte.</p><button class="btn btn-line" style="margin-top:14px;width:100%;justify-content:center" data-ask="Quiero que el socio director me contacte">Solicitar contacto</button></div>
+    </aside>
   </div>
 </section>
 
-<!-- =============================== VISTA 5 · ÁREAS =============================== -->
+<!-- =============================== VISTA 6 · ORGANIGRAMA =============================== -->
+<section class="view" id="v-organigrama">
+  <div class="ph2 light slim"><div class="wrap"><div class="txt"><div class="crumbs">El despacho / <b>Organigrama</b></div><div class="kicker"><span class="sect">§ 01.3</span>Estructura institucional</div><h1>Una estructura <em>clara y jerárquica.</em></h1><p>Representación de la organización del despacho. Nombres y cargos se publican al confirmarse; los niveles muestran la estructura propuesta.</p></div></div></div>
+  <section class="block"><div class="wrap">
+    <div class="org rv">
+      <div class="lvl"><div class="nd top"><span>Dirección General</span><b>Sergio Beristain Souza</b><span style="color:rgba(255,255,255,.55);letter-spacing:.1em">Socio fundador</span></div></div>
+      <div class="lvl" style="--l:30%;--r:30%"><div class="nd sup"><span class="r">Socios</span><b>Socios del despacho</b><small><span class="pend">Nombres por confirmar</span></small></div><div class="nd sup"><span class="r">Consejo técnico</span><b>Consultores de otras disciplinas</b><small>Peritos y especialistas no jurídicos</small></div></div>
+      <div class="lvl" style="--l:6%;--r:6%">
+        <div class="nd area"><span class="r">01</span><b>Litigio Especializado Integral</b><small>Coordinación por confirmar</small></div>
+        <div class="nd area"><span class="r">02</span><b>Negocios e Inversión</b><small>Coordinación por confirmar</small></div>
+        <div class="nd area"><span class="r">03</span><b>Energía y Minería</b><small>Coordinación por confirmar</small></div>
+        <div class="nd area"><span class="r">04</span><b>Propiedad Intelectual</b><small>Coordinación por confirmar</small></div>
+        <div class="nd area"><span class="r">05</span><b>Industria Alimenticia</b><small>Coordinación por confirmar</small></div>
+        <div class="nd area"><span class="r">06</span><b>Regulación Sanitaria</b><small>Coordinación por confirmar</small></div>
+        <div class="nd area"><span class="r">07</span><b>Fiscal y Comercio Exterior</b><small>Coordinación por confirmar</small></div>
+        <div class="nd area"><span class="r">08</span><b>Farmacéutica y Ciencias de la Vida</b><small>Coordinación por confirmar</small></div>
+      </div>
+      <div class="lvl" style="--l:24%;--r:24%"><div class="nd"><span class="r">Equipo jurídico</span><b>Abogados asociados</b><small>Por área de práctica</small></div><div class="nd"><span class="r">Soporte</span><b>Pasantes y paralegales</b><small><span class="pend">Por confirmar</span></small></div><div class="nd"><span class="r">Operación</span><b>Administración y atención a clientes</b><small><span class="pend">Por confirmar</span></small></div></div>
+      <div class="org-legend"><span><i style="background:var(--tinta)"></i>Dirección</span><span><i style="background:#fff;border:1px solid var(--piedra);border-top:2px solid var(--laton)"></i>Socios y consejo</span><span><i style="background:var(--marfil);border:1px solid var(--piedra)"></i>Coordinaciones de área</span><span><i style="background:#fff;border:1px solid var(--piedra)"></i>Equipos de apoyo</span></div>
+    </div>
+  </div></section>
+  <section class="block tight bg-marfil"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><span class="sect">II</span>Matriz de participación</div><h2 class="h2">Quién participa <em>en cada área.</em></h2></div><p class="lead">Vista complementaria que cruza integrantes y áreas. Se llena con la asignación real del despacho.</p></div>
+    <div class="mx-scroll"><table class="org-matrix rv"><thead><tr><th>Integrante</th><th>Litigio</th><th>Negocios</th><th>Energía</th><th>P. Intelectual</th><th>Alimenticia</th><th>Sanitaria</th><th>Fiscal</th><th>Farmacéutica</th></tr></thead>
+    <tbody><tr><td>Sergio Beristain Souza</td><td><span class="dot"></span></td><td><span class="dot o"></span></td><td><span class="dot"></span></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td style="color:var(--gris)">Integrante por confirmar</td><td colspan="8" style="color:var(--gris);font-size:12.5px">Asignación pendiente de información del despacho</td></tr>
+    <tr><td style="color:var(--gris)">Integrante por confirmar</td><td colspan="8" style="color:var(--gris);font-size:12.5px">Asignación pendiente de información del despacho</td></tr></tbody></table></div>
+    <p class="small muted" style="margin-top:14px">● Responsable · ○ Participa. Asignaciones del socio director tomadas de su semblanza pública.</p>
+  </div></section>
+</section>
+
+<!-- =============================== VISTA 7 · ÁREAS DE PRÁCTICA =============================== -->
 <section class="view" id="v-areas">
-  <div class="page-head">
-    <div class="bg" style="background-image:url(assets/img/baa-area-litigio.webp)"></div><div class="shade"></div>
-    <div class="wrap" style="padding-bottom:120px">
-      <div class="crumbs">Inicio / <b>Áreas de práctica</b></div>
-      <h1>Áreas de práctica</h1>
-      <p>Ocho materias atendidas de forma multidisciplinaria. Cada área muestra su alcance y los abogados que la integran.</p>
-    </div>
+  <div class="ph2 slim colonnade"><div class="wrap">
+    <div class="txt"><div class="crumbs">Inicio / <b>Áreas de práctica</b></div><div class="kicker light"><span class="sect">§ 03</span>Ocho especialidades</div><h1>Áreas <em>de práctica.</em></h1><p>Cada especialidad con su alcance, servicios, experiencia y los abogados que la integran. Seleccione un área.</p></div>
+  </div></div>
+  <div class="wrap ar-wrap">
+    <div class="ar-menu" id="ar-menu"></div>
+    <div class="ar-detail" id="ar-detail"></div>
   </div>
-  <div class="wrap"><div class="area-nav" id="area-nav"></div></div>
-  <section class="block tight"><div class="wrap" id="area-rows"></div></section>
 </section>
 
-<!-- =============================== VISTA 6 · EXPERIENCIA =============================== -->
+<!-- =============================== VISTA 8 · EXPERIENCIA =============================== -->
 <section class="view" id="v-experiencia">
-  <div class="page-head">
-    <div class="bg" style="background-image:url(assets/img/baa-area-negocios.webp)"></div><div class="shade"></div>
-    <div class="wrap">
-      <div class="crumbs">Inicio / <b>Experiencia y asuntos relevantes</b></div>
-      <h1>Experiencia y asuntos relevantes</h1>
-      <p>Una muestra estructurada de la experiencia del despacho, presentada con la confidencialidad que exige cada cliente.</p>
-    </div>
+  <div class="ph2"><div class="wrap">
+    <div class="txt" style="padding-bottom:100px"><div class="crumbs">Inicio / <b>Experiencia y asuntos relevantes</b></div><div class="kicker light"><span class="sect">§ 04</span>Experiencia</div><h1>Asuntos que <em>definen una trayectoria.</em></h1><p>Una muestra estructurada de la experiencia del despacho, con la confidencialidad que exige cada cliente.</p></div>
+    <div class="arch-img" style="background-image:url(assets/img/baa-area-negocios.webp);height:360px"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="xp-filter" id="xp-filter"><button class="on" data-t="all">Todos</button><button data-t="corporativo">Corporativo</button><button data-t="economico">Económico</button><button data-t="fiscal">Fiscal</button><button data-t="legal">Legal</button><button data-t="social">Social</button><button data-t="politico">Político</button></div>
+    <p class="small muted" style="margin:26px 0 30px">Las fichas muestran la <b>estructura</b> propuesta. Su contenido lo redacta y valida el despacho; ningún cliente se nombra sin autorización por escrito. <span class="pend">Contenido por validar</span></p>
+    <div class="xp-grid" id="xp-grid"></div>
   </div>
-  <section class="block tight">
-    <div class="wrap">
-      <div class="tabs"><span class="on">Todos</span><span>Corporativo y empresarial</span><span>Económico</span><span>Fiscal</span><span>Social</span><span>Público y político</span><span>Jurídico relevante</span></div>
-      <div class="cases" id="cases"></div>
-      <p class="small muted" style="margin-top:28px">Las fichas muestran la <b>estructura</b> propuesta. Su contenido será redactado y validado por el despacho; ningún nombre de cliente se publicará sin autorización por escrito.</p>
+  <section class="block"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><span class="sect">II</span>Sectores económicos</div><h2 class="h2">Experiencia <em>por sector.</em></h2></div><p class="lead">Sectores en los que el despacho declara experiencia en su sitio actual.</p></div>
+    <div class="sector-list rv">
+      <div><i>01</i><div><b>Energía y minería</b><span>Gas natural, electricidad, hidrocarburos, minería</span></div></div>
+      <div><i>02</i><div><b>Infraestructura</b><span>Proyectos de gran escala, asociaciones público-privadas</span></div></div>
+      <div><i>03</i><div><b>Alimentos</b><span>Regulación, normas técnicas, comercio exterior</span></div></div>
+      <div><i>04</i><div><b>Farmacéutico y ciencias de la vida</b><span>Registros, cumplimiento, propiedad intelectual</span></div></div>
+      <div><i>05</i><div><b>Manufactura y tecnología</b><span>Contratos, propiedad industrial, inversión</span></div></div>
+      <div><i>06</i><div><b>Industria editorial</b><span>Derechos de autor y expresión de ideas</span></div></div>
     </div>
-  </section>
-  <section class="block tight bg-marfil">
-    <div class="wrap">
-      <div class="sec-head"><div><div class="eyebrow"><span class="rule"></span>Sectores económicos</div><h2 class="h2">Experiencia por sector.</h2></div><p class="lead">Sectores en los que el despacho declara experiencia en su sitio actual.</p></div>
-      <div class="sectors">
-        <div><b>Energía y minería</b><span>Gas natural, electricidad, hidrocarburos</span></div>
-        <div><b>Infraestructura</b><span>Proyectos de gran escala, APP</span></div>
-        <div><b>Alimentos</b><span>Regulación, etiquetado, comercio exterior</span></div>
-        <div><b>Farmacéutico y ciencias de la vida</b><span>COFEPRIS, registros, cumplimiento</span></div>
-        <div><b>Manufactura y tecnología</b><span>Contratos, propiedad industrial</span></div>
-        <div><b>Industria editorial</b><span>Derechos de autor, expresión de ideas</span></div>
-      </div>
-    </div>
-  </section>
-  <section class="block tight">
-    <div class="wrap">
-      <div class="sec-head"><div><div class="eyebrow"><span class="rule"></span>Empresas representadas</div><h2 class="h2">Clientes que autorizan su mención.</h2></div><p class="lead">Logotipos visibles solo con autorización expresa. Mientras tanto, la experiencia se comunica por sector y tipo de asunto.</p></div>
-      <div class="logos"><div>Logotipo autorizado</div><div>Logotipo autorizado</div><div>Logotipo autorizado</div><div>Logotipo autorizado</div><div>Logotipo autorizado</div><div>Logotipo autorizado</div></div>
-    </div>
-  </section>
+  </div></section>
+  <section class="block tight bg-marfil"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><span class="sect">III</span>Empresas representadas</div><h2 class="h2">Clientes que <em>autorizan su mención.</em></h2></div><p class="lead">Solo con autorización expresa. Mientras tanto, la experiencia se comunica por sector y tipo de asunto.</p></div>
+    <div class="logos"><div>Logotipo autorizado</div><div>Logotipo autorizado</div><div>Logotipo autorizado</div><div>Logotipo autorizado</div><div>Logotipo autorizado</div><div>Logotipo autorizado</div></div>
+  </div></section>
 </section>
 
-<!-- =============================== VISTA 7 · PUBLICACIONES =============================== -->
+<!-- =============================== VISTA 9 · PUBLICACIONES =============================== -->
 <section class="view" id="v-publicaciones">
-  <div class="page-head">
-    <div class="bg" style="background-image:url(assets/img/baa-plazos-sobre.webp)"></div><div class="shade"></div>
-    <div class="wrap">
-      <div class="crumbs">Inicio / <b>Publicaciones y actualidad jurídica</b></div>
-      <h1>Publicaciones y actualidad jurídica</h1>
-      <p>Análisis, actualizaciones legislativas y noticias del despacho, en español e inglés.</p>
-    </div>
-  </div>
-  <section class="block tight">
-    <div class="wrap">
-      <p style="margin-bottom:36px"><span class="pend">Títulos de ejemplo alineados a las áreas del despacho · contenido por redactar y aprobar</span></p>
-      <div class="pub-featured">
-        <div class="img" style="background-image:url(assets/img/baa-plazos-sobre.webp)"></div>
-        <div>
-          <div class="pub"><div class="meta"><span class="cat">Análisis</span><span>Litigio</span></div></div>
-          <h2>Requerimientos y notificaciones de autoridad: cómo responder sin perder plazos.</h2>
-          <p class="lead">Guía práctica para áreas jurídicas corporativas: términos, primeras acciones y riesgos habituales.</p>
-          <div class="small muted" style="margin-top:22px">Autor: <b style="color:var(--tinta)">por asignar</b> · Lectura de 6 min</div>
-        </div>
-      </div>
-      <div class="pub-layout">
-        <div class="pub-list" id="pub-list"></div>
-        <aside>
-          <div class="aside-box"><h5>Categorías</h5><ul class="side-cats"><li>Análisis <span>—</span></li><li>Actualización legislativa <span>—</span></li><li>Noticias del despacho <span>—</span></li><li>Opinión <span>—</span></li></ul></div>
-          <div class="aside-box"><h5>Por área de práctica</h5><div class="tags" style="margin-top:6px"><span class="tag">Litigio</span><span class="tag">Energía</span><span class="tag">Fiscal</span><span class="tag">Propiedad intelectual</span><span class="tag">Regulación sanitaria</span><span class="tag">Inversión</span></div></div>
-          <div class="newsletter"><span class="eyebrow light">Boletín</span><h4>Boletín jurídico</h4><p>Reciba análisis y actualizaciones legislativas por correo. Suscripción con doble confirmación.</p><div class="fake-input">Correo electrónico</div><div class="btn btn-vino" style="margin-top:12px;width:100%;justify-content:center">Suscribirme</div></div>
-        </aside>
-      </div>
-    </div>
-  </section>
+  <section class="block tight" style="padding-top:72px"><div class="wrap">
+    <div class="crumbs" style="color:var(--gris);margin-bottom:20px">Inicio / <b style="color:var(--tinta)">Publicaciones</b></div>
+    <div class="mast"><h2>Criterio<em>.</em></h2><div class="ed-meta">Publicaciones de Beristain + Asociados<br>Análisis · Noticias · Actualidad legislativa<br><span class="pend">Nombre editorial propuesto · por aprobar</span></div></div>
+    <div class="pubfilter" id="pubfilter"><button class="on" data-c="all">Todo</button><button data-c="Análisis">Análisis jurídicos</button><button data-c="Actualidad legislativa">Actualidad legislativa</button><button data-c="Noticias">Noticias</button><button data-c="Artículo">Artículos</button><span class="rt">Temas sugeridos · contenido por redactar y firmar</span></div>
+    <div class="mag" id="mag"></div>
+    <div class="nl2 rv" style="margin-top:80px"><div><div class="kicker light"><span class="sect">§</span>Boletín</div><h3 class="h3" style="margin:14px 0 8px">Reciba Criterio en su correo.</h3><p style="color:rgba(255,255,255,.65);font-size:14px">Análisis y actualizaciones legislativas. Suscripción con doble confirmación y aviso de privacidad.</p></div><div class="f"><div>Correo electrónico</div><span>Suscribirme</span></div></div>
+  </div></section>
 </section>
 
-<!-- =============================== VISTA 8 · CONTACTO =============================== -->
+<!-- Detalle de publicación (parte de la Vista 9) -->
+<section class="view" id="v-articulo">
+  <div class="wrap"><div class="art-head">
+    <div class="crumbs" style="color:var(--gris);margin-bottom:26px">Publicaciones / <b style="color:var(--tinta)">Análisis</b></div>
+    <div class="meta">Análisis · Litigio Especializado Integral</div>
+    <h1>Requerimientos y notificaciones de autoridad: cómo responder sin perder plazos.</h1>
+    <p class="dek">Guía práctica para áreas jurídicas corporativas: términos, primeras acciones y riesgos habituales.</p>
+    <div class="by"><span>Autor: <b>por asignar</b></span><span>Fecha: <b>por definir</b></span><span>Lectura de 6 min</span><span class="pend">Texto de muestra</span></div>
+  </div></div>
+  <div class="wrap"><div class="art-img" style="background-image:url(assets/img/baa-plazos-sobre.webp)"></div></div>
+  <div class="wrap art-body">
+    <aside class="toc"><b>En este texto</b><a class="on" href="#articulo">Contexto</a><a href="#articulo">Primeras acciones</a><a href="#articulo">Riesgos habituales</a><a href="#articulo">Cuándo llamar al despacho</a></aside>
+    <div class="txt">
+      <p class="first">Este bloque muestra la composición editorial de un análisis jurídico: entrada, subtítulos, recuadro de puntos clave y cierre con llamada a la acción. El contenido definitivo lo redacta, revisa y firma un abogado del despacho.</p>
+      <h2>Contexto</h2>
+      <p>Párrafo de desarrollo con la explicación del tema, referencias normativas precisas y fecha de vigencia. La autoría visible y la fecha refuerzan la confianza del lector y la lectura de buscadores y sistemas de respuesta con IA.</p>
+      <div class="keybox"><h5>Puntos clave</h5><ul><li>Resumen en tres o cuatro ideas citables.</li><li>Plazos y autoridades, cuando apliquen.</li><li>Recomendación general, nunca opinión sobre un caso concreto.</li></ul></div>
+      <h2>Primeras acciones</h2>
+      <p>Espacio para el desarrollo del análisis. Cada publicación se enlaza con el área de práctica y con el perfil de su autor.</p>
+      <h2>Cuándo llamar al despacho</h2>
+      <p>Cierre con orientación hacia el contacto: si hay un plazo corriendo, llamar al (55) 5202-8384 o escribir desde el formulario.</p>
+    </div>
+    <aside>
+      <div class="author"><div class="portrait" data-cap=""></div><div><b style="font-family:var(--serif);font-size:20px;font-weight:500">Autor por asignar</b><span class="small muted" style="display:block">Área de Litigio</span></div></div>
+      <div class="rail"><div class="card"><h5>Área relacionada</h5><p>Litigio Especializado Integral</p><a class="link-arrow" href="#areas" style="margin-top:12px">Ver área</a></div>
+      <div class="card" style="background:var(--tinta);color:#fff;border-color:var(--tinta)"><h5 style="color:var(--laton-claro)">Atrio</h5><p style="color:rgba(255,255,255,.72)">Pregunte qué área atiende este tema o cómo contactar al despacho.</p><button class="btn btn-line" style="margin-top:14px;width:100%;justify-content:center" data-ask="¿Qué área atiende requerimientos y notificaciones de autoridad?">Preguntar</button></div></div>
+    </aside>
+  </div>
+</section>
+
+<!-- =============================== VISTA 10 · RECONOCIMIENTOS =============================== -->
+<section class="view" id="v-reconocimientos">
+  <div class="ph2 slim colonnade"><div class="wrap"><div class="txt"><div class="crumbs">El despacho / <b>Reconocimientos</b></div><div class="kicker light"><span class="sect">§ 01.4</span>Reconocimientos y participaciones</div><h1>Distinciones <em>con respaldo.</em></h1><p>Premios, directorios legales, reconocimientos y participaciones profesionales. Solo se publica lo que cuenta con soporte documental.</p></div></div></div>
+  <section class="block tight"><div class="wrap">
+    <div class="rec-cats rv">
+      <div><b>I</b><h4>Premios</h4><p>Distinciones otorgadas al despacho o a sus integrantes.</p></div>
+      <div><b>II</b><h4>Directorios legales</h4><p>Menciones en directorios nacionales e internacionales.</p></div>
+      <div><b>III</b><h4>Reconocimientos</h4><p>Académicos, gremiales e institucionales.</p></div>
+      <div><b>IV</b><h4>Participaciones</h4><p>Docencia, conferencias y colaboraciones profesionales.</p></div>
+    </div>
+  </div></section>
+  <section class="block tight" style="padding-top:20px"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><span class="sect">I · II</span>Premios y directorios</div><h2 class="h2">Espacios listos <em>para lo verificable.</em></h2></div><p class="lead">No se identificaron premios ni menciones en directorios en el sitio actual. Estos marcos se llenan solo con documentos que el despacho proporcione.</p></div>
+    <div class="laurels rv"><div class="laurel"><div class="ring">I</div><b>Premio o distinción</b><span>Pendiente de soporte documental</span></div><div class="laurel"><div class="ring">II</div><b>Directorio legal</b><span>Pendiente de soporte documental</span></div><div class="laurel"><div class="ring">II</div><b>Directorio legal</b><span>Pendiente de soporte documental</span></div></div>
+  </div></section>
+  <section class="block tight"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><span class="sect">III · IV</span>Reconocimientos y participaciones</div><h2 class="h2">Información <em>ya pública.</em></h2></div><p class="lead">Elementos tomados de la semblanza pública del socio director.</p></div>
+    <div class="parts rv">
+      <div><span class="t">Reconocimiento académico</span><div><b>Doble mención honorífica</b><span>Licenciatura en Derecho · Universidad Nacional Autónoma de México</span></div><span class="src">Sergio Beristain Souza</span></div>
+      <div><span class="t">Docencia</span><div><b>Profesor de posgrado</b><span>Maestría en Derecho Corporativo · Universidad Panamericana–IPADE</span></div><span class="src">Sergio Beristain Souza</span></div>
+      <div><span class="t">Conferencias</span><div><b>Cursos y conferencias sobre el sector energético</b><span>Sector energético y sus reformas</span></div><span class="src">Sergio Beristain Souza</span></div>
+      <div><span class="t">Certificación</span><div><b>Certificación en protección de datos personales</b><span>Mencionada en la semblanza pública</span></div><span class="src">Sergio Beristain Souza · <span class="pend">Validar emisor</span></span></div>
+    </div>
+  </div></section>
+  <section class="block tight" style="padding-top:0"><div class="wrap"><div class="policy rv"><svg width="40" height="40" style="color:var(--laton-claro)"><use href="#i-shield"/></svg><div><h3 class="h3" style="margin-bottom:10px">Criterio de publicación</h3><p>Cada reconocimiento se publica con nombre del otorgante, año y documento de soporte en archivo del despacho. No se publican rankings, premios ni certificaciones sin evidencia.</p></div></div></div></section>
+</section>
+
+<!-- =============================== VISTA 11 · CONTACTO =============================== -->
 <section class="view" id="v-contacto">
-  <div class="page-head">
-    <div class="bg" style="background-image:url(assets/img/baa-hero-arcada-oscura.webp)"></div><div class="shade"></div>
-    <div class="wrap">
-      <div class="crumbs">Inicio / <b>Contacto y ubicación</b></div>
-      <h1>Contacto y ubicación</h1>
-      <p>Describa su asunto y lo dirigimos al área que corresponde. Si el plazo ya está corriendo, llame.</p>
+  <div class="ph2"><div class="wrap">
+    <div class="txt" style="padding-bottom:120px"><div class="crumbs">Inicio / <b>Contacto y ubicación</b></div><div class="kicker light"><span class="sect">§ 06</span>Contacto</div><h1>Hablemos <em>de su asunto.</em></h1><p>Describa su asunto y lo dirigimos al área que corresponde. Si el plazo ya está corriendo, llame.</p></div>
+    <div class="arch-img" style="background-image:url(assets/img/baa-hero-arcada-oscura.webp);height:380px"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="ct-wrap">
+      <div class="ct-info">
+        <div class="row"><b>Oficina</b><span>Av. Tecamachalco 35, Lomas de Chapultepec<br>Ciudad de México, 11000</span></div>
+        <div class="row"><b>Teléfonos</b><span class="big">(55) 5202-8384</span><br><span class="big">(55) 5202-8922</span></div>
+        <div class="row"><b>Correo institucional</b><span><span class="pend dark">Por confirmar</span></span></div>
+        <div class="row"><b>WhatsApp</b><span><span class="pend dark">Número por confirmar</span></span></div>
+        <div class="row"><b>Horario</b><span>Lunes a viernes · <span class="pend dark">Por confirmar</span></span></div>
+        <div class="row"><b>Idiomas</b><span>Español · English</span></div>
+      </div>
+      <div class="ct-form">
+        <div class="kicker"><span class="sect">§</span>Formulario</div>
+        <h2 class="h3" style="margin:10px 0 6px">Plantee su asunto</h2>
+        <label>¿Cómo llega usted?</label><div class="route-pick"><span class="on">Plazo corriendo</span><span>Prevención</span><span>Inversión en México</span><span>Otro</span></div>
+        <div class="two2"><div><label>Nombre</label><div class="inp">Nombre completo</div></div><div><label>Empresa</label><div class="inp">Opcional</div></div></div>
+        <div class="two2"><div><label>Correo</label><div class="inp">nombre@empresa.com</div></div><div><label>Teléfono</label><div class="inp">+52</div></div></div>
+        <label>Materia</label><div class="inp" style="justify-content:space-between">Seleccione el área de práctica<span class="sel" style="border:none;height:auto;padding:0"></span></div>
+        <label>Describa su asunto (sin datos confidenciales)</label><div class="inp area">Qué ocurrió, ante qué autoridad o contraparte y si hay un plazo corriendo.</div>
+        <div class="consent"><i></i><span>He leído el <a href="#privacidad"><u>Aviso de Privacidad</u></a> y autorizo el tratamiento de mis datos para atender esta solicitud.</span></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="btn btn-vino">Enviar al despacho</span><a class="btn btn-ghost" href="#contacto"><svg class="ico"><use href="#i-cal"/></svg>Solicitar cita</a></div>
+        <p class="small muted" style="margin-top:14px;display:flex;gap:8px;align-items:center"><svg class="ico"><use href="#i-shield"/></svg>Formulario protegido y conexión cifrada.</p>
+      </div>
+      <div class="ct-ai">
+        <div class="cs-h"><div class="m"><svg width="20" height="20"><use href="#i-atrio"/></svg></div><div><b>Atrio</b><span><i class="dot"></i>Asistente institucional</span></div></div>
+        <div class="cs-n">Respuestas informativas; no constituyen asesoría jurídica.</div>
+        <div class="cw-b" style="flex:1">
+          <div class="bm welcome"><b class="t">Bienvenido.</b>Puedo orientarle sobre ubicación, horarios, áreas y la forma de solicitar una cita.</div>
+          <div class="sgs"><span class="lbl">Preguntas sugeridas</span><button data-ask="¿Cómo llego a la oficina?">¿Cómo llego a la oficina?</button><button data-ask="¿Atienden por videollamada?">¿Atienden por videollamada?</button><button data-ask="Quiero solicitar una cita">Quiero solicitar una cita</button><button data-ask="¿Cuál es el horario de atención?">¿Cuál es el horario?</button></div>
+        </div>
+        <button class="btn btn-vino" style="justify-content:center" data-atrio>Abrir conversación</button>
+      </div>
     </div>
   </div>
-  <section class="block tight">
-    <div class="wrap contact-grid">
-      <div class="info-list">
-        <div><span class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Dirección</b><span>Av. Tecamachalco 35, Lomas de Chapultepec<br>Ciudad de México, 11000</span></div></div>
-        <div><span class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg></span><div><b>Teléfonos</b><span>(55) 5202-8384<br>(55) 5202-8922</span></div></div>
-        <div><span class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg></span><div><b>Correo institucional</b><span><span class="pend">Por confirmar</span></span></div></div>
-        <div><span class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1z"/></svg></span><div><b>WhatsApp</b><span><span class="pend">Número por confirmar</span></span></div></div>
-        <div><span class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><div><b>Horario de atención</b><span>Lunes a viernes · <span class="pend">Horario por confirmar</span></span></div></div>
-      </div>
-      <div class="form">
-        <div class="eyebrow"><span class="rule"></span>Plantee su asunto</div>
-        <h2 class="h3" style="margin:14px 0 28px">Formulario de contacto</h2>
-        <div class="row"><div><label>Nombre y apellido</label><div class="inp">Nombre completo</div></div><div><label>Empresa</label><div class="inp">Razón social (opcional)</div></div></div>
-        <div class="row"><div><label>Correo electrónico</label><div class="inp">nombre@empresa.com</div></div><div><label>Teléfono</label><div class="inp">+52</div></div></div>
-        <div style="margin-bottom:20px"><label>Materia</label><div class="inp" style="justify-content:space-between">Seleccione el área de práctica <span style="width:9px;height:9px;border-right:1.5px solid #56514C;border-bottom:1.5px solid #56514C;transform:rotate(45deg)"></span></div></div>
-        <div style="margin-bottom:20px"><label>Describa su asunto</label><div class="inp area">Qué ocurrió, ante qué autoridad o contraparte, y si hay un plazo corriendo.</div></div>
-        <label>El asunto es de</label>
-        <div class="radio"><span><i class="on"></i>Una empresa (persona moral)</span><span><i></i>Una persona física</span></div>
-        <div class="consent"><i></i><span>He leído el <u>Aviso de Privacidad</u> y autorizo el tratamiento de mis datos para atender esta solicitud.</span></div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-vino" href="#">Enviar al despacho</a><a class="btn btn-line-dark" href="#asistente">Agendar una cita</a></div>
-        <div class="shield"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#56514C" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Formulario protegido contra envíos automatizados y transmitido por HTTPS.</div>
-      </div>
+  <section class="block tight"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><span class="sect">II</span>Solicitud de cita</div><h2 class="h2">Una reunión <em>en cuatro pasos.</em></h2></div><p class="lead">El visitante propone materia, modalidad y horario; el despacho confirma por correo. <span class="pend">Horarios por confirmar</span></p></div>
+    <div class="cita rv"><div><span class="n">Paso 1</span><b>Materia</b><span>Área de práctica relacionada con el asunto.</span></div><div><span class="n">Paso 2</span><b>Modalidad</b><span>Presencial en la oficina o videollamada.</span></div><div><span class="n">Paso 3</span><b>Horario</b><span>Fecha y franja preferidas, sujetas a confirmación.</span></div><div><span class="n">Paso 4</span><b>Confirmación</b><span>Correo de confirmación con aviso de privacidad.</span></div></div>
+  </div></section>
+  <section class="block tight" style="padding-top:0"><div class="wrap">
+    <div class="map">
+      <svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="440" fill="#EDE8DF"/><path d="M-20 320 C 200 300, 380 260, 560 250 S 900 210, 1220 140" stroke="#fff" stroke-width="26" fill="none"/><path d="M300 -10 C 330 120, 420 220, 470 460" stroke="#fff" stroke-width="16" fill="none"/><path d="M760 -10 C 720 140, 700 260, 760 460" stroke="#fff" stroke-width="14" fill="none"/><path d="M0 120 L 1200 70" stroke="#fff" stroke-width="10" fill="none"/><ellipse cx="1040" cy="330" rx="150" ry="90" fill="#DCE3D2"/><ellipse cx="160" cy="70" rx="120" ry="60" fill="#DCE3D2"/><text x="420" y="228" transform="rotate(-4 420 228)" font-family="InterB" font-size="13" fill="#8A847D" letter-spacing="2">AV. TECAMACHALCO</text><g transform="translate(640 246)"><circle r="34" fill="#891F03" opacity=".15"/><circle r="12" fill="#891F03"/><circle r="4" fill="#fff"/></g></svg>
+      <span class="pend tag-ill">Mapa ilustrativo · se integrará mapa interactivo</span>
+      <div class="card"><b>Beristain + Asociados</b><span class="small muted">Av. Tecamachalco 35, Lomas de Chapultepec, CDMX 11000</span><div style="margin-top:14px"><a class="link-arrow" href="#contacto">Cómo llegar</a></div></div>
     </div>
-  </section>
-  <section class="block tight" style="padding-top:0">
-    <div class="wrap">
-      <div class="map">
-        <svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice">
-          <rect width="1200" height="440" fill="#EDE8DF"/>
-          <path d="M-20 320 C 200 300, 380 260, 560 250 S 900 210, 1220 140" stroke="#fff" stroke-width="26" fill="none"/>
-          <path d="M-20 320 C 200 300, 380 260, 560 250 S 900 210, 1220 140" stroke="#DCD3C4" stroke-width="2" fill="none"/>
-          <path d="M300 -10 C 330 120, 420 220, 470 460" stroke="#fff" stroke-width="16" fill="none"/>
-          <path d="M760 -10 C 720 140, 700 260, 760 460" stroke="#fff" stroke-width="14" fill="none"/>
-          <path d="M0 120 L 1200 70" stroke="#fff" stroke-width="10" fill="none"/>
-          <path d="M120 -10 L 220 460 M 980 -10 L 920 460 M 0 400 L 1200 380" stroke="#F6F2EA" stroke-width="7" fill="none"/>
-          <ellipse cx="1040" cy="330" rx="150" ry="90" fill="#DCE3D2"/>
-          <ellipse cx="160" cy="70" rx="120" ry="60" fill="#DCE3D2"/>
-          <text x="420" y="228" transform="rotate(-4 420 228)" font-family="InterB" font-size="13" fill="#8A847D" letter-spacing="2">AV. TECAMACHALCO</text>
-          <text x="1000" y="335" font-family="InterB" font-size="12" fill="#8A9A80" letter-spacing="2">ÁREA VERDE</text>
-          <g transform="translate(640 246)"><circle r="34" fill="#891F03" opacity=".15"/><circle r="12" fill="#891F03"/><circle r="4" fill="#fff"/></g>
-        </svg>
-        <span class="pend tag-ill">Mapa ilustrativo · se integrará mapa interactivo</span>
-        <div class="card"><b>Beristain + Asociados</b><span class="small muted">Av. Tecamachalco 35, Lomas de Chapultepec, CDMX 11000</span><div style="margin-top:14px"><a class="link-arrow" href="#">Cómo llegar</a></div></div>
-      </div>
-    </div>
-  </section>
+    <div class="alertline" style="margin-top:28px"><svg class="ico" style="color:var(--laton-claro);margin-top:2px"><use href="#i-lock"/></svg><span><b>Privacidad.</b> Sus datos se usan solo para atender su solicitud, conforme al <a href="#privacidad" style="text-decoration:underline">Aviso de Privacidad</a>. No envíe documentos confidenciales por formulario ni por el asistente.</span></div>
+  </div></section>
 </section>
 
-<!-- =============================== VISTA 9 · TARJETA PROFESIONAL =============================== -->
+<!-- =============================== VISTA 12 · AVISO DE PRIVACIDAD =============================== -->
+<section class="view" id="v-privacidad">
+  <div class="ph2 light slim"><div class="wrap"><div class="txt"><div class="crumbs">Inicio / <b>Aviso de privacidad</b></div><div class="kicker"><span class="sect">§ 07</span>Documento legal</div><h1>Aviso de <em>privacidad.</em></h1><p>Presentación legible y navegable del aviso vigente del despacho. La redacción jurídica definitiva la aprueba Beristain + Asociados.</p></div></div></div>
+  <div class="wrap legal-wrap">
+    <aside class="legal-toc"><ol><li><a class="on" href="#privacidad">Responsable</a></li><li><a href="#privacidad">Datos que se recaban</a></li><li><a href="#privacidad">Finalidades</a></li><li><a href="#privacidad">Asistente virtual</a></li><li><a href="#privacidad">Transferencias</a></li><li><a href="#privacidad">Derechos ARCO</a></li><li><a href="#privacidad">Cookies</a></li><li><a href="#privacidad">Cambios al aviso</a></li></ol><a class="btn btn-ghost" style="margin-top:24px;width:100%;justify-content:center" href="#privacidad"><svg class="ico"><use href="#i-down"/></svg>Descargar PDF</a></aside>
+    <div class="legal-doc">
+      <div class="meta-box"><div><b>Responsable</b>Beristain + Asociados</div><div><b>Domicilio</b>Av. Tecamachalco 35, Lomas de Chapultepec, CDMX 11000</div><div><b>Última actualización</b><span class="pend">Por definir</span></div></div>
+      <section><h2><span class="sect">I</span>Responsable</h2><p>Identificación del responsable del tratamiento y medio de contacto para temas de privacidad. <span class="pend">Validar dominio del correo de privacidad (beristainabogados.com vs. beristain-abogados.com)</span></p></section>
+      <section><h2><span class="sect">II</span>Datos que se recaban</h2><p>Datos de identificación y contacto que el visitante proporciona en formularios, solicitudes de cita, suscripción al boletín y conversaciones con el asistente.</p></section>
+      <section><h2><span class="sect">III</span>Finalidades</h2><p>Atender solicitudes, canalizar asuntos al área correspondiente, confirmar citas y, con consentimiento, enviar publicaciones.</p></section>
+      <section><h2><span class="sect">IV</span>Asistente virtual (Atrio)</h2><p>Sección nueva propuesta: qué datos se procesan en las conversaciones, con qué proveedor tecnológico, por cuánto tiempo se conservan y cómo solicitar su eliminación. <span class="pend">Redacción por aprobar</span></p></section>
+      <section><h2><span class="sect">V</span>Transferencias</h2><p>Encargados que apoyan la operación del sitio (hospedaje, correo, asistente) y sus condiciones.</p></section>
+      <section><h2><span class="sect">VI</span>Derechos ARCO</h2><div class="arco"><div><b>A</b><span>Acceso</span></div><div><b>R</b><span>Rectificación</span></div><div><b>C</b><span>Cancelación</span></div><div><b>O</b><span>Oposición</span></div></div><p>Procedimiento y medio para ejercerlos, así como para revocar el consentimiento.</p></section>
+      <section><h2><span class="sect">VII</span>Cookies</h2><p>Tecnologías de rastreo utilizadas y cómo deshabilitarlas.</p></section>
+      <section style="border-bottom:none"><h2><span class="sect">VIII</span>Cambios al aviso</h2><p>Medio por el que se comunican las modificaciones.</p><p class="small muted">Estructura de presentación; el texto vigente del despacho se integra sin alterar su contenido jurídico.</p></section>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== VISTA 13 · TARJETA =============================== -->
 <section class="view" id="v-tarjeta">
-  <section class="block bg-marfil">
-    <div class="wrap">
-      <div class="sec-head"><div><div class="eyebrow"><span class="rule"></span>Identidad impresa</div><h2 class="h2">Tarjeta profesional con código QR.</h2></div><p class="lead">Frente con datos de contacto; reverso con identidad institucional y un código QR que abre el perfil individual del abogado en el nuevo sitio.</p></div>
-      <div class="cards-stage">
-        <div>
-          <div class="eyebrow" style="margin-bottom:18px">Frente</div>
-          <div class="bcard front">
-            <div class="edge"></div>
-            <div class="lg"><img src="assets/img/logo-ba.png" alt="Beristain + Asociados"></div>
-            <div><div class="nm">Sergio Beristain Souza</div><div class="rl">Socio fundador y Director General</div></div>
-            <div class="ct"><span>T. (55) 5202-8384</span><span>Av. Tecamachalco 35</span><span>correo@[por confirmar]</span><span>Lomas de Chapultepec, CDMX</span></div>
-          </div>
-        </div>
-        <div>
-          <div class="eyebrow" style="margin-bottom:18px">Reverso</div>
-          <div class="bcard back">
-            <div><div class="iso"><img src="assets/img/logo-ba-blanco.png" alt="B+A" style="width:210px"></div><div class="claim">«Donde otros ven dificultades, B+A hace de las oportunidades una realidad.»</div></div>
-            <div class="qrbox"><img src="assets/img/qr-perfil-sbs.svg" alt="Código QR al perfil"><span>Ver perfil</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="card-notes">
-        <div><h4>Formato</h4><p>90 × 51 mm. Papel algodón 600 g, tinta vino institucional y filo lateral con detalle metálico (hot-stamping latón).</p></div>
-        <div><h4>Código QR</h4><p>Apunta a la URL propuesta del perfil: beristain-abogados.com/equipo/sergio-beristain-souza/. Se regenera si cambia la ruta definitiva.</p></div>
-        <div><h4>Pendientes</h4><p>Correo individual, cargo exacto de cada integrante y aprobación de la frase institucional del reverso.</p></div>
-      </div>
+  <div class="ph2 light slim"><div class="wrap"><div class="txt"><div class="crumbs">Identidad / <b>Tarjeta profesional</b></div><div class="kicker"><span class="sect">§</span>Impresa y digital</div><h1>Tarjeta profesional <em>con código QR.</em></h1><p>La tarjeta impresa lleva al perfil individual; la versión digital permite guardar el contacto en el teléfono.</p></div></div></div>
+  <section class="block"><div class="wrap card-stage2">
+    <div class="card-stack">
+      <div class="bcard front"><div class="edge"></div><div class="lg"><img src="assets/img/logo-ba.png" alt="Beristain + Asociados"></div><div><div class="nm">Sergio Beristain Souza</div><div class="rl">Socio fundador y Director General</div></div><div class="ct"><span>T. (55) 5202-8384</span><span>Av. Tecamachalco 35</span><span>correo@[por confirmar]</span><span>Lomas de Chapultepec, CDMX</span></div></div>
+      <div class="bcard back"><div><div class="iso"><img src="assets/img/logo-ba-blanco.png" alt="B+A" style="width:210px"></div><div class="claim">«Donde otros ven dificultades, B+A hace de las oportunidades una realidad.»</div></div><div class="qrbox"><img src="assets/img/qr-perfil-sbs.svg" alt="Código QR al perfil"><span>Ver perfil</span></div></div>
     </div>
-  </section>
+    <div class="phone"><div class="scr dcard">
+      <div class="top"><img src="assets/img/logo-ba-blanco.png" alt=""><div class="av portrait dark"></div><div class="nm">Sergio Beristain Souza</div><div class="rl">Socio fundador y Director General</div></div>
+      <div class="acts"><div>Llamar</div><div>Correo</div><div>Perfil</div></div>
+      <div class="rows"><div><b>Teléfono</b>(55) 5202-8384</div><div><b>Correo</b><span class="pend">Por confirmar</span></div><div><b>Oficina</b>Av. Tecamachalco 35, CDMX</div><div><b>Perfil</b>beristain-abogados.com/equipo/…</div></div>
+      <div class="save">Guardar contacto</div>
+    </div></div>
+  </div></section>
+  <section class="block tight bg-marfil"><div class="wrap"><div class="card-notes" style="margin-top:0">
+    <div><h4>Formato impreso</h4><p>90 × 51 mm. Papel algodón, tinta vino institucional y filo lateral con detalle metálico.</p></div>
+    <div><h4>Código QR individual</h4><p>Apunta a la URL del perfil: beristain-abogados.com/equipo/sergio-beristain-souza/. Uno por integrante; se regenera si cambia la ruta.</p></div>
+    <div><h4>Pendientes</h4><p>Correo individual, cargo exacto de cada integrante y aprobación de la frase del reverso.</p></div>
+  </div></div></section>
 </section>
 
+<!-- =============================== VISTA 14 · EXPERIENCIA MÓVIL =============================== -->
+<section class="view" id="v-movil">
+  <div class="ph2 slim"><div class="wrap"><div class="txt"><div class="crumbs">Prototipo / <b>Experiencia móvil</b></div><div class="kicker light"><span class="sect">§</span>390 px</div><h1>El despacho <em>en el bolsillo.</em></h1><p>Versiones móviles reales de las vistas principales, con barra fija de contacto y Atrio a pantalla completa. Cada teléfono es navegable.</p></div></div></div>
+  <section class="block"><div class="wrap"><div class="phones" id="phones"></div></div></section>
+</section>
 
-<!-- =============================== VISTA 11 · ASISTENTE IA, AGENDA Y ACCESO =============================== -->
-<section class="view" id="v-asistente">
-  <div class="page-head">
-    <div class="bg" style="background-image:url(assets/img/baa-hero-firma.webp)"></div><div class="shade"></div>
-    <div class="wrap">
-      <div class="crumbs">Inicio / <b>Asistente virtual y citas</b></div>
-      <h1>Atención inmediata, con criterio.</h1>
-      <p>Un asistente con inteligencia artificial orienta al visitante, registra su solicitud y le permite agendar una cita con el área que corresponde.</p>
+<!-- =============================== VISTA 15 · EXPERIENCIA ATRIO =============================== -->
+<section class="view" id="v-atrio">
+  <div class="ph2 colonnade"><div class="wrap">
+    <div class="txt"><div class="crumbs">Prototipo / <b>Asistente con IA</b></div><div class="kicker light"><span class="sect">§ IA</span>Experiencia del asistente</div><h1>Atrio, <em>la entrada al despacho.</em></h1><p>Asistente institucional con inteligencia artificial, integrado en todas las vistas. Orienta con información pública autorizada y conecta con un abogado cuando el asunto lo requiere.</p></div>
+    <div style="padding-bottom:70px"><div class="ai-logo" style="aspect-ratio:auto;height:360px;border-radius:var(--arch)"><div class="big" style="width:120px;height:150px"><svg width="56" height="56"><use href="#i-atrio"/></svg></div><b>Atrio</b><span>Beristain + Asociados</span></div></div>
+  </div></div>
+  <section class="block tight"><div class="wrap ai-id">
+    <div class="rv"><div class="kicker"><span class="sect">I</span>Identidad</div><h2 class="h2" style="margin:16px 0 18px">Un nombre <em>arquitectónico.</em></h2><p class="lead">El atrio es el espacio de entrada de un edificio: recibe, orienta y conduce. El símbolo es un arco —motivo del sitio— que enmarca una puerta. Sin avatar humano, sin rasgos de robot, sin emojis.</p></div>
+    <div class="rv"><div class="ai-traits"><div><b>Profesional</b><span>Tono formal, de usted, frases breves.</span></div><div><b>Discreto</b><span>No pide ni guarda información confidencial.</span></div><div><b>Confiable</b><span>Cita la página de la que toma cada dato.</span></div><div><b>Claro</b><span>Respuestas cortas y accionables.</span></div><div><b>Institucional</b><span>Habla en nombre del despacho, no de un abogado.</span></div></div>
+    <p class="small muted" style="margin-top:22px">Paleta: tinta #1B1917 · vino #891F03 · latón #CBB48A. Tipografía: Cormorant (nombre) e Inter (conversación). Nombre e identidad propuestos · por aprobar.</p></div>
+  </div></section>
+  <section class="block tight bg-marfil"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><span class="sect">II</span>Ocho estados de la conversación</div><h2 class="h2">De la pregunta <em>al abogado.</em></h2></div><p class="lead">Ejemplos realistas construidos solo con información pública del despacho. Pruebe la versión interactiva con el botón «Atrio» de cualquier página.</p></div>
+    <div class="states" id="states"></div>
+  </div></section>
+  <section class="block tight"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><span class="sect">III</span>Asistente contextual</div><h2 class="h2">Preguntas sugeridas <em>según la sección.</em></h2></div><p class="lead">La experiencia es la misma en todo el sitio; cambian las preguntas de arranque.</p></div>
+    <div class="ctx rv" id="ctx"></div>
+  </div></section>
+  <section class="block tight bg-tinta"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker light"><span class="sect">IV</span>Cómo funciona</div><h2 class="h2">Respuestas con fuente, <em>no inventadas.</em></h2></div><p class="lead" style="color:rgba(255,255,255,.7)">El modelo de IA solo redacta a partir de fragmentos recuperados de la base de conocimiento institucional autorizada.</p></div>
+    <div class="flow rv"><div><b>Pregunta</b><span>El visitante escribe o elige una sugerencia.</span></div><div><b>Filtro de entrada</b><span>Valida longitud y detecta datos sensibles o intentos de manipulación.</span></div><div><b>Recuperación</b><span>Busca en la base autorizada: páginas públicas del sitio y FAQ aprobadas.</span></div><div><b>Modelo vía API</b><span>Redacta con instrucciones fijas: solo con lo recuperado, sin opinión jurídica.</span></div><div><b>Verificación</b><span>Sin fuente, no responde: ofrece contacto con el despacho.</span></div><div><b>Respuesta o canalización</b><span>Respuesta con fuente, o formulario hacia el área correcta.</span></div></div>
+  </div></section>
+  <section class="block tight"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><span class="sect">V</span>Límites</div><h2 class="h2">Lo que Atrio <em>no hace.</em></h2></div><p class="lead">Reglas fijas en las instrucciones del asistente y en el aviso visible del panel.</p></div>
+    <div class="nots rv"><div>No sustituye la asesoría de un abogado.</div><div>No emite opiniones jurídicas individualizadas.</div><div>No garantiza resultados.</div><div>No inventa experiencia ni representación de clientes.</div><div>No solicita documentos confidenciales.</div><div>No revela información interna del despacho.</div></div>
+  </div></section>
+</section>
+
+<!-- =============================== SEGURIDAD · VISTA PARA LA PROPUESTA =============================== -->
+<section class="view" id="v-seguridad">
+  <div class="proposal-flag">Vista para la propuesta comercial · no se publica en el sitio</div>
+  <div class="ph2 light slim"><div class="wrap"><div class="txt"><div class="crumbs">Propuesta / <b>Seguridad</b></div><div class="kicker"><span class="sect">§ S</span>Componente técnico del proyecto</div><h1>Seguridad <em>con evidencia.</em></h1><p>Doce controles para el sitio y ocho para el asistente con IA, incluidos en el Plan A. Cada control se entrega con evidencia verificable.</p></div></div></div>
+  <section class="block tight"><div class="wrap">
+    <div class="kicker rv"><span class="sect">I</span>Arquitectura protegida</div>
+    <div class="archflow rv">
+      <div><div class="nd"><div class="ic"><svg class="ico"><use href="#i-user"/></svg></div><b>Usuario</b><span>Navegador del visitante</span></div></div>
+      <div><div class="nd"><div class="ic"><svg class="ico"><use href="#i-globe"/></svg></div><b>Sitio web</b><span>beristain-abogados.com</span></div></div>
+      <div><div class="nd v"><div class="ic"><svg class="ico"><use href="#i-lock"/></svg></div><b>HTTPS / TLS</b><span>Cifrado + HSTS</span></div></div>
+      <div><div class="nd v"><div class="ic"><svg class="ico"><use href="#i-wall"/></svg></div><b>WAF</b><span>Filtra ataques y bots</span></div></div>
+      <div><div class="nd k"><div class="ic"><svg class="ico"><use href="#i-server"/></svg></div><b>Servidor</b><span>Hosting administrado y aislado</span></div></div>
+      <div><div class="nd k"><div class="ic"><svg class="ico"><use href="#i-wp"/></svg></div><b>WordPress</b><span>Endurecido · 2FA · parches</span></div></div>
+      <div><div class="nd"><div class="ic"><svg class="ico"><use href="#i-db"/></svg></div><b>Servicios internos</b><span>Formularios · respaldos · logs</span></div></div>
     </div>
-  </div>
-  <section class="block tight">
-    <div class="wrap ai-grid">
-      <div>
-        <div class="eyebrow"><span class="rule"></span>Asistente con IA</div>
-        <h2 class="h2" style="margin:18px 0 20px">Orienta, no sustituye al abogado.</h2>
-        <p class="lead">Responde preguntas generales sobre el despacho, sus áreas de práctica y la forma de contacto. Cuando detecta un asunto, lo canaliza al formulario o a la agenda.</p>
-        <ul class="bul" style="margin-top:28px">
-          <li>Respuestas basadas solo en el contenido publicado del sitio.</li>
-          <li>Aviso visible: no constituye asesoría jurídica y no debe compartirse información confidencial.</li>
-          <li>Límites de uso por sesión y temas acotados.</li>
-          <li>Cada conversación que termina en contacto se registra como prospecto.</li>
-        </ul>
-      </div>
-      <div class="chat">
-        <div class="chat-h"><img src="assets/img/isotipo-ba.png" alt=""><div><b>Asistente B+A</b><span>Responde en español e inglés</span></div><i>×</i></div>
-        <div class="chat-notice">Asistente automatizado. Brinda orientación general; no constituye asesoría jurídica. No comparta información confidencial.</div>
-        <div class="chat-b">
-          <div class="msg bot">Bienvenido a Beristain + Asociados. ¿En qué podemos orientarle?</div>
-          <div class="msg user">Mi empresa recibió una visita de verificación sanitaria. ¿Pueden ayudarnos?</div>
-          <div class="msg bot">El despacho atiende visitas de verificación y defensa administrativa dentro del área de <b>Regulación Sanitaria</b>. Para revisar su caso y los plazos, puedo ayudarle a:</div>
-          <div class="quick"><span>Agendar una cita</span><span>Describir mi asunto</span><span>Llamar al (55) 5202-8384</span></div>
-        </div>
-        <div class="chat-i"><span>Escriba su mensaje…</span><i></i></div>
-      </div>
+    <div class="branch rv">
+      <div class="api"><h4>Atrio · servicio externo vía API protegida</h4><ul><li>Llave de API solo en el servidor, nunca en el navegador</li><li>Acceso limitado a la base de conocimiento pública autorizada</li><li>Sin acceso a correo, archivos ni sistemas internos</li><li>Límites de solicitudes y de gasto mensual</li></ul></div>
+      <div class="disclaim"><svg class="ico" style="color:var(--vino);flex:none;margin-top:2px"><use href="#i-shield"/></svg><span>Flujo: la solicitud del visitante pasa por cifrado y firewall antes de llegar al servidor. El asistente no se conecta directamente desde el navegador al proveedor de IA: el servidor del sitio actúa como intermediario, aplica filtros y envía solo el fragmento autorizado.</span></div>
     </div>
-  </section>
-  <section class="block tight bg-marfil">
-    <div class="wrap">
-      <div class="sec-head"><div><div class="eyebrow"><span class="rule"></span>Agenda de citas</div><h2 class="h2">Reserve una reunión con el despacho.</h2></div><p class="lead">El visitante elige materia, modalidad y horario disponible. Recibe confirmación por correo y el despacho la ve en su calendario. <span class="pend">Horarios por confirmar</span></p></div>
-      <div class="agenda">
-        <div class="ag-step">
-          <label>1 · Materia</label><div class="ag-opt on">Regulación Sanitaria</div><div class="ag-opt">Litigio Especializado Integral</div><div class="ag-opt">Fiscal y Comercio Exterior</div><div class="ag-opt">Otra materia</div>
-          <label style="margin-top:22px">2 · Modalidad</label><div class="ag-row"><div class="ag-opt on">Presencial</div><div class="ag-opt">Videollamada</div></div>
-        </div>
-        <div class="ag-cal">
-          <label>3 · Fecha</label>
-          <div class="cal-h"><span>‹</span><b>Enero</b><span>›</span></div>
-          <div class="cal" id="cal"></div>
-        </div>
-        <div class="ag-step">
-          <label>4 · Horario</label>
-          <div class="slots"><span>09:30</span><span class="on">11:00</span><span>12:30</span><span>16:00</span><span class="off">17:30</span></div>
-          <label style="margin-top:22px">5 · Sus datos</label>
-          <div class="inp-s">Nombre y empresa</div><div class="inp-s">Correo electrónico</div>
-          <div class="btn btn-vino" style="margin-top:14px;width:100%;justify-content:center">Confirmar cita</div>
-          <p class="small muted" style="margin-top:10px">Doble confirmación por correo · aviso de privacidad</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="block tight">
-    <div class="wrap two" style="align-items:start">
-      <div>
-        <div class="eyebrow"><span class="rule"></span>Acceso del equipo</div>
-        <h2 class="h2" style="margin:18px 0 20px">Prospectos, citas y boletín en un solo lugar.</h2>
-        <p class="lead">Inicio de sesión exclusivo para el personal del despacho, con verificación en dos pasos y permisos por rol. No es un sistema de expedientes: concentra solo la captación comercial.</p>
-        <table class="roles">
-          <tr><th>Rol</th><th>Prospectos</th><th>Citas</th><th>Boletín</th><th>Contenido</th></tr>
-          <tr><td>Socio</td><td>Ver · asignar · exportar</td><td>Ver todas</td><td>Aprobar</td><td>Aprobar</td></tr>
-          <tr><td>Coordinación</td><td>Ver · asignar</td><td>Gestionar</td><td>Enviar</td><td>—</td></tr>
-          <tr><td>Abogado</td><td>Solo asignados</td><td>Propias</td><td>—</td><td>Proponer</td></tr>
-          <tr><td>Editor</td><td>—</td><td>—</td><td>Redactar</td><td>Editar</td></tr>
-        </table>
-        <p class="small muted" style="margin-top:10px"><span class="pend">Roles de ejemplo · por definir con el despacho</span></p>
-      </div>
-      <div class="login">
-        <img src="assets/img/logo-ba.png" alt="Beristain + Asociados" style="height:44px">
-        <h3 class="h3" style="margin:26px 0 6px">Acceso del equipo</h3>
-        <p class="small muted">Paso 2 de 2 · Verificación en dos pasos</p>
-        <label>Código de verificación</label>
-        <div class="otp"><span>4</span><span>8</span><span>1</span><span></span><span></span><span></span></div>
-        <div class="btn btn-vino" style="width:100%;justify-content:center;margin-top:22px">Verificar e ingresar</div>
-        <p class="small muted" style="margin-top:16px">Sesión protegida · cierre automático por inactividad · intentos limitados</p>
-      </div>
-    </div>
-  </section>
+  </div></section>
+  <section class="block tight bg-marfil"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><span class="sect">II</span>Doce controles del sitio</div><h2 class="h2">Qué protege, cómo, <em>y con qué evidencia.</em></h2></div><p class="lead">Atienden hallazgos observados en el sitio actual: sin encabezados de seguridad ni HSTS, versión de WordPress visible y API de usuarios expuesta.</p></div>
+    <div class="ctrl12" id="ctrl12"></div>
+  </div></section>
+  <section class="block tight"><div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><span class="sect">III</span>Seguridad del asistente con IA</div><h2 class="h2">Ocho controles <em>para Atrio.</em></h2></div><p class="lead">Incluidos en el mismo alcance. Se suman a los doce controles del sitio.</p></div>
+    <div class="c8 rv" id="c8"></div>
+    <div class="disclaim rv" style="margin-top:34px"><svg class="ico" style="color:var(--vino);flex:none;margin-top:2px"><use href="#i-eye"/></svg><span>Ningún control constituye una certificación ni una garantía absoluta de seguridad. La propuesta no incluye auditorías externas ni certificaciones; si el despacho las requiere, se cotizan por separado con un tercero.</span></div>
+  </div></section>
 </section>
 
 <!-- =============================== ÍNDICE DEL PROTOTIPO =============================== -->
 <section class="view" id="v-indice">
-  <section class="block">
-    <div class="wrap">
-      <div class="eyebrow"><span class="rule"></span>Prototipo navegable</div>
-      <h2 class="h2" style="margin:18px 0 40px">Vistas de la propuesta</h2>
-      <div class="proto-index">
-        <a href="#inicio"><span>Vista 1</span><b>Página principal</b><span>Primera impresión institucional</span></a>
-        <a href="#despacho"><span>Vista 2</span><b>El despacho y socio director</b><span>Historia, filosofía, semblanza</span></a>
-        <a href="#equipo"><span>Vista 3</span><b>Directorio de abogados</b><span>Cuadrícula con filtros por área</span></a>
-        <a href="#perfil"><span>Vista 4</span><b>Perfil individual</b><span>CV, formación, contacto</span></a>
-        <a href="#areas"><span>Vista 5</span><b>Áreas de práctica</b><span>Alcance y equipo por área</span></a>
-        <a href="#experiencia"><span>Vista 6</span><b>Experiencia</b><span>Fichas anonimizadas por tipo de asunto</span></a>
-        <a href="#publicaciones"><span>Vista 7</span><b>Publicaciones</b><span>Sección editorial</span></a>
-        <a href="#contacto"><span>Vista 8</span><b>Contacto y ubicación</b><span>Formulario, mapa, horarios</span></a>
-        <a href="#tarjeta"><span>Vista 9</span><b>Tarjeta profesional</b><span>Frente y reverso con QR</span></a>
-        <a href="#asistente"><span>Vista 11</span><b>Asistente IA, agenda y acceso</b><span>Chatbot, citas, inicio de sesión y roles</span></a>
-      </div>
-    </div>
-  </section>
+  <section class="block"><div class="wrap">
+    <div class="kicker"><span class="sect">§</span>Prototipo navegable v2</div>
+    <h2 class="h2" style="margin:16px 0 14px">Vistas de la propuesta</h2>
+    <p class="lead" style="margin-bottom:40px">Quince vistas del sitio y una vista técnica para la propuesta comercial. Use el buscador (Ctrl K), el índice completo o el botón Atrio desde cualquier página.</p>
+    <div class="pidx" id="pidx"></div>
+  </div></section>
 </section>
 
 </main>
 
-<a class="chat-fab" href="#asistente"><img src="assets/img/isotipo-ba.png" alt=""><span>¿En qué podemos orientarle?</span></a>
-<div class="mobile-sticky"><a href="#">Llamar</a><a href="#asistente">Asistente</a><a class="v" href="#contacto">Escribir</a></div>
-
-<footer class="site"><div class="wrap">
+<!-- Pie de página -->
+<footer class="s2"><div class="wrap">
+  <div class="mega">Beristain + Asociados</div>
   <div class="cols">
-    <div class="flogo"><img src="assets/img/logo-ba-blanco.png" alt="Beristain + Asociados"><p style="margin-top:22px;max-width:340px">Despacho de abogados en México. Más de 48 años en litigio, materia regulatoria y asuntos corporativos.</p></div>
-    <div><h5>Despacho</h5><ul><li><a href="#despacho">El despacho</a></li><li><a href="#despacho">Socio director</a></li><li><a href="#equipo">Equipo</a></li><li><a href="#experiencia">Experiencia</a></li><li><a href="#">Reconocimientos</a></li></ul></div>
-    <div><h5>Recursos</h5><ul><li><a href="#areas">Áreas de práctica</a></li><li><a href="#publicaciones">Publicaciones</a></li><li><a href="#contacto">Contacto</a></li><li><a href="#">English</a></li></ul></div>
+    <div class="flogo"><img src="assets/img/logo-ba-blanco.png" alt="Beristain + Asociados"><p style="margin-top:22px;max-width:320px">Despacho de abogados en México. Más de 48 años en litigio, materia regulatoria y asuntos corporativos.</p><div class="trustmini"><svg class="ico" style="color:var(--laton-claro)"><use href="#i-shield"/></svg>Sitio con conexión cifrada y formularios protegidos</div></div>
+    <div><h5>Despacho</h5><ul><li><a href="#despacho">El despacho</a></li><li><a href="#socio">Socio director</a></li><li><a href="#organigrama">Organigrama</a></li><li><a href="#reconocimientos">Reconocimientos</a></li></ul></div>
+    <div><h5>Práctica</h5><ul><li><a href="#areas">Áreas de práctica</a></li><li><a href="#equipo">Equipo</a></li><li><a href="#experiencia">Experiencia</a></li><li><a href="#publicaciones">Publicaciones</a></li></ul></div>
+    <div><h5>Atención</h5><ul><li><a href="#contacto">Contacto</a></li><li><a href="#" data-atrio>Atrio · asistente</a></li><li><a href="#tarjeta">Tarjeta digital</a></li><li><a href="#">English</a></li></ul></div>
     <div><h5>Oficina</h5><ul><li>Av. Tecamachalco 35</li><li>Lomas de Chapultepec</li><li>Ciudad de México, 11000</li><li style="margin-top:12px">(55) 5202-8384 · (55) 5202-8922</li></ul></div>
   </div>
-  <div class="legal"><span>© Beristain + Asociados®. Todos los derechos reservados.</span><span><a href="#">Aviso de Privacidad</a> · <a href="#">Términos de uso</a> · <a href="#indice">Índice del prototipo</a></span></div>
+  <div class="legal"><span>© Beristain + Asociados®. Todos los derechos reservados.</span><span><a href="#privacidad">Aviso de Privacidad</a> · <a href="#privacidad">Términos de uso</a> · <a href="#seguridad">Seguridad</a> · <a href="#indice">Índice del prototipo</a></span></div>
 </div></footer>
 
-<script>
-const AREAS=[
- {n:'01',t:'Litigio Especializado Integral',l:'Las excepciones confirman las reglas; ambas las conocemos bien.',img:'baa-area-litigio',d:'Civil, mercantil, administrativo, fiscal, regulatorio, penal, laboral, responsabilidad legal y amparo, atendidos de manera integral.',c:['Civil y mercantil','Administrativo, fiscal y regulatorio','Penal y amparo','Competencia económica','Derechos humanos','Arbitraje y mediación','Derecho constitucional','Responsabilidad legal'],sb:true},
- {n:'02',t:'Emprendimiento, Negocios e Inversión',l:'Cada desafío es una oportunidad que sabemos capitalizar.',img:'baa-area-negocios',d:'La estructura legal que sostiene la operación: derecho corporativo, inversión extranjera, licitaciones y concesiones.',c:['Derecho corporativo','Constitución de personas morales','Asociaciones público-privadas','Contratos y fideicomisos','Inversión extranjera','Derecho migratorio','Licitaciones y concesiones','Permisos'],sb:true},
- {n:'03',t:'Energía y Minería',l:'La energía mueve al mundo, y ése es el mundo en el que nos movemos.',img:'baa-area-energia-v2',d:'Gas, electricidad, petróleo y minería: permisos, concesiones, mercado eléctrico, derechos de vía y litigio regulatorio.',c:['Proyectos de gas natural','Exploración y extracción','Transporte y almacenamiento','Petroquímica','Mercado eléctrico','Derechos de vía','Minería','Litigio regulatorio'],sb:true},
- {n:'04',t:'Propiedad Intelectual e Industrial',l:'Creemos en las buenas ideas; por eso, defendemos su paternidad.',img:'baa-area-propiedad-intelectual',d:'Marcas, patentes, secretos industriales, derechos de autor, expresión de ideas y litigio en la materia, incluida la industria editorial.',c:['Marcas y avisos comerciales','Patentes y modelos de utilidad','Diseños industriales','Secretos industriales','Derechos de autor','Licenciamiento','Industria editorial','Litigio en la materia']},
- {n:'05',t:'Industria Alimenticia',l:'La confianza es nuestro sustento, y es tierra fértil para los buenos negocios.',img:'baa-area-alimenticia',d:'Contratos, licitaciones, normas técnicas, importación y exportación, certificaciones y derechos del consumidor.',c:['Contratos y licitaciones','Normas técnicas','Regulación sanitaria','Importación y exportación','Certificaciones','Derechos intangibles','Derechos del consumidor','Relación con autoridades']},
- {n:'06',t:'Regulación Sanitaria',l:'Cuidamos la salud de su negocio. Y, con seguridad, dará buenos frutos.',img:'baa-area-regulacion-sanitaria-v2',d:'Avisos, licencias, permisos y registros sanitarios; trazabilidad, visitas de verificación y defensa administrativa.',c:['Cumplimiento normativo','Trazabilidad y operación','Permisos y gestión sanitaria','Visitas de verificación','Peritajes','Impugnación de multas','Bioseguridad','Procedimientos administrativos']},
- {n:'07',t:'Fiscal y Comercio Exterior',l:'Contribuir es una obligación; hacerlo con certeza, una decisión.',img:'baa-area-fiscal-comercio',d:'Litigio fiscal, juicios de nulidad, procedimientos administrativos, amparo, regímenes aduaneros e importación y exportación.',c:['Litigio fiscal','Juicios de nulidad','Amparo fiscal','Auditorías y reestructuras','Cumplimiento fiscal','Procedimientos aduaneros','Certificados de origen','Restricciones no arancelarias']},
- {n:'08',t:'Industria Farmacéutica y Ciencias de la Vida',l:'La ciencia avanza; la ley la respalda.',img:'baa-area-farmaceutica',d:'Blindaje legal para un sector de alta especialidad: regulatorio, COFEPRIS, corporativo y propiedad intelectual.',c:['Ley General de Salud','Registros sanitarios','COFEPRIS y SENASICA','Dispositivos médicos','Etiquetado y envasado','Contratos de maquila y distribución','Patentes y marcas','Visitas de verificación']}
-];
-const SIL='<svg class="sil" viewBox="0 0 200 240"><ellipse cx="100" cy="80" rx="36" ry="42" fill="#fff" fill-opacity=".22"/><path d="M84 116h32v26H84z" fill="#fff" fill-opacity=".18"/><path d="M14 240c3-56 36-96 86-96s83 40 86 96z" fill="#fff" fill-opacity=".2"/><path d="M84 146l16 40 16-40" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/></svg>';
-function portraits(){document.querySelectorAll('.portrait').forEach(p=>{if(p.dataset.done)return;p.dataset.done=1;p.insertAdjacentHTML('afterbegin',SIL);if(p.dataset.cap)p.insertAdjacentHTML('beforeend','<span class="cap">'+p.dataset.cap+'</span>')})}
-// Inicio · áreas
-document.getElementById('home-areas').innerHTML=AREAS.map(a=>`<a class="area-card" href="#areas"><div class="img" style="background-image:url(assets/img/${a.img}.webp)"></div><div class="body"><span class="num">${a.n}</span><h3>${a.t}</h3><p>${a.l}</p><span class="go">Ver área</span></div></a>`).join('');
-// Publicaciones
-const PUBS=[
- {c:'Actualización legislativa',a:'Fiscal y Comercio Exterior',t:'Cambios fiscales del año: puntos de atención para empresas con operaciones de comercio exterior.',img:'baa-area-fiscal-comercio'},
- {c:'Análisis',a:'Inversión',t:'Inversión extranjera: ruta legal para iniciar operaciones en México.',img:'baa-area-negocios'},
- {c:'Análisis',a:'Regulación Sanitaria',t:'Visitas de verificación sanitaria: preparación y defensa administrativa.',img:'baa-area-regulacion-sanitaria-v2'},
- {c:'Análisis',a:'Energía',t:'Permisos en el sector energético: riesgos regulatorios y cómo anticiparlos.',img:'baa-area-energia-v2'},
- {c:'Opinión',a:'Propiedad Intelectual',t:'Protección de marcas y secretos industriales en la operación cotidiana de la empresa.',img:'baa-area-propiedad-intelectual'}
-];
-document.getElementById('home-pubs').innerHTML=PUBS.slice(0,3).map(p=>`<a class="pub" href="#publicaciones"><div class="img" style="background-image:url(assets/img/${p.img}.webp)"></div><div class="meta"><span class="cat">${p.c}</span><span>${p.a}</span></div><h3>${p.t}</h3><p>Fecha y autor por asignar</p></a>`).join('');
-document.getElementById('pub-list').innerHTML=PUBS.map(p=>`<div class="item"><div class="img" style="background-image:url(assets/img/${p.img}.webp)"></div><div><div class="pub"><div class="meta"><span class="cat">${p.c}</span><span>${p.a}</span></div></div><h3>${p.t}</h3><p class="muted small">Resumen de 2–3 líneas con la idea principal del texto · Autor y fecha por asignar</p></div></div>`).join('');
-// Directorio
-const AREA_SHORT=['Todas las áreas','Litigio','Negocios e Inversión','Energía y Minería','Propiedad Intelectual','Industria Alimenticia','Regulación Sanitaria','Fiscal y Comercio Exterior','Farmacéutica'];
-document.getElementById('dir-chips').innerHTML=AREA_SHORT.map((a,i)=>`<span class="chip${i==0?' on':''}">${a}</span>`).join('');
-const TEAM=[{f:1,n:'Sergio Beristain Souza',p:'Socio fundador y Director General',s:'Litigio y arbitraje · Energía e infraestructura'}].concat(
- ['Litigio · Amparo','Negocios e Inversión · Corporativo','Energía y Minería','Propiedad Intelectual','Regulación Sanitaria','Fiscal y Comercio Exterior','Industria Farmacéutica'].map(s=>({n:'Nombre y apellidos',p:'Cargo por confirmar',s})));
-document.getElementById('dir-grid').innerHTML=TEAM.map(t=>`<a class="lawyer ${t.f?'featured':'placeholder'}" href="${t.f?'#perfil':'#equipo'}"><div class="portrait${t.f?' dark':''}" data-cap="${t.f?'Fotografía pendiente':'Integrante por confirmar'}"></div><div class="pos">${t.p}</div><h3>${t.n}</h3><div class="spec">${t.s}</div><span class="go">Ver perfil</span></a>`).join('');
-// Áreas
-document.getElementById('area-nav').innerHTML=AREAS.map(a=>`<a href="#areas"><i>${a.n}</i>${a.t}</a>`).join('');
-document.getElementById('area-rows').innerHTML=AREAS.slice(0,4).map(a=>`<div class="area-row"><div><div class="img" style="background-image:url(assets/img/${a.img}.webp)"></div></div><div><span class="num">${a.n}</span><h2>${a.t}</h2><div class="tagline">${a.l}</div><p class="muted">${a.d}</p><ul class="cover">${a.c.map(x=>`<li>${x}</li>`).join('')}</ul><div class="area-team"><div class="avs">${a.sb?'<div class="portrait dark"></div>':''}<div class="portrait"></div><div class="portrait"></div></div><span>${a.sb?'Sergio Beristain Souza y equipo del área':'Integrantes del área'} · <span class="pend">Asignación por confirmar</span></span></div><div style="margin-top:26px;display:flex;gap:14px"><a class="btn btn-line-dark" href="#equipo">Abogados del área</a><a class="link-arrow" href="#experiencia" style="align-self:center">Experiencia</a></div></div></div>`).join('')+`<p class="small muted" style="border-top:1px solid var(--piedra);padding-top:28px">El prototipo muestra 4 de las 8 áreas; las restantes siguen el mismo formato.</p>`;
-// Experiencia — fichas de estructura (sin datos de clientes)
-const CASES=[
- ['Corporativo y empresarial','Representación legal de empresa en estructura corporativa compleja','Corporativo','Manufactura','Asesoría y representación','Anonimizado'],
- ['Económico','Permisos y relación con autoridad en proyecto energético','Regulatorio · Energía','Energía','Estrategia regulatoria','Anonimizado'],
- ['Fiscal','Defensa en juicio de nulidad y amparo fiscal','Fiscal','Comercio exterior','Litigio','Anonimizado'],
- ['Social','Acción en materia de derechos humanos','Constitucional · DD. HH.','Interés social','Representación','Anonimizado'],
- ['Público y político','Participación en licitación pública y defensa de derechos','Administrativo','Infraestructura','Asesoría y litigio','Anonimizado'],
- ['Jurídico relevante','Arbitraje comercial internacional','Arbitraje','Energía · Gas natural','Representación','Autorizado (ejemplo de estado)']];
-document.getElementById('cases').innerHTML=CASES.map(c=>`<div class="case"><div class="top"><span class="cat">${c[0]}</span><span class="state ${c[5].startsWith('Autorizado')?'auth':''}">${c[5].startsWith('Autorizado')?'Autorizado':'Anonimizado'}</span></div><h3>${c[1]}</h3><dl><dt>Materia</dt><dd>${c[2]}</dd><dt>Sector</dt><dd>${c[3]}</dd><dt>Rol</dt><dd>${c[4]}</dd><dt>Descripción</dt><dd>Contexto, estrategia y resultado en 3–4 líneas. <span class="pend">Por validar</span></dd></dl><div class="foot"><span>Área: ${c[2].split(' ·')[0]}</span><span>Año: —</span></div></div>`).join('');
-document.getElementById('cal').innerHTML=['L','M','M','J','V','S','D'].map(d=>`<b>${d}</b>`).join('')+Array.from({length:35},(_,i)=>{const n=i-2;const we=(i%7)>4;return n<1||n>31?'<span></span>':`<span class="${we?'off':(n===14?'on':(n%3===0?'off':''))}">${n}</span>`}).join('');
-portraits();
-// Router
-const VIEWS=['inicio','despacho','equipo','perfil','areas','experiencia','publicaciones','contacto','tarjeta','asistente','indice'];
-function route(){let h=(location.hash||'#inicio').slice(1);if(!VIEWS.includes(h))h='inicio';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));document.querySelectorAll('nav.main a[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===h||(h==='perfil'&&a.dataset.nav==='equipo')));document.body.classList.toggle('en-asistente',h==='asistente');window.scrollTo(0,0)}
-addEventListener('hashchange',route);route();
-</script>
+<!-- Atrio · botón flotante y panel -->
+<button class="fab2" data-atrio aria-label="Abrir Atrio"><span class="pulse"></span><span class="m"><svg width="22" height="22"><use href="#i-atrio"/></svg></span><span class="t"><b>Atrio</b><span id="fab-hint">¿En qué podemos orientarle?</span></span></button>
+<div class="cw" role="dialog" aria-label="Atrio, asistente institucional">
+  <div class="cw-h"><div class="m"><svg width="20" height="20"><use href="#i-atrio"/></svg></div><div><b>Atrio</b><span><i class="dot"></i>Asistente institucional · ES / EN</span></div><button data-close aria-label="Cerrar">×</button></div>
+  <div class="cw-n">Respuestas informativas basadas en información pública del despacho; no constituyen asesoría jurídica. No comparta información confidencial.</div>
+  <div class="cw-b" id="cw-b"></div>
+  <form class="cw-i" id="cw-f"><input id="cw-in" autocomplete="off" placeholder="Escriba su pregunta…" maxlength="400"><button type="submit" aria-label="Enviar"><svg class="ico"><use href="#i-send"/></svg></button></form>
+  <div class="cw-f">Demostración del prototipo · respuestas simuladas con contenido público</div>
+</div>
+
+<!-- Barra móvil -->
+<nav class="mbar"><a href="tel:5552028384"><svg class="ico"><use href="#i-phone"/></svg>Llamar</a><button data-atrio><svg class="ico"><use href="#i-atrio"/></svg>Atrio</button><button data-search><svg class="ico"><use href="#i-search"/></svg>Buscar</button><a class="c" href="#contacto"><svg class="ico" style="color:#fff"><use href="#i-mail"/></svg>Escribir</a></nav>
+
+<!-- Buscador institucional -->
+<div class="search-ov" id="search-ov"><div class="search-box">
+  <div class="in"><svg class="ico" style="width:22px;height:22px;color:var(--vino)"><use href="#i-search"/></svg><input id="sq" placeholder="Abogados, áreas, publicaciones…" autocomplete="off"><span class="esc" data-sclose>ESC</span></div>
+  <div class="search-res" id="sres"></div>
+  <div class="search-foot"><span>Buscador institucional · demostración</span><span>↑↓ navegar · Enter abrir</span></div>
+</div></div>
+
+<!-- Índice completo (navegación inteligente) -->
+<div class="menu-ov"><div class="wrap">
+  <div class="hd"><img src="assets/img/logo-ba-blanco.png" alt="Beristain + Asociados"><button data-menu-close>Cerrar ×</button></div>
+  <div class="finder" style="background:transparent;border:none;margin-bottom:48px"><div class="box" data-search style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.6)"><svg class="ico"><use href="#i-search"/></svg>Buscar abogado, materia o tema</div></div>
+  <div class="menu-cols">
+    <div><h6>El despacho</h6><a href="#despacho">Historia y filosofía</a><a href="#socio">Socio director</a><a href="#organigrama">Organigrama</a><a href="#reconocimientos">Reconocimientos</a></div>
+    <div><h6>Personas</h6><a href="#equipo">Directorio</a><a href="#perfil">Perfiles</a><a class="sm" href="#tarjeta">Tarjeta digital</a></div>
+    <div><h6>Práctica</h6><a href="#areas">Áreas de práctica</a><a href="#experiencia">Experiencia</a><a href="#publicaciones">Publicaciones</a></div>
+    <div><h6>Atención</h6><a href="#contacto">Contacto</a><a href="#" data-atrio>Atrio</a><a class="sm" href="#privacidad">Aviso de privacidad</a><a class="sm" href="#">English version</a></div>
+  </div>
+</div></div>
+
+<script src="assets/app.js"></script>
 </body>
 </html>
