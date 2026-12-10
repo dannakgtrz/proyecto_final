@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8"><title>Diagramas — Propuesta Beristain + Asociados</title>
+<style>
+@font-face{font-family:"Cormorant";src:url(../prototipo/assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Cormorant";src:url(../prototipo/assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic}
+@font-face{font-family:"InterB";src:url(../prototipo/assets/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"InterB";src:url(../prototipo/assets/fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"InterB";src:url(../prototipo/assets/fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600}
+:root{--vino:#891F03;--vino-osc:#5A1404;--tinta:#1B1917;--grafito:#56514C;--gris:#8A847D;--piedra:#E4DED4;--marfil:#F6F3EE;--laton:#A98A5B;--laton-claro:#CBB48A;--naranja:#F58226;--b:#3E5C6E;--b-claro:#E5ECEF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:InterB,sans-serif;color:var(--tinta);background:#d8d3cb;padding:40px}
+figure{width:1400px;background:#fff;margin:0 auto 60px;padding:64px 72px;position:relative}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--vino)}
+h2{font-family:Cormorant,serif;font-weight:500;font-size:46px;line-height:1.1;margin:10px 0 8px}
+.sub{color:var(--grafito);font-size:16px;max-width:980px;margin-bottom:40px;line-height:1.55}
+.note{font-size:12.5px;color:var(--gris);margin-top:28px;line-height:1.5}
+.serif{font-family:Cormorant,serif;font-weight:500}
+/* identidad */
+.id-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.id-col h3{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--grafito);margin-bottom:18px;font-weight:600}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw div{width:128px}
+.sw i{display:block;height:96px;border:1px solid rgba(0,0,0,.06)}
+.sw b{display:block;font-size:13px;margin-top:8px;font-weight:600}
+.sw span{font-size:12px;color:var(--gris)}
+.typo{margin-top:34px;border-top:1px solid var(--piedra);padding-top:24px}
+.typo .row{display:flex;align-items:baseline;gap:22px;margin-bottom:12px}
+.typo .row span{font-size:12px;color:var(--gris);width:140px}
+.arrow-mid{display:flex;align-items:center;justify-content:center}
+/* sitemap */
+.tree{display:flex;flex-direction:column;align-items:center}
+.node{border:1px solid var(--piedra);background:#fff;padding:12px 16px;font-size:14px;text-align:center;min-width:150px}
+.node.root{background:var(--vino);color:#fff;border-color:var(--vino);font-weight:600;letter-spacing:.06em;padding:16px 28px}
+.lvl1{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;width:100%;margin-top:44px;position:relative}
+.lvl1::before{content:"";position:absolute;top:-22px;left:7%;right:7%;height:1px;background:var(--tinta)}
+.col{display:flex;flex-direction:column;gap:10px;position:relative}
+.col::before{content:"";position:absolute;top:-22px;left:50%;height:22px;width:1px;background:var(--tinta)}
+.col .node:first-child{background:var(--tinta);color:#fff;border-color:var(--tinta);font-weight:600}
+.col .node.sub2{font-size:12.5px;color:var(--grafito);background:var(--marfil);text-align:left}
+.col .node.new{border-left:3px solid var(--laton)}
+.legend{display:flex;gap:28px;font-size:13px;color:var(--grafito);margin-top:30px;align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px}
+.transv{margin-top:26px;display:flex;gap:12px;justify-content:center}
+.transv .node{background:var(--marfil);font-size:13px}
+/* seguridad A */
+.sec-a{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ctrl{border:1px solid var(--piedra);padding:20px 20px 18px;background:#fff;position:relative;min-height:190px}
+.ctrl .n{font-family:Cormorant,serif;font-size:30px;color:var(--vino);line-height:1}
+.ctrl h4{font-size:15.5px;margin:8px 0 8px;font-weight:600}
+.ctrl p{font-size:12.5px;color:var(--grafito);line-height:1.45}
+.ctrl .ev{position:absolute;right:16px;top:18px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--laton);font-weight:600}
+.layer-tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--tinta);padding:6px 12px;display:inline-block;margin:22px 0 12px}
+.layers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.layers > div{display:flex;flex-direction:column;gap:16px}
+.layers h5{font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:12px 14px;background:var(--vino);color:#fff;font-weight:600}
+.layers > div:nth-child(2) h5{background:var(--vino-osc)}
+.layers > div:nth-child(3) h5{background:var(--tinta)}
+.layers > div:nth-child(4) h5{background:var(--grafito)}
+/* arquitectura */
+svg text{font-family:InterB,sans-serif}
+/* tabla */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--tinta);color:#fff;text-align:left;padding:14px 16px;font-weight:600;letter-spacing:.04em}
+th.a{background:var(--vino)}th.b{background:var(--b)}
+td{padding:13px 16px;border-bottom:1px solid var(--piedra);vertical-align:top;line-height:1.45}
+td:first-child{font-weight:600;width:200px;background:var(--marfil)}
+.money{font-family:Cormorant,serif;font-size:40px;line-height:1}
+/* seo */
+.seo{display:grid;grid-template-columns:1fr 2.2fr 1fr;gap:28px;align-items:stretch}
+.seo .box{border:1px solid var(--piedra);padding:22px}
+.seo h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--vino);margin-bottom:14px}
+.seo li{list-style:none;font-size:13.5px;padding:8px 0;border-bottom:1px solid var(--piedra);color:var(--tinta)}
+.hub{display:flex;flex-direction:column;align-items:center;gap:18px}
+.pillar{background:var(--vino);color:#fff;padding:16px 26px;font-weight:600;text-align:center}
+.clusters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%}
+.cl{border:1px solid var(--piedra);padding:14px;font-size:12.5px;background:var(--marfil)}
+.cl b{display:block;font-size:13.5px;margin-bottom:6px;color:var(--tinta)}
+.links-row{display:flex;gap:12px;width:100%}
+.links-row div{flex:1;background:var(--tinta);color:#fff;font-size:12.5px;padding:12px 14px;text-align:center}
+/* roadmap */
+.gantt{display:grid;grid-template-columns:260px repeat(8,1fr);font-size:13px}
+.gantt .h{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);padding:8px 6px;border-bottom:1px solid var(--tinta);font-weight:600}
+.gantt .l{padding:12px 6px;border-bottom:1px solid var(--piedra);font-weight:500}
+.gantt .c{border-bottom:1px solid var(--piedra);border-left:1px dashed var(--piedra);position:relative}
+.bar{position:absolute;top:9px;bottom:9px;background:var(--vino)}
+.bar.b{background:var(--b)}
+.bar.g{background:var(--laton)}
+/* benchmark visual */
+.bm{display:grid;grid-template-columns:240px repeat(4,1fr);font-size:13.5px}
+.bm div{padding:12px 14px;border-bottom:1px solid var(--piedra)}
+.bm .hd{background:var(--tinta);color:#fff;font-weight:600}
+.bm .hd.ba{background:var(--vino)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.d-y{background:#3f6b4f}.d-p{background:var(--laton)}.d-n{background:#c9c2b6}
+</style></head>
+<body>
+
+<!-- D1 IDENTIDAD -->
+<figure id="d-identidad">
+  <div class="eyebrow">Identidad visual</div>
+  <h2>Evolución, no ruptura.</h2>
+  <p class="sub">Se conserva el logotipo, el vino institucional y la combinación serif + sans actuales. El naranja secundario se retira de la interfaz y se sustituye por un acento metálico discreto que eleva la percepción de prestigio.</p>
+  <div class="id-grid">
+    <div class="id-col">
+      <h3>Sitio actual (verificado en su hoja de estilos)</h3>
+      <div class="sw">
+        <div><i style="background:#891F03"></i><b>Vino</b><span>#891F03 · primario</span></div>
+        <div><i style="background:#F58226"></i><b>Naranja</b><span>#F58226 · secundario</span></div>
+        <div><i style="background:#1A1A1A"></i><b>Negro</b><span>#1A1A1A · texto</span></div>
+        <div><i style="background:#F5F3F1"></i><b>Marfil</b><span>#F5F3F1 · fondos</span></div>
+      </div>
+      <div class="typo">
+        <div class="row"><span>Titulares</span><b style="font-family:Georgia,serif;font-size:28px">Lora</b></div>
+        <div class="row"><span>Texto</span><b style="font-size:24px;font-weight:500">Inter</b></div>
+      </div>
+    </div>
+    <div class="id-col">
+      <h3>Propuesta</h3>
+      <div class="sw">
+        <div><i style="background:#891F03"></i><b>Vino</b><span>#891F03 · se conserva</span></div>
+        <div><i style="background:#5A1404"></i><b>Vino profundo</b><span>#5A1404 · fondos</span></div>
+        <div><i style="background:#1B1917"></i><b>Tinta</b><span>#1B1917 · texto</span></div>
+        <div><i style="background:#F6F3EE"></i><b>Marfil</b><span>#F6F3EE · fondos</span></div>
+        <div><i style="background:#E4DED4"></i><b>Piedra</b><span>#E4DED4 · líneas</span></div>
+        <div><i style="background:linear-gradient(135deg,#CBB48A,#A98A5B 55%,#8a6e45)"></i><b>Latón</b><span>#A98A5B · acento</span></div>
+      </div>
+      <div class="typo">
+        <div class="row"><span>Titulares</span><b class="serif" style="font-size:34px">Cormorant Garamond</b></div>
+        <div class="row"><span>Texto</span><b style="font-size:24px;font-weight:500">Inter</b><span style="width:auto">(se conserva)</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Cormorant Garamond e Inter son tipografías de licencia libre (SIL Open Font License). El logotipo no se modifica; cualquier ajuste al logotipo queda fuera del alcance y requiere aprobación de los socios.</p>
+</figure>
+
+<!-- D2 ARQUITECTURA DEL SITIO -->
+<figure id="d-sitemap">
+  <div class="eyebrow">Nueva arquitectura web</div>
+  <h2>Mapa del sitio propuesto.</h2>
+  <p class="sub">Catorce secciones organizadas en siete entradas de menú. El contenido nuevo (equipo, perfiles, experiencia, publicaciones, reconocimientos) se marca con filo dorado.</p>
+  <div class="tree">
+    <div class="node root">INICIO</div>
+    <div class="lvl1">
+      <div class="col"><div class="node">El despacho</div><div class="node sub2">Historia y trayectoria</div><div class="node sub2">Filosofía y valores</div><div class="node sub2 new">Socio director</div><div class="node sub2 new">Organigrama</div><div class="node sub2 new">Reconocimientos</div></div>
+      <div class="col"><div class="node">Equipo</div><div class="node sub2 new">Directorio con filtros</div><div class="node sub2 new">Perfil individual ×N</div><div class="node sub2 new">CV en PDF · vCard</div></div>
+      <div class="col"><div class="node">Áreas de práctica</div><div class="node sub2">8 páginas de área</div><div class="node sub2 new">Integrantes por área</div><div class="node sub2 new">Experiencia del área</div></div>
+      <div class="col"><div class="node">Experiencia</div><div class="node sub2 new">Asuntos relevantes</div><div class="node sub2 new">Sectores económicos</div><div class="node sub2 new">Empresas representadas*</div></div>
+      <div class="col"><div class="node">Publicaciones</div><div class="node sub2 new">Análisis</div><div class="node sub2 new">Actualización legislativa</div><div class="node sub2 new">Noticias del despacho</div></div>
+      <div class="col"><div class="node">Contacto</div><div class="node sub2">Formulario</div><div class="node sub2 new">Mapa y horarios</div><div class="node sub2 new">WhatsApp</div></div>
+      <div class="col"><div class="node">English</div><div class="node sub2">Versión espejo</div><div class="node sub2 new">Perfiles en inglés</div><div class="node sub2 new">Doing business in Mexico</div></div>
+    </div>
+    <div class="transv"><div class="node">Aviso de privacidad</div><div class="node">Términos de uso</div><div class="node">Mapa del sitio XML</div><div class="node">Política de cookies</div></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--tinta)"></i>Sección de menú</span><span><i style="background:var(--marfil);border:1px solid var(--piedra)"></i>Página existente que se rediseña</span><span><i style="background:var(--marfil);border-left:3px solid var(--laton)"></i>Contenido nuevo</span><span>* Solo con autorización de cada empresa</span></div>
+</figure>
+
+<!-- D3 SEGURIDAD PLAN A -->
+<figure id="d-seguridad-a">
+  <div class="eyebrow">Plan A · Esencial · $60,500 MXN + IVA</div>
+  <h2>Doce controles de seguridad, en cuatro capas.</h2>
+  <p class="sub">Cada control se entrega con evidencia verificable. La protección se organiza de afuera hacia adentro: red, servidor, aplicación y continuidad.</p>
+  <div class="layers">
+    <div><h5>1 · Perímetro y transporte</h5>
+      <div class="ctrl"><span class="ev">Evidencia</span><div class="n">01</div><h4>HTTPS con TLS actualizado</h4><p>Certificado válido, solo TLS 1.2/1.3 y redirección forzada a HTTPS.</p></div>
+      <div class="ctrl"><span class="ev">Evidencia</span><div class="n">02</div><h4>HSTS</h4><p>El navegador solo acepta conexiones cifradas con el dominio.</p></div>
+      <div class="ctrl"><span class="ev">Evidencia</span><div class="n">03</div><h4>Firewall de aplicaciones (WAF)</h4><p>Filtra ataques comunes y tráfico malicioso antes de llegar al sitio.</p></div>
+    </div>
+    <div><h5>2 · Servidor</h5>
+      <div class="ctrl"><span class="ev">Evidencia</span><div class="n">04</div><h4>Hosting administrado y aislado</h4><p>Migración desde hosting compartido a un entorno dedicado al sitio.</p></div>
+      <div class="ctrl"><span class="ev">Evidencia</span><div class="n">05</div><h4>Encabezados de seguridad</h4><p>CSP, X-Frame-Options, X-Content-Type-Options, Referrer y Permissions-Policy.</p></div>
+      <div class="ctrl"><span class="ev">Evidencia</span><div class="n">06</div><h4>Actualizaciones y parches</h4><p>WordPress, Blocksy y plugins al día, con ventana de mantenimiento.</p></div>
+    </div>
+    <div><h5>3 · Aplicación WordPress</h5>
+      <div class="ctrl"><span class="ev">Evidencia</span><div class="n">07</div><h4>Autenticación de dos factores</h4><p>2FA obligatorio para todas las cuentas con acceso al panel.</p></div>
+      <div class="ctrl"><span class="ev">Evidencia</span><div class="n">08</div><h4>Endurecimiento de WordPress</h4><p>Sin enumeración de usuarios, XML-RPC cerrado, edición de archivos desactivada.</p></div>
+      <div class="ctrl"><span class="ev">Evidencia</span><div class="n">09</div><h4>Protección de formularios</h4><p>Anti-bot, validación en servidor, límite de envíos y aviso de privacidad.</p></div>
+    </div>
+    <div><h5>4 · Vigilancia y continuidad</h5>
+      <div class="ctrl"><span class="ev">Evidencia</span><div class="n">10</div><h4>Escaneo de vulnerabilidades</h4><p>Revisión periódica de núcleo, tema y plugins con reporte.</p></div>
+      <div class="ctrl"><span class="ev">Evidencia</span><div class="n">11</div><h4>Logs y monitoreo</h4><p>Registro de accesos y cambios; alertas de disponibilidad.</p></div>
+      <div class="ctrl"><span class="ev">Evidencia</span><div class="n">12</div><h4>Respaldos cifrados</h4><p>Copias automáticas fuera del servidor, con prueba de restauración.</p></div>
+    </div>
+  </div>
+  <p class="note">Agrupación propuesta de los elementos de seguridad del Plan A en 12 controles (Logs y Monitoreo se integran en un solo control; la migración forma parte del control 04). Validar contra la numeración del documento original antes de la firma.</p>
+</figure>
+
+<!-- D4 ARQUITECTURA TÉCNICA -->
+<figure id="d-arquitectura">
+  <div class="eyebrow">Arquitectura</div>
+  <h2>Cómo se relacionan los componentes.</h2>
+  <p class="sub">Vino: componentes del Plan A. Azul pizarra: componentes que se agregan solo con el Plan B. Todo el tráfico pasa por el firewall antes de llegar al servidor.</p>
+  <svg viewBox="0 0 1256 560" width="1256" height="560">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#1B1917"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#3E5C6E"/></marker></defs>
+    <!-- usuarios -->
+    <g><rect x="0" y="210" width="170" height="120" fill="#F6F3EE" stroke="#E4DED4"/><text x="85" y="252" text-anchor="middle" font-size="15" font-weight="600">Visitantes</text><text x="85" y="274" text-anchor="middle" font-size="12.5" fill="#56514C">Clientes, prospectos,</text><text x="85" y="292" text-anchor="middle" font-size="12.5" fill="#56514C">buscadores</text></g>
+    <g><rect x="0" y="400" width="170" height="90" fill="#F6F3EE" stroke="#E4DED4"/><text x="85" y="440" text-anchor="middle" font-size="15" font-weight="600">Administradores</text><text x="85" y="462" text-anchor="middle" font-size="12.5" fill="#56514C">Acceso con 2FA</text></g>
+    <!-- WAF -->
+    <rect x="230" y="150" width="150" height="360" fill="#891F03"/>
+    <text x="305" y="300" text-anchor="middle" font-size="16" font-weight="600" fill="#fff">WAF</text><text x="305" y="322" text-anchor="middle" font-size="12" fill="#f3dcd4">Firewall de</text><text x="305" y="338" text-anchor="middle" font-size="12" fill="#f3dcd4">aplicaciones</text><text x="305" y="362" text-anchor="middle" font-size="12" fill="#f3dcd4">HTTPS · TLS · HSTS</text>
+    <line x1="170" y1="270" x2="226" y2="270" stroke="#1B1917" stroke-width="1.5" marker-end="url(#ar)"/>
+    <line x1="170" y1="445" x2="226" y2="445" stroke="#1B1917" stroke-width="1.5" marker-end="url(#ar)"/>
+    <!-- servidor -->
+    <rect x="440" y="40" width="470" height="480" fill="#fff" stroke="#1B1917" stroke-width="1.5"/>
+    <text x="460" y="70" font-size="12" letter-spacing="2" font-weight="600" fill="#56514C">HOSTING ADMINISTRADO Y AISLADO</text>
+    <rect x="460" y="90" width="430" height="120" fill="#5A1404"/><text x="480" y="122" font-size="16" font-weight="600" fill="#fff">Sitio institucional</text><text x="480" y="146" font-size="12.5" fill="#f1e3d8">WordPress + Blocksy (endurecido)</text><text x="480" y="166" font-size="12.5" fill="#f1e3d8">Bilingüe ES / EN · Perfiles · Publicaciones</text><text x="480" y="186" font-size="12.5" fill="#f1e3d8">Encabezados de seguridad · Parches</text>
+    <rect x="460" y="225" width="205" height="90" fill="#891F03"/><text x="476" y="258" font-size="14.5" font-weight="600" fill="#fff">Formulario de contacto</text><text x="476" y="280" font-size="12" fill="#f3dcd4">Anti-bot · validación</text><text x="476" y="297" font-size="12" fill="#f3dcd4">límite de envíos</text>
+    <rect x="685" y="225" width="205" height="90" fill="#891F03"/><text x="701" y="258" font-size="14.5" font-weight="600" fill="#fff">Logs y monitoreo</text><text x="701" y="280" font-size="12" fill="#f3dcd4">Accesos, cambios,</text><text x="701" y="297" font-size="12" fill="#f3dcd4">disponibilidad</text>
+    <rect x="460" y="330" width="430" height="170" fill="#E5ECEF" stroke="#3E5C6E" stroke-dasharray="6 4"/>
+    <text x="476" y="356" font-size="12" letter-spacing="2" font-weight="600" fill="#3E5C6E">PLAN B · MÓDULOS ADICIONALES</text>
+    <g font-size="13" fill="#1B1917">
+      <rect x="476" y="370" width="130" height="54" fill="#fff" stroke="#3E5C6E"/><text x="541" y="402" text-anchor="middle">Chatbot IA</text>
+      <rect x="616" y="370" width="130" height="54" fill="#fff" stroke="#3E5C6E"/><text x="681" y="394" text-anchor="middle">Base de</text><text x="681" y="411" text-anchor="middle">prospectos</text>
+      <rect x="756" y="370" width="118" height="54" fill="#fff" stroke="#3E5C6E"/><text x="815" y="394" text-anchor="middle">Login, roles</text><text x="815" y="411" text-anchor="middle">y permisos</text>
+      <rect x="476" y="432" width="196" height="54" fill="#fff" stroke="#3E5C6E"/><text x="574" y="464" text-anchor="middle">Agenda de citas</text>
+      <rect x="682" y="432" width="192" height="54" fill="#fff" stroke="#3E5C6E"/><text x="778" y="464" text-anchor="middle">Boletín informativo</text>
+    </g>
+    <line x1="380" y1="270" x2="456" y2="160" stroke="#1B1917" stroke-width="1.5" marker-end="url(#ar)"/>
+    <line x1="380" y1="300" x2="456" y2="270" stroke="#1B1917" stroke-width="1.5" marker-end="url(#ar)"/>
+    <line x1="380" y1="420" x2="456" y2="420" stroke="#3E5C6E" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arb)"/>
+    <!-- respaldos -->
+    <rect x="980" y="40" width="276" height="110" fill="#F6F3EE" stroke="#E4DED4"/><text x="1000" y="78" font-size="15" font-weight="600">Respaldos cifrados</text><text x="1000" y="100" font-size="12.5" fill="#56514C">Almacenamiento externo</text><text x="1000" y="118" font-size="12.5" fill="#56514C">al servidor · Plan A</text>
+    <line x1="910" y1="110" x2="976" y2="95" stroke="#1B1917" stroke-width="1.5" marker-end="url(#ar)"/>
+    <rect x="980" y="170" width="276" height="110" fill="#F6F3EE" stroke="#E4DED4"/><text x="1000" y="208" font-size="15" font-weight="600">Escaneo de vulnerabilidades</text><text x="1000" y="230" font-size="12.5" fill="#56514C">Reporte periódico · Plan A</text>
+    <line x1="976" y1="225" x2="914" y2="200" stroke="#1B1917" stroke-width="1.5" marker-end="url(#ar)"/>
+    <!-- externos B -->
+    <rect x="980" y="310" width="276" height="210" fill="#fff" stroke="#3E5C6E" stroke-dasharray="6 4"/>
+    <text x="1000" y="340" font-size="12" letter-spacing="2" font-weight="600" fill="#3E5C6E">SERVICIOS EXTERNOS · PLAN B</text>
+    <g font-size="13.5" fill="#1B1917"><text x="1000" y="372">Proveedor de modelo de IA (API)</text><text x="1000" y="400">Envío de correo / boletín</text><text x="1000" y="428">Calendario para citas</text><text x="1000" y="456">Llaves de API solo en servidor,</text><text x="1000" y="474">nunca en el navegador</text><text x="1000" y="500" fill="#56514C" font-size="12">Proveedores por seleccionar</text></g>
+    <line x1="894" y1="420" x2="976" y2="420" stroke="#3E5C6E" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arb)"/>
+  </svg>
+</figure>
+
+<!-- D5 SEGURIDAD PLAN B -->
+<figure id="d-seguridad-b">
+  <div class="eyebrow" style="color:var(--b)">Plan B · Ampliación funcional · $39,500 MXN + IVA (estimado)</div>
+  <h2>Controles adicionales para las nuevas funciones.</h2>
+  <p class="sub">El documento original no define un paquete propio de controles para el Plan B. Esta es una propuesta de controles <b>adicionales</b> que se suman a los 12 del Plan A, porque las nuevas funciones introducen cuentas de usuario, datos de prospectos e integraciones externas.</p>
+  <div class="sec-a" id="secb"></div>
+  <p class="note">Ninguno de estos controles constituye una certificación ni una garantía absoluta de seguridad. Su alcance final, costo y proveedores deben validarse al definir el Plan B.</p>
+</figure>
+
+<!-- D6 SEO -->
+<figure id="d-seo">
+  <div class="eyebrow">SEO y GEO</div>
+  <h2>Cómo se organiza el contenido para posicionar.</h2>
+  <p class="sub">Cada área de práctica funciona como página pilar, enlazada con los perfiles de quienes la integran, las fichas de experiencia y las publicaciones del tema. Así, buscadores y sistemas de respuesta con IA entienden quién es experto en qué.</p>
+  <div class="seo">
+    <div class="box"><h4>SEO técnico</h4><ul><li>Sitemap XML por idioma</li><li>hreflang ES / EN</li><li>URLs limpias y canónicas</li><li>Velocidad: imágenes WebP, caché</li><li>Datos estructurados: LegalService, Person, Article, Organization</li><li>Search Console y analítica</li></ul></div>
+    <div class="hub">
+      <div class="pillar">Página pilar · Área de práctica (ej. Energía y Minería)</div>
+      <div class="clusters">
+        <div class="cl"><b>Perfiles</b>Abogados del área con schema Person y formación</div>
+        <div class="cl"><b>Experiencia</b>Fichas anonimizadas del área y sector</div>
+        <div class="cl"><b>Publicaciones</b>Análisis y actualizaciones del tema</div>
+        <div class="cl"><b>Preguntas frecuentes</b>Respuestas breves y citables</div>
+      </div>
+      <div class="links-row"><div>Enlazado interno bidireccional</div><div>Autor visible en cada artículo</div><div>Versión en inglés equivalente</div></div>
+    </div>
+    <div class="box"><h4>SEO local y GEO</h4><ul><li>Google Business Profile verificado</li><li>NAP idéntico en todo el sitio</li><li>Reseñas gestionadas con ética profesional</li><li>Directorios jurídicos relevantes</li><li>Textos claros, fechados y firmados</li><li>Fuentes y normas citadas con precisión</li></ul></div>
+  </div>
+  <p class="note">El posicionamiento depende de la competencia, del contenido que publique el despacho y de los algoritmos de cada buscador; no se garantiza ninguna posición específica.</p>
+</figure>
+
+<!-- D7 ROADMAP -->
+<figure id="d-roadmap">
+  <div class="eyebrow">Implementación</div>
+  <h2>Ruta de implementación sugerida.</h2>
+  <p class="sub">Cronograma de referencia en semanas. Plan A se ejecuta primero; Plan B puede iniciar una vez publicado el nuevo sitio. Duraciones a confirmar en la propuesta económica.</p>
+  <div class="gantt" id="gantt"></div>
+  <div class="legend"><span><i style="background:var(--vino)"></i>Plan A</span><span><i style="background:var(--laton)"></i>Insumos del despacho</span><span><i style="background:var(--b)"></i>Plan B (opcional)</span></div>
+</figure>
+
+<script>
+const B=[
+ ['B1','Autenticación y control de acceso','Login con contraseñas robustas; 2FA obligatorio para roles internos.'],
+ ['B2','Protección de cuentas','Límite de intentos, bloqueo temporal y recuperación segura de contraseña.'],
+ ['B3','Gestión de roles','Mínimo privilegio: cada rol ve y edita solo lo necesario.'],
+ ['B4','Datos de prospectos','Acceso restringido, cifrado de campos sensibles, retención definida y aviso de privacidad.'],
+ ['B5','Formularios ampliados','Validación en servidor, anti-bot y doble confirmación en boletín y agenda.'],
+ ['B6','Información con el asistente IA','Aviso al usuario, minimización de datos y configuración de no retención cuando el proveedor lo permita.'],
+ ['B7','Límites de uso del chatbot','Tope de mensajes y costo, temas acotados y aviso de que no sustituye asesoría.'],
+ ['B8','Integraciones y API','Llaves solo en servidor, permisos mínimos, rotación y webhooks verificados.'],
+ ['B9','Registro de actividad','Bitácora de accesos, cambios de rol y exportaciones de datos.'],
+ ['B10','Respaldos ampliados','Inclusión de base de prospectos y citas, con prueba de restauración.'],
+ ['B11','Gestión de sesiones','Expiración por inactividad, cookies seguras y cierre de sesión remoto.'],
+ ['B12','Accesos no autorizados','Reglas WAF para nuevos endpoints y alertas ante patrones anómalos.']];
+document.getElementById('secb').innerHTML=B.map(b=>`<div class="ctrl" style="border-top:3px solid var(--b)"><span class="ev" style="color:var(--b)">Adicional</span><div class="n" style="color:var(--b)">${b[0]}</div><h4>${b[1]}</h4><p>${b[2]}</p></div>`).join('');
+const G=[['Diagnóstico y entrevistas',0,1,''],['Entrega de fotos, CV y textos',1,3,'g'],['Diseño visual (aprobación)',1,3,''],['Migración a hosting aislado',2,1,''],['Desarrollo en WordPress + Blocksy',3,3,''],['Controles de seguridad 1–12',3,4,''],['Contenido bilingüe y SEO',4,3,''],['Pruebas, evidencias y publicación',7,1,''],['Plan B: chatbot, login, agenda',8,0,'b']];
+const W=8;let h='<div class="h">Actividad</div>'+Array.from({length:W},(_,i)=>`<div class="h">Sem ${i+1}</div>`).join('');
+G.forEach(g=>{h+=`<div class="l">${g[0]}</div>`;for(let i=0;i<W;i++){let bar='';if(i===g[1]&&g[2]>0)bar=`<div class="bar ${g[3]}" style="left:4px;width:calc(${g[2]*100}% - 8px)"></div>`;h+=`<div class="c">${bar}</div>`}});
+G[8]&&(h=h.replace(/(<div class="l">Plan B[^<]*<\/div>)((?:<div class="c"><\/div>){8})/,'$1<div class="c" style="grid-column:span 8"><div class="bar b" style="left:4px;right:4px;display:flex;align-items:center;padding-left:12px;color:#fff;font-size:12px">Posterior a la publicación · cronograma propio</div></div>'));
+document.getElementById('gantt').innerHTML=h;
+</script>
+</body></html>
