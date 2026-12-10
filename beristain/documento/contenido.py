@@ -20,7 +20,7 @@ a(('h1', 'Resumen ejecutivo'))
 a(('p', 'Beristain + Asociados cuenta hoy con un sitio web reciente, bien orientado a la captación de asuntos (“Plantear mi caso”) y con una base técnica razonable: WordPress con el tema Blocksy, versión en inglés, sitemap y datos estructurados básicos. Sin embargo, el sitio todavía no presenta a las personas que integran el despacho, no muestra experiencia ni publicaciones y no expone controles de seguridad visibles como HSTS o encabezados de seguridad.'))
 a(('p', 'Esta versión de la propuesta trabaja directamente sobre la maqueta anterior y la lleva a un nivel de presentación comercial. Se plantea un concepto creativo propio, **Arquitectura del criterio**, que conserva la identidad de la firma y la expresa con composición editorial, fotografía de arquitectura y elementos gráficos inspirados en el lenguaje jurídico. Se diseñaron quince vistas en escritorio y móvil, se integró un asistente con inteligencia artificial con nombre e identidad propios (**Atrio**) y se documentó la seguridad con evidencia por control.'))
 a(('p', 'La propuesta se presenta como un solo plan:'))
-a(('kpis', [('$60,500', 'MXN + IVA · Plan A · Renovación integral'), ('15', 'Vistas en escritorio y móvil'), ('Atrio', 'Asistente con IA incluido'), ('12 + 8', 'Controles de seguridad con evidencia')]))
+a(('kpis', [('$60,500', 'MXN · precio fijo · Plan A · Renovación integral'), ('15', 'Vistas en escritorio y móvil'), ('Atrio', 'Asistente con IA incluido'), ('12 + 8', 'Controles de seguridad con evidencia')]))
 a(('bul', ['**Diseño y experiencia:** concepto creativo, UX/UI y rediseño de todas las vistas: inicio, despacho, socio director, directorio, perfiles, organigrama, áreas, experiencia, publicaciones con detalle de artículo, reconocimientos, contacto, aviso de privacidad y tarjeta con QR.',
            '**Asistente con IA Atrio:** disponible en todas las páginas, con preguntas sugeridas según la sección, respuestas basadas solo en información pública autorizada, canalización a un abogado y aviso visible de que no constituye asesoría jurídica.',
            '**Seguridad:** 12 controles para el sitio y 8 para el asistente, cada uno con qué protege, cómo se implementa, qué riesgo reduce y qué evidencia se entrega.',
@@ -34,7 +34,7 @@ a(('p', 'Antes de rediseñar se revisó la primera versión de la maqueta (once 
 a(('table', ['Aspecto', 'Hallazgo en la versión anterior', 'Mejora aplicada en esta versión'], [
     ['Lo bien resuelto', 'Identidad respetada (vino, logotipo, fotografías propias). Contenido basado solo en información pública. Pendientes rotulados. Perfil con estructura completa. Tarjeta con QR funcional.', 'Se conservan todos estos criterios como base.'],
     ['Lo que faltaba', 'Socio director, organigrama, reconocimientos, detalle de artículo y aviso de privacidad no tenían vista propia. Sin buscador institucional. Sin estados del asistente.', 'Quince vistas independientes, buscador institucional (Ctrl K), ocho estados del asistente y vista de seguridad para la propuesta.'],
-    ['Inconsistencias', 'Las vistas compartían la misma composición (encabezado oscuro + cuadrícula). El asistente se presentaba como una vista aparte, no integrado al recorrido. Se mezclaban planes y precios.', 'Composición distinta por vista, asistente presente en todas las páginas y un solo plan: Plan A — $60,500 MXN + IVA.'],
+    ['Inconsistencias', 'Las vistas compartían la misma composición (encabezado oscuro + cuadrícula). El asistente se presentaba como una vista aparte, no integrado al recorrido. Se mezclaban planes y precios.', 'Composición distinta por vista, asistente presente en todas las páginas y un solo plan: Plan A — $60,500 MXN.'],
     ['Integración de IA', 'Chatbot genérico, sin nombre, sin reglas visibles ni explicación de funcionamiento.', 'Atrio: nombre, símbolo, tono, preguntas por sección, flujo de recuperación con fuente y seis límites explícitos.'],
     ['Representación de la seguridad', '24 controles en dos bloques; difícil de leer para los socios y con lenguaje técnico en el sitio público.', 'Sección pública no técnica “Confianza, privacidad y seguridad digital” y, en la propuesta, 12 + 8 controles con evidencia.'],
     ['Móvil', 'Solo tres vistas móviles. Barra inferior limitada a llamar y escribir.', 'Siete vistas móviles, incluido el asistente, y barra fija con Llamar, Atrio, Buscar y Escribir.'],
@@ -337,7 +337,7 @@ a(('pb',))
 
 # ---------------------------------------------------------------- 10 PLUS
 a(('h1', '10. Funciones plus'))
-a(('p', 'Funciones que distinguen al sitio. Cada una se clasifica como incluida en los $60,500 MXN + IVA o como recomendación futura, que no forma parte de esta propuesta.'))
+a(('p', 'Funciones que distinguen al sitio. Cada una se clasifica como incluida en los $60,500 MXN o como recomendación futura, que no forma parte de esta propuesta.'))
 a(('table', ['', 'Función', 'Qué incluye el Plan A', 'Recomendación futura (no incluida)'], [
     ['A', 'Navegación inteligente', '**Incluida.** Menú numerado, menú índice a pantalla completa, folio de sección, barra de progreso y rutas “¿Cómo llega usted?” según la necesidad del visitante.', '—'],
     ['B', 'Buscador institucional', '**Incluido.** Búsqueda en abogados, áreas, publicaciones y páginas (Ctrl K y botón “Buscar”), con opción de preguntar a Atrio.', 'Búsqueda dentro del texto completo de documentos PDF.'],
@@ -395,8 +395,8 @@ a(('pb',))
 
 # ---------------------------------------------------------------- 13 INVERSIÓN
 a(('h1', '13. Inversión'))
-a(('kpis', [('$60,500 MXN + IVA', 'Plan A — Renovación integral · único plan')]))
-a(('p', 'La inversión cubre el diseño, el desarrollo, la IA, la seguridad, el SEO, las pruebas, la capacitación y la publicación. La siguiente distribución es interna y referencial: muestra cómo se compone el precio, no son módulos que se contraten por separado.'))
+a(('kpis', [('$60,500 MXN', 'Plan A — Renovación integral · precio fijo, único plan')]))
+a(('p', 'El precio es fijo y total: $60,500 MXN. Cubre el diseño, el desarrollo, la IA, la seguridad, el SEO, las pruebas, la capacitación y la publicación. La siguiente distribución es interna y referencial: muestra cómo se compone el precio, no son módulos que se contraten por separado.'))
 a(('img', I + 'diagrama_inversion.jpg', 'Distribución interna de la inversión del Plan A.', 16.5))
 a(('table', ['Componente', 'Monto (MXN)'], [
     ['UX/UI, concepto creativo y prototipo', '$9,500'],
@@ -408,7 +408,7 @@ a(('table', ['Componente', 'Monto (MXN)'], [
     ['Pruebas y control de calidad', '$3,000'],
     ['Capacitación', '$2,000'],
     ['Implementación, migración y publicación', '$3,000'],
-    ['**Total Plan A**', '**$60,500 + IVA**'],
+    ['**Total Plan A**', '**$60,500 MXN**'],
 ], [78, 22]))
 a(('h2', '13.1 Implementación incluida y operación recurrente'))
 a(('p', 'La implementación está incluida. La operación del sitio y del asistente requiere servicios de terceros con costo recurrente, que el despacho paga directamente al proveedor elegido. No se promete uso ilimitado del asistente.'))
@@ -455,7 +455,7 @@ a(('table', ['Verificación', 'Estado', 'Dónde'], [
     ['Los 12 controles están documentados', 'Cumplido', 'Sección 8.3 (protege, implementa, reduce, evidencia)'],
     ['Se incluye la seguridad del chatbot', 'Cumplido', 'Sección 8.4 (8 controles)'],
     ['Plan A es el único plan', 'Cumplido', 'Capítulos 11 y 13'],
-    ['Precio exacto: $60,500 MXN + IVA', 'Cumplido', 'Resumen y capítulo 13'],
+    ['Precio fijo total: $60,500 MXN', 'Cumplido', 'Resumen y capítulo 13'],
     ['No se cobran módulos adicionales', 'Cumplido', 'IA y seguridad incluidas; distribución interna'],
     ['Costos recurrentes de terceros identificados', 'Cumplido', 'Sección 13.1'],
     ['Diseño consistente', 'Cumplido', 'Un sistema visual con composición propia por vista'],

@@ -12,7 +12,7 @@ B = []
 a = B.append
 
 a(('h1', '1. Qué se implementa'))
-a(('p', 'Renovación integral del sitio institucional de Beristain + Asociados, incluida en el Plan A por **$60,500 MXN + IVA**. El sitio conserva WordPress y el tema Blocksy actuales; se rediseña completo, se migra a un hosting aislado y se agregan el asistente con IA Atrio y los controles de seguridad.'))
+a(('p', 'Renovación integral del sitio institucional de Beristain + Asociados, incluida en el Plan A por **$60,500 MXN**. El sitio conserva WordPress y el tema Blocksy actuales; se rediseña completo, se migra a un hosting aislado y se agregan el asistente con IA Atrio y los controles de seguridad.'))
 a(('table', ['Bloque', 'Alcance técnico'], [
     ['Vistas', '15 vistas: inicio, despacho, socio director, directorio, perfil individual, organigrama, áreas, experiencia, publicaciones y detalle de artículo, reconocimientos, contacto, aviso de privacidad, tarjeta QR, versión móvil y asistente.'],
     ['Contenidos administrables', 'Tipos de contenido para abogados, áreas, fichas de experiencia, publicaciones y reconocimientos, con campos estructurados y relaciones (área ↔ abogados ↔ experiencia ↔ publicaciones).'],

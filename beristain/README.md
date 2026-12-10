@@ -2,7 +2,7 @@
 
 Concepto "Arquitectura del criterio", prototipo navegable, maquetas, asistente con IA (Atrio), seguridad y documento ejecutivo (revisión del 10 de diciembre de 2026).
 
-**Plan A — Renovación integral: $60,500 MXN + IVA.** Único plan. Incluye UX/UI, rediseño de las 15 vistas, perfiles, organigrama, áreas, experiencia, publicaciones, contacto, tarjetas QR, asistente con IA, 12 controles de seguridad del sitio y 8 del asistente, SEO, responsive, pruebas, capacitación, implementación y publicación. Los costos recurrentes de terceros (hosting, dominio, consumo de API de IA, correo, licencias) se pagan aparte al proveedor.
+**Plan A — Renovación integral: $60,500 MXN, precio fijo.** Único plan. Incluye UX/UI, rediseño de las 15 vistas, perfiles, organigrama, áreas, experiencia, publicaciones, contacto, tarjetas QR, asistente con IA, 12 controles de seguridad del sitio y 8 del asistente, SEO, responsive, pruebas, capacitación, implementación y publicación. Los costos recurrentes de terceros (hosting, dominio, consumo de API de IA, correo, licencias) se pagan aparte al proveedor.
 
 | Entregable | Ruta |
 |---|---|
