@@ -476,3 +476,54 @@ nav.main a.btn,nav.main a.btn:hover{color:#fff;border-bottom:none}
   .map{height:360px}
   .map .card{left:16px;right:16px;bottom:16px;max-width:none}
 }
+
+/* --- Asistente IA, agenda, acceso --- */
+.chat-fab{position:fixed;right:28px;bottom:28px;z-index:50;display:flex;align-items:center;gap:12px;background:var(--tinta);color:#fff;padding:10px 20px 10px 10px;border-radius:40px;box-shadow:0 12px 30px rgba(27,25,23,.3);font-size:13.5px}
+.chat-fab img{width:40px;height:40px;border-radius:50%;background:#fff;padding:3px;object-fit:contain}
+.ai-grid{display:grid;grid-template-columns:6fr 5fr;gap:80px;align-items:center}
+.chat{border:1px solid var(--piedra);box-shadow:0 30px 60px rgba(27,25,23,.14);background:#fff;max-width:460px;justify-self:end;width:100%}
+.chat-h{display:flex;align-items:center;gap:12px;background:var(--tinta);color:#fff;padding:16px 18px}
+.chat-h img{width:38px;height:38px;border-radius:50%;background:#fff;padding:3px;object-fit:contain}
+.chat-h b{display:block;font-size:14.5px}.chat-h span{font-size:12px;color:rgba(255,255,255,.6)}
+.chat-h i{margin-left:auto;font-style:normal;font-size:20px;color:rgba(255,255,255,.6)}
+.chat-notice{font-size:11.5px;color:#6f5a37;background:#FBF8F2;border-bottom:1px solid #eadfca;padding:10px 18px}
+.chat-b{padding:20px 18px;display:flex;flex-direction:column;gap:12px;background:var(--marfil);min-height:330px}
+.msg{max-width:86%;padding:12px 14px;font-size:14px;line-height:1.5}
+.msg.bot{background:#fff;border:1px solid var(--piedra);align-self:flex-start}
+.msg.user{background:var(--vino);color:#fff;align-self:flex-end}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick span{border:1px solid var(--vino);color:var(--vino);font-size:12.5px;padding:7px 12px;background:#fff}
+.chat-i{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-top:1px solid var(--piedra);font-size:13.5px;color:var(--gris)}
+.chat-i i{width:34px;height:34px;background:var(--vino);display:inline-block;clip-path:polygon(25% 20%,85% 50%,25% 80%,35% 50%)}
+.agenda{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:28px}
+.agenda > div{background:#fff;border:1px solid var(--piedra);padding:28px}
+.agenda label{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+.ag-opt{border:1px solid var(--piedra);padding:11px 14px;font-size:14px;margin-bottom:8px}
+.ag-opt.on{border-color:var(--vino);color:var(--vino);background:#fbf3f0;font-weight:500}
+.ag-row{display:flex;gap:8px}.ag-row .ag-opt{flex:1;text-align:center}
+.cal-h{display:flex;justify-content:space-between;font-family:var(--serif);font-size:22px;margin-bottom:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13.5px}
+.cal b{font-size:11px;color:var(--gris);font-weight:600}
+.cal span{padding:9px 0}
+.cal span.off{color:#c9c2b6}
+.cal span.on{background:var(--vino);color:#fff}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots span{border:1px solid var(--piedra);text-align:center;padding:10px;font-size:14px}
+.slots span.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.slots span.off{color:#c9c2b6;text-decoration:line-through}
+.inp-s{border:1px solid var(--piedra);padding:11px 14px;font-size:13.5px;color:var(--gris);margin-bottom:8px}
+.roles{width:100%;border-collapse:collapse;margin-top:30px;font-size:13.5px}
+.roles th{background:var(--tinta);color:#fff;text-align:left;padding:11px 12px;font-weight:600;font-size:12px;letter-spacing:.06em}
+.roles td{padding:11px 12px;border-bottom:1px solid var(--piedra)}
+.roles td:first-child{font-weight:600}
+.login{background:var(--marfil);border:1px solid var(--piedra);padding:44px;max-width:440px;justify-self:end;width:100%}
+.login label{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:26px 0 10px}
+.otp{display:flex;gap:8px}
+.otp span{flex:1;height:54px;background:#fff;border:1px solid var(--piedra);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:26px}
+@media (max-width:760px){
+  .chat-fab{right:16px;bottom:64px;padding:6px}
+  .chat-fab span{display:none}
+  .ai-grid,.agenda{grid-template-columns:1fr;gap:28px}
+  .login{padding:28px}
+}
+body.en-asistente .chat-fab{display:none}

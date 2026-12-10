@@ -13,12 +13,13 @@ a = B.append
 a(('h1', 'Resumen ejecutivo'))
 a(('p', 'Beristain + Asociados cuenta hoy con un sitio web reciente, bien orientado a la captación de asuntos (“Plantear mi caso”) y con una base técnica razonable: WordPress con el tema Blocksy, versión en inglés, sitemap y datos estructurados básicos. Sin embargo, el sitio todavía no presenta a las personas que integran el despacho, no muestra experiencia ni publicaciones y no expone controles de seguridad visibles como HSTS o encabezados de seguridad.'))
 a(('p', 'Frente a las firmas de referencia del mercado mexicano, la mayor brecha no es estética sino de contenido institucional: directorio de abogados con filtros, perfiles individuales completos, experiencia por sector y una sección editorial activa. Estos elementos son los que un director jurídico, un inversionista extranjero o un consejo de administración revisan antes de contratar a un despacho.'))
-a(('p', 'Esta propuesta conserva la identidad de la firma (logotipo, vino institucional y estructura serif + sans) y la eleva a un lenguaje editorial más sobrio, con un acento metálico discreto. Incluye diez vistas de alta fidelidad y un prototipo navegable, además de dos planes de implementación separados:'))
-a(('kpis', [('$60,500', 'Plan A · Esencial · MXN + IVA'), ('$39,500', 'Plan B · Ampliación · MXN + IVA (estimado)'), ('12', 'Controles de seguridad con evidencia (Plan A)'), ('10', 'Vistas diseñadas (escritorio y móvil)')]))
-a(('bul', ['Plan A — Esencial: rediseño sobre WordPress y Blocksy actuales, hosting administrado y aislado, migración y 12 controles de seguridad con evidencia.',
-           'Plan B — Ampliación funcional y tecnológica (opcional): chatbot con IA, base de prospectos, inicio de sesión, roles y permisos, boletín y agenda de citas, con controles de seguridad adicionales propuestos.',
-           'Recomendación: contratar el Plan A como base y decidir el Plan B una vez publicado el nuevo sitio y entregado el contenido del equipo.']))
-a(('note', 'Material de trabajo: las maquetas son una propuesta visual y un prototipo conceptual. No son un sitio en producción. Los datos del despacho provienen exclusivamente de su sitio actual; todo lo marcado como “pendiente” requiere información o autorización de los socios.'))
+a(('p', 'Esta propuesta conserva la identidad de la firma (logotipo, vino institucional y estructura serif + sans) y la eleva a un lenguaje editorial más sobrio, con un acento metálico discreto. Incluye once vistas de alta fidelidad y un prototipo navegable. La inversión es única e integra todo el alcance solicitado:'))
+a(('kpis', [('$60,500', 'Inversión total · MXN + IVA'), ('24', 'Controles de seguridad con evidencia'), ('IA', 'Asistente virtual incluido'), ('11', 'Vistas diseñadas (escritorio y móvil)')]))
+a(('bul', ['Sitio institucional rediseñado sobre WordPress y Blocksy actuales: despacho, socio director, directorio, perfiles con CV, áreas, experiencia, publicaciones, contacto, versión en inglés y tarjeta con QR.',
+           'Funciones avanzadas: asistente virtual con inteligencia artificial (chatbot), base de datos de prospectos, inicio de sesión del equipo, roles y permisos, boletín informativo y agenda de citas.',
+           'Seguridad integral: 12 controles base (hosting aislado, migración, HTTPS/TLS, HSTS, 2FA, parches, WAF, escaneo, respaldos cifrados, logs y monitoreo, formularios, endurecimiento y encabezados) más 12 controles para las funciones avanzadas, todos con evidencia.',
+           'SEO técnico, local, bilingüe y GEO para buscadores y sistemas de respuesta con IA.']))
+a(('note', 'Material de trabajo: las maquetas son una propuesta visual y un prototipo conceptual; el asistente, la agenda y el acceso del equipo se muestran como diseño, no como funciones operando. No son un sitio en producción. Los datos del despacho provienen exclusivamente de su sitio actual; todo lo marcado como “pendiente” requiere información o autorización de los socios.'))
 a(('pb',))
 
 # ---------------------------------------------------------------- 1 DIAGNÓSTICO
@@ -43,7 +44,7 @@ a(('table', ['Aspecto', 'Situación actual verificada', 'Valoración'], [
     ['Versión móvil', 'Diseño adaptable con menú hamburguesa. El titular del hero ocupa casi toda la primera pantalla y los botones quedan bajo el pliegue.', 'Actualizar'],
     ['Velocidad (observada)', 'Inicio: 23 solicitudes y ~460 KB transferidos; DOMContentLoaded ≈ 1.6 s y carga ≈ 2.0 s desde nuestro entorno de prueba. Imágenes en WebP con tamaños adaptables.', 'Bueno; mantener'],
     ['SEO', 'Título y meta descripción, canonical, hreflang, Open Graph, JSON-LD (LocalBusiness y WebSite), sitemap y robots.txt correctos. Un solo H1. Faltan páginas de personas, contenido editorial y datos estructurados de abogados y servicios.', 'Conservar base; ampliar'],
-    ['Seguridad visible', 'HTTP redirige a HTTPS (301). No se observaron HSTS, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy ni Permissions-Policy. El código público expone la versión de WordPress y la API REST lista públicamente una cuenta de usuario (nombre e identificador). XML-RPC responde con un código de rechazo (406).', 'Atender en Plan A'],
+    ['Seguridad visible', 'HTTP redirige a HTTPS (301). No se observaron HSTS, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy ni Permissions-Policy. El código público expone la versión de WordPress y la API REST lista públicamente una cuenta de usuario (nombre e identificador). XML-RPC responde con un código de rechazo (406).', 'Atender en el proyecto'],
 ], [18, 62, 20]))
 a(('note', 'Limitaciones: las mediciones se hicieron desde un entorno en la nube con un proxy de inspección, por lo que no fue posible verificar de forma independiente el emisor y la vigencia del certificado TLS. Los tiempos de carga varían según red y ubicación. Google Tag Manager no se cargó durante la medición.'))
 a(('img', I + 'actual_movil_par.jpg', 'Sitio actual en móvil: inicio y “La firma”.', 11))
@@ -103,7 +104,7 @@ a(('table', ['Elemento', 'Situación actual verificable', 'Referencia de otras f
     ['Experiencia', 'Menciones generales.', 'Reconocimientos y cifras de trayectoria (Basham, Cuesta Campos).', 'Fichas anonimizadas por tipo de asunto y sector; logotipos solo con autorización.', 'Prueba de experiencia sin vulnerar confidencialidad.'],
     ['SEO', 'Base técnica correcta (meta, hreflang, JSON-LD, sitemap).', 'Contenido profundo por persona y por tema.', 'Datos estructurados de personas y servicios; páginas pilar; contenido bilingüe.', 'Mayor visibilidad orgánica y en respuestas de IA.'],
     ['Contacto', 'Formulario, teléfonos, dirección.', 'Oficinas con dirección y teléfono en pie (Creel, Galicia).', 'Agregar correo, WhatsApp, horario y mapa; protección anti-bot.', 'Menos fricción para iniciar la relación.'],
-    ['Seguridad', 'HTTPS sí; sin encabezados de seguridad observados; usuario expuesto en API.', 'Aviso de correo sospechoso (Galicia).', '12 controles del Plan A con evidencia.', 'Protección reputacional y de información.'],
+    ['Seguridad', 'HTTPS sí; sin encabezados de seguridad observados; usuario expuesto en API.', 'Aviso de correo sospechoso (Galicia).', '24 controles de seguridad con evidencia.', 'Protección reputacional y de información.'],
     ['Experiencia móvil', 'Adaptable; hero ocupa la primera pantalla.', 'Menús compactos y perfiles adaptados.', 'Hero compacto, barra fija “Llamar / Escribir”, tarjetas de abogado a dos columnas.', 'Atención inmediata desde el celular.'],
 ], [12, 20, 22, 26, 20]))
 a(('pb',))
@@ -133,7 +134,7 @@ a(('pb',))
 
 # ---------------------------------------------------------------- 5-6 VISTAS
 a(('h1', '5. Descripción de las vistas y maquetas visuales'))
-a(('p', 'Se diseñaron diez vistas independientes, coherentes entre sí, en un prototipo navegable (carpeta “prototipo”, archivo index.html). Las capturas siguientes se tomaron del prototipo a 1440 px de ancho en escritorio y 390 px en móvil. Fotografías de ambientes: imágenes que el despacho ya usa en su sitio. Retratos: siluetas neutras rotuladas como pendientes, para no inventar identidades.'))
+a(('p', 'Se diseñaron once vistas independientes, coherentes entre sí, en un prototipo navegable (carpeta “prototipo”, archivo index.html). Las capturas siguientes se tomaron del prototipo a 1440 px de ancho en escritorio y 390 px en móvil. Fotografías de ambientes: imágenes que el despacho ya usa en su sitio. Retratos: siluetas neutras rotuladas como pendientes, para no inventar identidades.'))
 a(('img', I + 'vista01_inicio_escritorio_pantalla.jpg', 'Vista 1 · Primera pantalla de la página principal.', 16.5))
 
 VIEWS = [
@@ -156,7 +157,7 @@ VIEWS = [
      'Filtros por tipo de asunto (corporativo, económico, fiscal, social, público y político, jurídico relevante), fichas con materia, sector, rol del despacho y estado de publicación (anonimizado o autorizado), sectores económicos y espacio para logotipos autorizados.',
      'Muestra experiencia sin revelar información confidencial. Las fichas presentan la estructura; su contenido lo redacta y valida el despacho.'),
     ('Vista 7 · Publicaciones y actualidad jurídica', 'vista07_publicaciones', 2,
-     'Artículo destacado, listado editorial con categoría y área, filtros laterales y módulo de boletín identificado como Plan B. Los títulos son temas sugeridos alineados a las áreas del despacho.',
+     'Artículo destacado, listado editorial con categoría y área, filtros laterales y módulo de suscripción al boletín. Los títulos son temas sugeridos alineados a las áreas del despacho.',
      'Construye autoridad, alimenta el SEO y da contenido a los perfiles.'),
     ('Vista 8 · Contacto y ubicación', 'vista08_contacto', 1,
      'Dirección, teléfonos, correo, WhatsApp y horario (los tres últimos pendientes), formulario con consentimiento de aviso de privacidad y mapa (ilustrativo en el prototipo).',
@@ -183,40 +184,38 @@ a(('p', '**Qué mejora aporta.** El primer pliegue muestra mensaje y acciones; e
 a(('img', I + 'vista10_movil_composicion.jpg', 'Vista 10 · Versión móvil: inicio, directorio y perfil (dos primeras pantallas de cada una).', 16.5))
 a(('pb',))
 
-# ---------------------------------------------------------------- 7 PLAN A
-a(('h1', '6. Funcionalidades del Plan A — Esencial'))
-a(('p', '**Inversión: $60,500 MXN + IVA.** Es el alcance base del proyecto.'))
-a(('table', ['Componente', 'Incluido en Plan A'], [
-    ['Rediseño', 'Rediseño del sitio sobre WordPress y el tema Blocksy actuales, conforme a las vistas de este documento.'],
+# ---------------------------------------------------------------- 6 FUNCIONALIDADES
+a(('h1', '6. Alcance y funcionalidades incluidas'))
+a(('p', '**Inversión total: $60,500 MXN + IVA.** Un solo proyecto que incluye el sitio institucional, las funciones avanzadas con inteligencia artificial y la seguridad de toda la plataforma.'))
+a(('h2', '6.1 Sitio institucional'))
+a(('table', ['Componente', 'Incluido'], [
+    ['Rediseño', 'Rediseño completo sobre WordPress y el tema Blocksy actuales, conforme a las vistas de este documento.'],
+    ['Secciones', 'Inicio, El despacho, Socio director, Nuestro equipo, Perfiles individuales, Organigrama, Áreas de práctica, Experiencia y asuntos relevantes, Empresas representadas, Publicaciones, Reconocimientos, Contacto y ubicación, Aviso de privacidad y versión en inglés.'],
+    ['Perfiles', 'Fotografía, cargo, semblanza, trayectoria, formación, especialidades, áreas, idiomas, experiencia, sectores, asuntos representativos, reconocimientos, publicaciones, CV en PDF, vCard, correo y contacto.'],
+    ['Directorio', 'Filtros por área de práctica, cargo e idioma; búsqueda por nombre y A–Z.'],
+    ['Tarjeta profesional', 'Diseño de frente y reverso con código QR al perfil individual.'],
     ['Infraestructura', 'Hosting administrado y aislado; migración del sitio actual.'],
-    ['Cifrado', 'HTTPS y TLS actualizado; HSTS.'],
-    ['Accesos', 'Autenticación de dos factores para administradores.'],
-    ['Mantenimiento', 'Actualizaciones y parches.'],
-    ['Protección', 'Firewall de aplicaciones (WAF); protección de formularios; endurecimiento de WordPress; encabezados de seguridad.'],
-    ['Vigilancia', 'Escaneo periódico de vulnerabilidades; logs; monitoreo.'],
-    ['Continuidad', 'Respaldos cifrados.'],
-    ['Evidencia', 'Evidencias de los 12 controles de seguridad.'],
+    ['SEO', 'SEO técnico, local, datos estructurados, Search Console, Google Business Profile, sitemap, contenido bilingüe y GEO.'],
 ], [22, 78]))
-a(('note', 'No incluidos en el Plan A: chatbot con IA, base de datos de prospectos, inicio de sesión de usuarios, roles y permisos para usuarios externos, boletín informativo y agenda de citas (corresponden al Plan B). La redacción de contenidos, la traducción, la sesión fotográfica, la impresión de tarjetas y los costos recurrentes (hosting, dominios, licencias) no están especificados en el alcance de referencia y deben confirmarse por separado.'))
-
-# ---------------------------------------------------------------- 8 PLAN B
-a(('h1', '7. Funcionalidades del Plan B — Ampliación funcional y tecnológica'))
-a(('p', '**Inversión estimada: $39,500 MXN + IVA.** Ampliación opcional que se construye sobre el sitio del Plan A.'))
-a(('table', ['Funcionalidad', 'Descripción de referencia'], [
-    ['Chatbot con inteligencia artificial', 'Asistente que responde preguntas generales sobre el despacho y orienta al visitante hacia el área o el formulario adecuado. No sustituye asesoría jurídica.'],
-    ['Base de datos de prospectos', 'Registro centralizado de solicitudes de contacto para su seguimiento comercial.'],
-    ['Inicio de sesión', 'Acceso autenticado para el personal autorizado del despacho.'],
-    ['Roles y permisos', 'Niveles de acceso diferenciados (por ejemplo, socio, coordinación, editor).'],
-    ['Boletín informativo', 'Suscripción y envío de comunicaciones jurídicas por correo.'],
-    ['Agenda de citas', 'Solicitud de reuniones en horarios disponibles.'],
+a(('h2', '6.2 Funciones avanzadas'))
+a(('table', ['Funcionalidad', 'Descripción'], [
+    ['Asistente virtual con inteligencia artificial (chatbot)', 'Responde en español e inglés preguntas generales sobre el despacho, sus áreas y la forma de contacto, con base en el contenido publicado del sitio. Canaliza al formulario o a la agenda. Muestra aviso de que no constituye asesoría jurídica.'],
+    ['Base de datos de prospectos', 'Registro centralizado de solicitudes del formulario, del asistente y de la agenda, con estado, área y responsable asignado.'],
+    ['Inicio de sesión', 'Acceso exclusivo para el personal del despacho con verificación en dos pasos.'],
+    ['Roles y permisos', 'Niveles de acceso diferenciados (por ejemplo socio, coordinación, abogado y editor), con mínimo privilegio.'],
+    ['Boletín informativo', 'Suscripción con doble confirmación y envío de análisis y actualizaciones legislativas.'],
+    ['Agenda de citas', 'Selección de materia, modalidad (presencial o videollamada), fecha y horario disponible, con confirmación por correo.'],
 ], [28, 72]))
-a(('note', 'El Plan B no es un portal administrativo ni un sistema de expedientes. Los proveedores externos (modelo de IA, envío de correo, calendario) y sus costos de uso no están definidos en el alcance de referencia y deben seleccionarse y presupuestarse por separado.'))
+a(('img', I + 'vista11_asistente_escritorio_seg1.jpg', 'Vista 11 · Asistente con IA, agenda de citas y acceso del equipo (parte 1).', 16.5))
+a(('img', I + 'vista11_asistente_escritorio_seg2.jpg', 'Vista 11 · Asistente con IA, agenda de citas y acceso del equipo (parte 2).', 16.5))
+a(('note', 'Las funciones avanzadas no constituyen un portal administrativo ni un sistema de expedientes: se limitan a la captación y atención comercial. Los servicios externos que requieren (modelo de IA, envío de correo y calendario) se seleccionan con el despacho; su consumo mensual depende del uso y se factura por el proveedor correspondiente.'))
 a(('pb',))
 
 # ---------------------------------------------------------------- 9 SEGURIDAD
-a(('h1', '8. Seguridad de ambos planes'))
-a(('h2', '8.1 Plan A: los 12 controles'))
-a(('img', I + 'diagrama_seguridad-a.jpg', 'Esquema de seguridad del Plan A en cuatro capas.', 16.5))
+a(('h1', '7. Seguridad de la plataforma'))
+a(('p', 'La seguridad se organiza en 24 controles: 12 controles base para el sitio y su infraestructura, y 12 controles para las funciones avanzadas (asistente IA, prospectos, acceso, boletín y agenda). Cada control se entrega con evidencia.'))
+a(('h2', '7.1 Controles base (1 a 12)'))
+a(('img', I + 'diagrama_seguridad-a.jpg', 'Controles base en cuatro capas.', 16.5))
 CTRL = [
     ['1', 'HTTPS con TLS actualizado', 'Intercepción o alteración de datos entre el visitante y el sitio.', 'Certificado vigente, solo TLS 1.2/1.3, redirección forzada a HTTPS.', 'Reporte de configuración TLS y prueba de redirección.', 'Confidencialidad de lo que el cliente escribe.'],
     ['2', 'HSTS', 'Degradación a conexiones no cifradas.', 'Encabezado Strict-Transport-Security con vigencia prolongada.', 'Captura de encabezados de respuesta.', 'El navegador nunca se conecta sin cifrado.'],
@@ -232,32 +231,32 @@ CTRL = [
     ['12', 'Respaldos cifrados', 'Pérdida de información por falla o ataque.', 'Respaldos automáticos cifrados fuera del servidor.', 'Calendario y prueba de restauración.', 'Continuidad del sitio.'],
 ]
 a(('table', ['#', 'Control', 'Riesgo que atiende', 'Solución', 'Evidencia', 'Beneficio'], CTRL, [4, 15, 21, 23, 19, 18]))
-a(('note', 'Agrupación propuesta: además del rediseño y la entrega de evidencias, el Plan A enumera 14 elementos técnicos; aquí la migración se integra al control 4 y “logs” y “monitoreo” forman el control 11, para un total de 12. Validar contra la numeración del documento original.'))
+a(('note', 'Agrupación propuesta: la migración se integra al control 4 y “logs” y “monitoreo” forman el control 11, para un total de 12 controles base.'))
 a(('pb',))
-a(('h2', '8.2 Plan B: controles adicionales propuestos'))
-a(('p', 'El documento original no define un paquete independiente de controles para el Plan B. Los siguientes controles se proponen como **adicionales** a los 12 del Plan A, porque las nuevas funciones introducen cuentas de usuario, datos personales de prospectos e integraciones con servicios externos. Su alcance y costo deben confirmarse al definir el Plan B.'))
-a(('img', I + 'diagrama_seguridad-b.jpg', 'Controles adicionales propuestos para las funciones del Plan B.', 16.5))
-a(('table', ['Tema', 'Ya cubierto por Plan A', 'Control adicional propuesto (Plan B)'], [
-    ['Autenticación y control de acceso', '2FA para administradores del sitio.', 'Inicio de sesión para personal autorizado con contraseñas robustas y 2FA para todos los roles internos.'],
-    ['Protección de cuentas', 'WAF con límite de solicitudes.', 'Límite de intentos por cuenta, bloqueo temporal y recuperación segura de contraseña.'],
-    ['Gestión de roles', '—', 'Roles con mínimo privilegio; revisión periódica de permisos.'],
-    ['Datos de prospectos', 'Cifrado en tránsito (HTTPS).', 'Acceso restringido, cifrado de campos sensibles, plazos de conservación y aviso de privacidad actualizado conforme a la ley mexicana de protección de datos personales vigente.'],
-    ['Formularios', 'Protección anti-bot y validación.', 'Mismas protecciones en boletín y agenda; doble confirmación de suscripción.'],
-    ['Información con el asistente IA', '—', 'Aviso visible, instrucción de no compartir información confidencial, minimización de datos enviados al proveedor y no retención cuando el proveedor lo permita.'],
-    ['Límites de uso del chatbot', '—', 'Tope de mensajes por sesión y de gasto mensual; temas acotados; leyenda de que no constituye asesoría jurídica.'],
-    ['Integraciones y API', '—', 'Llaves solo en el servidor, permisos mínimos, rotación periódica y verificación de webhooks.'],
-    ['Registro de actividad', 'Logs del sitio.', 'Bitácora de accesos, cambios de rol y exportaciones de la base de prospectos.'],
-    ['Respaldos', 'Respaldos cifrados del sitio.', 'Inclusión de la base de prospectos y citas, con prueba de restauración.'],
-    ['Gestión de sesiones', '—', 'Expiración por inactividad, cookies Secure/HttpOnly/SameSite y cierre de sesión remoto.'],
-    ['Accesos no autorizados', 'WAF y endurecimiento.', 'Reglas WAF para los nuevos puntos de acceso y alertas ante patrones anómalos.'],
-], [22, 28, 50]))
+a(('h2', '7.2 Controles para funciones avanzadas (B1 a B12 · controles 13 a 24)'))
+a(('p', 'Las funciones avanzadas introducen cuentas de usuario, datos personales de prospectos e integraciones con servicios externos. Estos controles complementan a los controles base y también están incluidos.'))
+a(('img', I + 'diagrama_seguridad-b.jpg', 'Controles para las funciones avanzadas.', 16.5))
+a(('table', ['#', 'Tema', 'Se apoya en (control base)', 'Control para funciones avanzadas'], [
+    ['B1', 'Autenticación y control de acceso', '2FA para administradores del sitio.', 'Inicio de sesión para personal autorizado con contraseñas robustas y 2FA para todos los roles internos.'],
+    ['B2', 'Protección de cuentas', 'WAF con límite de solicitudes.', 'Límite de intentos por cuenta, bloqueo temporal y recuperación segura de contraseña.'],
+    ['B3', 'Gestión de roles', '—', 'Roles con mínimo privilegio; revisión periódica de permisos.'],
+    ['B4', 'Datos de prospectos', 'Cifrado en tránsito (HTTPS).', 'Acceso restringido, cifrado de campos sensibles, plazos de conservación y aviso de privacidad actualizado conforme a la ley mexicana de protección de datos personales vigente.'],
+    ['B5', 'Formularios', 'Protección anti-bot y validación.', 'Mismas protecciones en boletín y agenda; doble confirmación de suscripción.'],
+    ['B6', 'Información con el asistente IA', '—', 'Aviso visible, instrucción de no compartir información confidencial, minimización de datos enviados al proveedor y no retención cuando el proveedor lo permita.'],
+    ['B7', 'Límites de uso del chatbot', '—', 'Tope de mensajes por sesión y de gasto mensual; temas acotados; leyenda de que no constituye asesoría jurídica.'],
+    ['B8', 'Integraciones y API', '—', 'Llaves solo en el servidor, permisos mínimos, rotación periódica y verificación de webhooks.'],
+    ['B9', 'Registro de actividad', 'Logs del sitio.', 'Bitácora de accesos, cambios de rol y exportaciones de la base de prospectos.'],
+    ['B10', 'Respaldos', 'Respaldos cifrados del sitio.', 'Inclusión de la base de prospectos y citas, con prueba de restauración.'],
+    ['B11', 'Gestión de sesiones', '—', 'Expiración por inactividad, cookies Secure/HttpOnly/SameSite y cierre de sesión remoto.'],
+    ['B12', 'Accesos no autorizados', 'WAF y endurecimiento.', 'Reglas WAF para los nuevos puntos de acceso y alertas ante patrones anómalos.'],
+], [7, 20, 26, 47]))
 a(('note', 'Ningún control constituye una certificación ni una garantía absoluta. No se ofrecen certificaciones de seguridad como parte de esta propuesta.'))
-a(('h2', '8.3 Diagrama de arquitectura'))
+a(('h2', '7.3 Diagrama de arquitectura'))
 a(('img', I + 'diagrama_arquitectura.jpg', 'Relación entre sitio institucional, servidor, firewall, formulario, chatbot y servicios externos.', 16.5))
 a(('pb',))
 
 # ---------------------------------------------------------------- 10 SEO
-a(('h1', '9. SEO y posicionamiento'))
+a(('h1', '8. SEO y posicionamiento'))
 a(('img', I + 'diagrama_seo.jpg', 'Organización de contenidos: páginas pilar por área, enlazadas con perfiles, experiencia y publicaciones.', 16.5))
 a(('table', ['Frente', 'Acciones'], [
     ['SEO técnico', 'Conservar la base actual (títulos, meta descripciones, canonical, hreflang, sitemap). Mantener velocidad: WebP, caché, carga diferida. URLs limpias para perfiles (/equipo/nombre-apellido/).'],
@@ -275,36 +274,39 @@ a(('note', 'No se garantiza ninguna posición en buscadores ni la aparición en 
 a(('pb',))
 
 # ---------------------------------------------------------------- 11 BENEFICIOS
-a(('h1', '10. Beneficios para el despacho'))
+a(('h1', '9. Beneficios para el despacho'))
 a(('bul', ['**Prestigio comparable** con las firmas de referencia del país, manteniendo el reconocimiento de marca.',
            '**Personas visibles:** cada abogado con un perfil que respalda su experiencia ante clientes corporativos.',
            '**Experiencia demostrable** sin vulnerar la confidencialidad, mediante fichas anonimizadas.',
            '**Mejor captación:** rutas claras hacia el contacto desde cualquier página, en escritorio y móvil.',
-           '**Seguridad con evidencia:** 12 controles documentados que atienden hallazgos observados en el sitio actual.',
+           '**Seguridad con evidencia:** 24 controles documentados que atienden hallazgos observados en el sitio actual y protegen las nuevas funciones.',
+           '**Atención inmediata:** el asistente con IA orienta a cualquier hora y la agenda convierte visitas en reuniones.',
+           '**Seguimiento comercial:** cada solicitud queda registrada como prospecto, asignada al área correspondiente.',
            '**Visibilidad sostenida** en buscadores y sistemas de respuesta con IA, en español e inglés.',
            '**Continuidad tecnológica:** se conserva WordPress y Blocksy, lo que reduce curva de aprendizaje y riesgo de migración.']))
 
 # ---------------------------------------------------------------- 12 INVERSIÓN
-a(('h1', '11. Comparativa de inversión'))
-a(('table', ['Concepto', 'Plan A — Esencial', 'Plan B — Ampliación'], [
-    ['Funcionalidades', 'Rediseño institucional completo sobre WordPress + Blocksy; secciones y vistas de este documento.', 'Chatbot con IA, base de prospectos, inicio de sesión, roles y permisos, boletín, agenda de citas.'],
-    ['Seguridad', '12 controles con evidencia (HTTPS/TLS, HSTS, WAF, hosting aislado, encabezados, parches, 2FA, endurecimiento, formularios, escaneo, logs y monitoreo, respaldos cifrados).', 'Controles adicionales propuestos para cuentas, datos de prospectos, IA, API y sesiones (sección 8.2).'],
-    ['Automatización', 'Respaldos, escaneos y alertas automáticos.', 'Registro de prospectos, confirmaciones de citas y envíos de boletín.'],
-    ['Inteligencia artificial', 'No incluye.', 'Asistente conversacional con límites de uso.'],
-    ['Administración de usuarios', 'Administradores del sitio con 2FA.', 'Usuarios internos con roles y permisos.'],
-    ['Captación de prospectos', 'Formulario protegido y contacto directo.', 'Base de prospectos, agenda y boletín.'],
-    ['Costos', '$60,500 MXN + IVA (≈ $70,180 MXN con IVA al 16%).', '$39,500 MXN + IVA, estimado (≈ $45,820 MXN con IVA al 16%).'],
-    ['Alcance', 'Base indispensable del proyecto.', 'Opcional; se construye sobre el Plan A.'],
-], [20, 40, 40]))
-a(('kpis', [('$60,500', 'Plan A + IVA'), ('$39,500', 'Plan B + IVA (estimado)'), ('$100,000', 'A + B + IVA (si se contratan ambos)')]))
-a(('note', 'Precios conforme al alcance de referencia proporcionado. El cálculo con IVA es ilustrativo. No incluye costos recurrentes de hosting, dominios, licencias, servicios de IA o envío de correo, ni redacción, traducción o fotografía, salvo que se indique lo contrario en la propuesta económica.'))
+a(('pb',))
+a(('h1', '10. Inversión'))
+a(('kpis', [('$60,500', 'MXN + IVA · inversión total'), ('≈ $70,180', 'MXN con IVA al 16%')]))
+a(('table', ['Concepto', 'Incluido en la inversión'], [
+    ['Funcionalidades', 'Rediseño institucional completo sobre WordPress + Blocksy con las 14 secciones de la arquitectura, perfiles con CV, directorio con filtros, experiencia, publicaciones, versión en inglés y tarjeta con QR.'],
+    ['Inteligencia artificial', 'Asistente virtual (chatbot) en español e inglés, con límites de uso y aviso legal.'],
+    ['Captación de prospectos', 'Formulario protegido, base de datos de prospectos, agenda de citas y boletín informativo.'],
+    ['Administración de usuarios', 'Inicio de sesión del equipo con verificación en dos pasos, roles y permisos.'],
+    ['Automatización', 'Registro automático de prospectos, confirmaciones de citas, envíos de boletín, respaldos, escaneos y alertas.'],
+    ['Seguridad', '24 controles con evidencia: 12 base y 12 para funciones avanzadas.'],
+    ['SEO', 'SEO técnico, local, datos estructurados, contenido bilingüe y GEO.'],
+    ['Infraestructura', 'Hosting administrado y aislado y migración del sitio actual.'],
+], [24, 76]))
+a(('note', 'El cálculo con IVA es ilustrativo. Los consumos mensuales de servicios externos que dependen del uso (modelo de IA, envío de correo), así como la renovación anual de hosting y dominio, la redacción de contenidos, la traducción y la sesión fotográfica, se acordarán en la propuesta económica.'))
 a(('pb',))
 
 # ---------------------------------------------------------------- 13 RECOMENDACIÓN
-a(('h1', '12. Recomendación de implementación'))
-a(('p', 'Recomendamos aprobar el **Plan A** como primera etapa: resuelve la presentación institucional, atiende las observaciones de seguridad del sitio actual y deja la base lista para crecer. El **Plan B** conviene evaluarlo después de publicar el sitio, cuando el despacho cuente con perfiles y contenido editorial que el chatbot y el boletín puedan aprovechar.'))
+a(('h1', '11. Recomendación de implementación'))
+a(('p', 'Recomendamos ejecutar el proyecto completo en una sola etapa de aproximadamente diez semanas: primero el sitio institucional, la migración y los controles base; en paralelo, a partir de la quinta semana, el asistente con IA, la base de prospectos, el acceso del equipo, el boletín y la agenda. El asistente se entrena con el contenido aprobado del sitio, por lo que conviene que el despacho entregue pronto perfiles, CV y textos.'))
 a(('img', I + 'diagrama_roadmap.jpg', 'Ruta de implementación de referencia (semanas, a confirmar).', 16.5))
-a(('h2', '12.1 Pendientes de información o aprobación del despacho'))
+a(('h2', '11.1 Pendientes de información o aprobación del despacho'))
 a(('table', ['Pendiente', 'Uso en el sitio', 'Responsable'], [
     ['Fotografía profesional de cada integrante (incluido el socio director)', 'Directorio, perfiles, tarjetas', 'Despacho / sesión fotográfica'],
     ['Nombres, cargos, áreas, idiomas y CV de cada abogado', 'Directorio y perfiles', 'Despacho'],
@@ -316,7 +318,9 @@ a(('table', ['Pendiente', 'Uso en el sitio', 'Responsable'], [
     ['Reconocimientos verificables', 'Reconocimientos y perfiles', 'Despacho'],
     ['Aprobación de paleta, tipografía y frase institucional', 'Todo el sitio y tarjetas', 'Socios'],
     ['Dominio de correo del aviso de privacidad (beristainabogados.com vs. beristain-abogados.com)', 'Aviso de privacidad', 'Despacho'],
-    ['Numeración oficial de los 12 controles del documento original', 'Evidencias de seguridad', 'Despacho / proveedor'],
+    ['Preguntas frecuentes y temas permitidos para el asistente con IA', 'Asistente virtual', 'Socios'],
+    ['Horarios disponibles y responsables de citas', 'Agenda de citas', 'Despacho'],
+    ['Usuarios del equipo y rol de cada uno', 'Acceso, roles y permisos', 'Despacho'],
 ], [48, 32, 20]))
 
 # ---------------------------------------------------------------- ANEXO

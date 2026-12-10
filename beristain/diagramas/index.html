@@ -78,7 +78,7 @@ td:first-child{font-weight:600;width:200px;background:var(--marfil)}
 .links-row{display:flex;gap:12px;width:100%}
 .links-row div{flex:1;background:var(--tinta);color:#fff;font-size:12.5px;padding:12px 14px;text-align:center}
 /* roadmap */
-.gantt{display:grid;grid-template-columns:260px repeat(8,1fr);font-size:13px}
+.gantt{display:grid;grid-template-columns:260px repeat(10,1fr);font-size:13px}
 .gantt .h{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);padding:8px 6px;border-bottom:1px solid var(--tinta);font-weight:600}
 .gantt .l{padding:12px 6px;border-bottom:1px solid var(--piedra);font-weight:500}
 .gantt .c{border-bottom:1px solid var(--piedra);border-left:1px dashed var(--piedra);position:relative}
@@ -154,10 +154,10 @@ td:first-child{font-weight:600;width:200px;background:var(--marfil)}
   <div class="legend"><span><i style="background:var(--tinta)"></i>Sección de menú</span><span><i style="background:var(--marfil);border:1px solid var(--piedra)"></i>Página existente que se rediseña</span><span><i style="background:var(--marfil);border-left:3px solid var(--laton)"></i>Contenido nuevo</span><span>* Solo con autorización de cada empresa</span></div>
 </figure>
 
-<!-- D3 SEGURIDAD PLAN A -->
+<!-- D3 SEGURIDAD BASE -->
 <figure id="d-seguridad-a">
-  <div class="eyebrow">Plan A · Esencial · $60,500 MXN + IVA</div>
-  <h2>Doce controles de seguridad, en cuatro capas.</h2>
+  <div class="eyebrow">Seguridad base · incluida en la inversión de $60,500 MXN + IVA</div>
+  <h2>Doce controles base, en cuatro capas.</h2>
   <p class="sub">Cada control se entrega con evidencia verificable. La protección se organiza de afuera hacia adentro: red, servidor, aplicación y continuidad.</p>
   <div class="layers">
     <div><h5>1 · Perímetro y transporte</h5>
@@ -181,14 +181,14 @@ td:first-child{font-weight:600;width:200px;background:var(--marfil)}
       <div class="ctrl"><span class="ev">Evidencia</span><div class="n">12</div><h4>Respaldos cifrados</h4><p>Copias automáticas fuera del servidor, con prueba de restauración.</p></div>
     </div>
   </div>
-  <p class="note">Agrupación propuesta de los elementos de seguridad del Plan A en 12 controles (Logs y Monitoreo se integran en un solo control; la migración forma parte del control 04). Validar contra la numeración del documento original antes de la firma.</p>
+  <p class="note">Agrupación propuesta de los elementos de seguridad en 12 controles base (logs y monitoreo forman un solo control; la migración forma parte del control 04). Se complementan con 12 controles para las funciones avanzadas (asistente IA, prospectos, acceso, boletín y agenda).</p>
 </figure>
 
 <!-- D4 ARQUITECTURA TÉCNICA -->
 <figure id="d-arquitectura">
   <div class="eyebrow">Arquitectura</div>
   <h2>Cómo se relacionan los componentes.</h2>
-  <p class="sub">Vino: componentes del Plan A. Azul pizarra: componentes que se agregan solo con el Plan B. Todo el tráfico pasa por el firewall antes de llegar al servidor.</p>
+  <p class="sub">Vino: sitio institucional y seguridad base. Azul pizarra: funciones avanzadas incluidas (asistente IA, prospectos, acceso, boletín y agenda). Todo el tráfico pasa por el firewall antes de llegar al servidor.</p>
   <svg viewBox="0 0 1256 560" width="1256" height="560">
     <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#1B1917"/></marker>
     <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#3E5C6E"/></marker></defs>
@@ -207,7 +207,7 @@ td:first-child{font-weight:600;width:200px;background:var(--marfil)}
     <rect x="460" y="225" width="205" height="90" fill="#891F03"/><text x="476" y="258" font-size="14.5" font-weight="600" fill="#fff">Formulario de contacto</text><text x="476" y="280" font-size="12" fill="#f3dcd4">Anti-bot · validación</text><text x="476" y="297" font-size="12" fill="#f3dcd4">límite de envíos</text>
     <rect x="685" y="225" width="205" height="90" fill="#891F03"/><text x="701" y="258" font-size="14.5" font-weight="600" fill="#fff">Logs y monitoreo</text><text x="701" y="280" font-size="12" fill="#f3dcd4">Accesos, cambios,</text><text x="701" y="297" font-size="12" fill="#f3dcd4">disponibilidad</text>
     <rect x="460" y="330" width="430" height="170" fill="#E5ECEF" stroke="#3E5C6E" stroke-dasharray="6 4"/>
-    <text x="476" y="356" font-size="12" letter-spacing="2" font-weight="600" fill="#3E5C6E">PLAN B · MÓDULOS ADICIONALES</text>
+    <text x="476" y="356" font-size="12" letter-spacing="2" font-weight="600" fill="#3E5C6E">FUNCIONES AVANZADAS INCLUIDAS</text>
     <g font-size="13" fill="#1B1917">
       <rect x="476" y="370" width="130" height="54" fill="#fff" stroke="#3E5C6E"/><text x="541" y="402" text-anchor="middle">Chatbot IA</text>
       <rect x="616" y="370" width="130" height="54" fill="#fff" stroke="#3E5C6E"/><text x="681" y="394" text-anchor="middle">Base de</text><text x="681" y="411" text-anchor="middle">prospectos</text>
@@ -219,25 +219,25 @@ td:first-child{font-weight:600;width:200px;background:var(--marfil)}
     <line x1="380" y1="300" x2="456" y2="270" stroke="#1B1917" stroke-width="1.5" marker-end="url(#ar)"/>
     <line x1="380" y1="420" x2="456" y2="420" stroke="#3E5C6E" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arb)"/>
     <!-- respaldos -->
-    <rect x="980" y="40" width="276" height="110" fill="#F6F3EE" stroke="#E4DED4"/><text x="1000" y="78" font-size="15" font-weight="600">Respaldos cifrados</text><text x="1000" y="100" font-size="12.5" fill="#56514C">Almacenamiento externo</text><text x="1000" y="118" font-size="12.5" fill="#56514C">al servidor · Plan A</text>
+    <rect x="980" y="40" width="276" height="110" fill="#F6F3EE" stroke="#E4DED4"/><text x="1000" y="78" font-size="15" font-weight="600">Respaldos cifrados</text><text x="1000" y="100" font-size="12.5" fill="#56514C">Almacenamiento externo</text><text x="1000" y="118" font-size="12.5" fill="#56514C">al servidor</text>
     <line x1="910" y1="110" x2="976" y2="95" stroke="#1B1917" stroke-width="1.5" marker-end="url(#ar)"/>
-    <rect x="980" y="170" width="276" height="110" fill="#F6F3EE" stroke="#E4DED4"/><text x="1000" y="208" font-size="15" font-weight="600">Escaneo de vulnerabilidades</text><text x="1000" y="230" font-size="12.5" fill="#56514C">Reporte periódico · Plan A</text>
+    <rect x="980" y="170" width="276" height="110" fill="#F6F3EE" stroke="#E4DED4"/><text x="1000" y="208" font-size="15" font-weight="600">Escaneo de vulnerabilidades</text><text x="1000" y="230" font-size="12.5" fill="#56514C">Reporte periódico</text>
     <line x1="976" y1="225" x2="914" y2="200" stroke="#1B1917" stroke-width="1.5" marker-end="url(#ar)"/>
     <!-- externos B -->
     <rect x="980" y="310" width="276" height="210" fill="#fff" stroke="#3E5C6E" stroke-dasharray="6 4"/>
-    <text x="1000" y="340" font-size="12" letter-spacing="2" font-weight="600" fill="#3E5C6E">SERVICIOS EXTERNOS · PLAN B</text>
+    <text x="1000" y="340" font-size="12" letter-spacing="2" font-weight="600" fill="#3E5C6E">SERVICIOS EXTERNOS</text>
     <g font-size="13.5" fill="#1B1917"><text x="1000" y="372">Proveedor de modelo de IA (API)</text><text x="1000" y="400">Envío de correo / boletín</text><text x="1000" y="428">Calendario para citas</text><text x="1000" y="456">Llaves de API solo en servidor,</text><text x="1000" y="474">nunca en el navegador</text><text x="1000" y="500" fill="#56514C" font-size="12">Proveedores por seleccionar</text></g>
     <line x1="894" y1="420" x2="976" y2="420" stroke="#3E5C6E" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arb)"/>
   </svg>
 </figure>
 
-<!-- D5 SEGURIDAD PLAN B -->
+<!-- D5 SEGURIDAD FUNCIONES AVANZADAS -->
 <figure id="d-seguridad-b">
-  <div class="eyebrow" style="color:var(--b)">Plan B · Ampliación funcional · $39,500 MXN + IVA (estimado)</div>
-  <h2>Controles adicionales para las nuevas funciones.</h2>
-  <p class="sub">El documento original no define un paquete propio de controles para el Plan B. Esta es una propuesta de controles <b>adicionales</b> que se suman a los 12 del Plan A, porque las nuevas funciones introducen cuentas de usuario, datos de prospectos e integraciones externas.</p>
+  <div class="eyebrow" style="color:var(--b)">Seguridad de funciones avanzadas · incluida</div>
+  <h2>Doce controles para las funciones avanzadas.</h2>
+  <p class="sub">El asistente con IA, la base de prospectos, el inicio de sesión, los roles, el boletín y la agenda introducen cuentas de usuario, datos personales e integraciones externas. Estos controles se suman a los 12 controles base.</p>
   <div class="sec-a" id="secb"></div>
-  <p class="note">Ninguno de estos controles constituye una certificación ni una garantía absoluta de seguridad. Su alcance final, costo y proveedores deben validarse al definir el Plan B.</p>
+  <p class="note">Ninguno de estos controles constituye una certificación ni una garantía absoluta de seguridad. Los proveedores externos se seleccionan con el despacho.</p>
 </figure>
 
 <!-- D6 SEO -->
@@ -266,9 +266,9 @@ td:first-child{font-weight:600;width:200px;background:var(--marfil)}
 <figure id="d-roadmap">
   <div class="eyebrow">Implementación</div>
   <h2>Ruta de implementación sugerida.</h2>
-  <p class="sub">Cronograma de referencia en semanas. Plan A se ejecuta primero; Plan B puede iniciar una vez publicado el nuevo sitio. Duraciones a confirmar en la propuesta económica.</p>
+  <p class="sub">Cronograma de referencia en semanas para el proyecto completo. Duraciones a confirmar al inicio del proyecto.</p>
   <div class="gantt" id="gantt"></div>
-  <div class="legend"><span><i style="background:var(--vino)"></i>Plan A</span><span><i style="background:var(--laton)"></i>Insumos del despacho</span><span><i style="background:var(--b)"></i>Plan B (opcional)</span></div>
+  <div class="legend"><span><i style="background:var(--vino)"></i>Sitio y seguridad base</span><span><i style="background:var(--laton)"></i>Insumos del despacho</span><span><i style="background:var(--b)"></i>Funciones avanzadas</span></div>
 </figure>
 
 <script>
@@ -285,11 +285,10 @@ const B=[
  ['B10','Respaldos ampliados','Inclusión de base de prospectos y citas, con prueba de restauración.'],
  ['B11','Gestión de sesiones','Expiración por inactividad, cookies seguras y cierre de sesión remoto.'],
  ['B12','Accesos no autorizados','Reglas WAF para nuevos endpoints y alertas ante patrones anómalos.']];
-document.getElementById('secb').innerHTML=B.map(b=>`<div class="ctrl" style="border-top:3px solid var(--b)"><span class="ev" style="color:var(--b)">Adicional</span><div class="n" style="color:var(--b)">${b[0]}</div><h4>${b[1]}</h4><p>${b[2]}</p></div>`).join('');
-const G=[['Diagnóstico y entrevistas',0,1,''],['Entrega de fotos, CV y textos',1,3,'g'],['Diseño visual (aprobación)',1,3,''],['Migración a hosting aislado',2,1,''],['Desarrollo en WordPress + Blocksy',3,3,''],['Controles de seguridad 1–12',3,4,''],['Contenido bilingüe y SEO',4,3,''],['Pruebas, evidencias y publicación',7,1,''],['Plan B: chatbot, login, agenda',8,0,'b']];
-const W=8;let h='<div class="h">Actividad</div>'+Array.from({length:W},(_,i)=>`<div class="h">Sem ${i+1}</div>`).join('');
+document.getElementById('secb').innerHTML=B.map(b=>`<div class="ctrl" style="border-top:3px solid var(--b)"><span class="ev" style="color:var(--b)">Incluido</span><div class="n" style="color:var(--b)">${b[0]}</div><h4>${b[1]}</h4><p>${b[2]}</p></div>`).join('');
+const G=[['Diagnóstico y entrevistas',0,1,''],['Entrega de fotos, CV y textos',1,3,'g'],['Diseño visual (aprobación)',1,3,''],['Migración a hosting aislado',2,1,''],['Desarrollo en WordPress + Blocksy',3,3,''],['Controles de seguridad base 1–12',3,4,''],['Contenido bilingüe y SEO',4,4,''],['Asistente IA y base de prospectos',5,3,'b'],['Acceso, roles, boletín y agenda',6,3,'b'],['Controles de funciones avanzadas',6,3,'b'],['Pruebas, evidencias y publicación',9,1,'']];
+const W=10;let h='<div class="h">Actividad</div>'+Array.from({length:W},(_,i)=>`<div class="h">Sem ${i+1}</div>`).join('');
 G.forEach(g=>{h+=`<div class="l">${g[0]}</div>`;for(let i=0;i<W;i++){let bar='';if(i===g[1]&&g[2]>0)bar=`<div class="bar ${g[3]}" style="left:4px;width:calc(${g[2]*100}% - 8px)"></div>`;h+=`<div class="c">${bar}</div>`}});
-G[8]&&(h=h.replace(/(<div class="l">Plan B[^<]*<\/div>)((?:<div class="c"><\/div>){8})/,'$1<div class="c" style="grid-column:span 8"><div class="bar b" style="left:4px;right:4px;display:flex;align-items:center;padding-left:12px;color:#fff;font-size:12px">Posterior a la publicación · cronograma propio</div></div>'));
 document.getElementById('gantt').innerHTML=h;
 </script>
 </body></html>
