@@ -2,7 +2,7 @@
 
 Auditoría, benchmarking, maquetas de alta fidelidad y documento ejecutivo (revisión del 10 de diciembre de 2026).
 
-Propuesta única: **$60,500 MXN + IVA**, que incluye el rediseño, 24 controles de seguridad, asistente virtual con IA (chatbot), base de prospectos, inicio de sesión con roles y permisos, boletín y agenda de citas.
+Propuesta única: **$60,500 MXN**, que incluye el rediseño, 24 controles de seguridad, asistente virtual con IA (chatbot), base de prospectos, inicio de sesión con roles y permisos, boletín y agenda de citas.
 
 | Entregable | Ruta |
 |---|---|

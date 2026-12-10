@@ -14,7 +14,7 @@ a(('h1', 'Resumen ejecutivo'))
 a(('p', 'Beristain + Asociados cuenta hoy con un sitio web reciente, bien orientado a la captación de asuntos (“Plantear mi caso”) y con una base técnica razonable: WordPress con el tema Blocksy, versión en inglés, sitemap y datos estructurados básicos. Sin embargo, el sitio todavía no presenta a las personas que integran el despacho, no muestra experiencia ni publicaciones y no expone controles de seguridad visibles como HSTS o encabezados de seguridad.'))
 a(('p', 'Frente a las firmas de referencia del mercado mexicano, la mayor brecha no es estética sino de contenido institucional: directorio de abogados con filtros, perfiles individuales completos, experiencia por sector y una sección editorial activa. Estos elementos son los que un director jurídico, un inversionista extranjero o un consejo de administración revisan antes de contratar a un despacho.'))
 a(('p', 'Esta propuesta conserva la identidad de la firma (logotipo, vino institucional y estructura serif + sans) y la eleva a un lenguaje editorial más sobrio, con un acento metálico discreto. Incluye once vistas de alta fidelidad y un prototipo navegable. La inversión es única e integra todo el alcance solicitado:'))
-a(('kpis', [('$60,500', 'Inversión total · MXN + IVA'), ('24', 'Controles de seguridad con evidencia'), ('IA', 'Asistente virtual incluido'), ('11', 'Vistas diseñadas (escritorio y móvil)')]))
+a(('kpis', [('$60,500', 'Inversión total · MXN'), ('24', 'Controles de seguridad con evidencia'), ('IA', 'Asistente virtual incluido'), ('11', 'Vistas diseñadas (escritorio y móvil)')]))
 a(('bul', ['Sitio institucional rediseñado sobre WordPress y Blocksy actuales: despacho, socio director, directorio, perfiles con CV, áreas, experiencia, publicaciones, contacto, versión en inglés y tarjeta con QR.',
            'Funciones avanzadas: asistente virtual con inteligencia artificial (chatbot), base de datos de prospectos, inicio de sesión del equipo, roles y permisos, boletín informativo y agenda de citas.',
            'Seguridad integral: 12 controles base (hosting aislado, migración, HTTPS/TLS, HSTS, 2FA, parches, WAF, escaneo, respaldos cifrados, logs y monitoreo, formularios, endurecimiento y encabezados) más 12 controles para las funciones avanzadas, todos con evidencia.',
@@ -186,7 +186,7 @@ a(('pb',))
 
 # ---------------------------------------------------------------- 6 FUNCIONALIDADES
 a(('h1', '6. Alcance y funcionalidades incluidas'))
-a(('p', '**Inversión total: $60,500 MXN + IVA.** Un solo proyecto que incluye el sitio institucional, las funciones avanzadas con inteligencia artificial y la seguridad de toda la plataforma.'))
+a(('p', '**Inversión total: $60,500 MXN.** Un solo proyecto que incluye el sitio institucional, las funciones avanzadas con inteligencia artificial y la seguridad de toda la plataforma.'))
 a(('h2', '6.1 Sitio institucional'))
 a(('table', ['Componente', 'Incluido'], [
     ['Rediseño', 'Rediseño completo sobre WordPress y el tema Blocksy actuales, conforme a las vistas de este documento.'],
@@ -288,7 +288,7 @@ a(('bul', ['**Prestigio comparable** con las firmas de referencia del país, man
 # ---------------------------------------------------------------- 12 INVERSIÓN
 a(('pb',))
 a(('h1', '10. Inversión'))
-a(('kpis', [('$60,500', 'MXN + IVA · inversión total'), ('≈ $70,180', 'MXN con IVA al 16%')]))
+a(('kpis', [('$60,500', 'MXN · inversión total')]))
 a(('table', ['Concepto', 'Incluido en la inversión'], [
     ['Funcionalidades', 'Rediseño institucional completo sobre WordPress + Blocksy con las 14 secciones de la arquitectura, perfiles con CV, directorio con filtros, experiencia, publicaciones, versión en inglés y tarjeta con QR.'],
     ['Inteligencia artificial', 'Asistente virtual (chatbot) en español e inglés, con límites de uso y aviso legal.'],
@@ -299,7 +299,7 @@ a(('table', ['Concepto', 'Incluido en la inversión'], [
     ['SEO', 'SEO técnico, local, datos estructurados, contenido bilingüe y GEO.'],
     ['Infraestructura', 'Hosting administrado y aislado y migración del sitio actual.'],
 ], [24, 76]))
-a(('note', 'El cálculo con IVA es ilustrativo. Los consumos mensuales de servicios externos que dependen del uso (modelo de IA, envío de correo), así como la renovación anual de hosting y dominio, la redacción de contenidos, la traducción y la sesión fotográfica, se acordarán en la propuesta económica.'))
+a(('note', 'Los consumos mensuales de servicios externos que dependen del uso (modelo de IA, envío de correo), así como la renovación anual de hosting y dominio, la redacción de contenidos, la traducción y la sesión fotográfica, se acordarán en la propuesta económica.'))
 a(('pb',))
 
 # ---------------------------------------------------------------- 13 RECOMENDACIÓN
